@@ -288,6 +288,24 @@ html.a11y-calm *{transition:none!important}
   </footer>
 </main>
 <script>
+/* Credit taps to the profile the visitor came from. The links below default
+   to utm_source=instagram (Instagram adds utm_source=ig to bio links on its
+   own). Other profiles link here with ?utm_source=facebook, linkedin, etc.
+   Falls back to the referrer. Only known social platforms get swapped in. */
+(function(){
+  var known={ig:'instagram',instagram:'instagram',facebook:'facebook',fb:'facebook',linkedin:'linkedin',threads:'threads',tiktok:'tiktok',youtube:'youtube',x:'x',twitter:'x'};
+  var q=new URLSearchParams(location.search),p=(q.get('utm_source')||'').toLowerCase(),r=document.referrer,s=known[p];
+  if(!s&&!p){
+    if(/(^|\.)facebook\.com|fb\.me/.test(r)||q.has('fbclid'))s='facebook';
+    else if(/linkedin\.com|lnkd\.in/.test(r))s='linkedin';
+    else if(/threads\.(net|com)/.test(r))s='threads';
+  }
+  if(!s||s==='instagram')return;
+  document.querySelectorAll('a[href*="utm_source=instagram"]').forEach(function(a){
+    a.setAttribute('href',a.getAttribute('href').replace('utm_source=instagram','utm_source='+s));
+  });
+})();
+
 /* Count taps per link in Google Analytics */
 document.querySelectorAll('[data-link]').forEach(function(a){
   a.addEventListener('click',function(){
