@@ -284,5 +284,18 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }(jQuery));
 var $mcj=jQuery.noConflict(true);
 </script>
+<script>
+/* Count signups in Google Analytics. mc-validate.js fills and shows #mce-success-response when Mailchimp accepts one. */
+(function(){
+  var ok=document.getElementById('mce-success-response');
+  if(!ok||!window.MutationObserver)return;
+  var sent=false;
+  new MutationObserver(function(){
+    if(sent||ok.style.display==='none'||!ok.textContent.trim())return;
+    sent=true;
+    if(typeof gtag==='function')gtag('event','newsletter_signup',{method:'newsletter_page'});
+  }).observe(ok,{attributes:true,childList:true,characterData:true,subtree:true});
+})();
+</script>
 </body>
 </html>

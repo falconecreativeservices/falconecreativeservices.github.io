@@ -325,6 +325,12 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       if(res.ok){
         form.style.display = 'none';
         success.style.display = 'block';
+        // Count the inquiry in Google Analytics. No names or emails, just what they asked about.
+        if(typeof gtag === 'function') gtag('event', 'generate_lead', {
+          form: 'contact',
+          service: form.elements.service.value || 'not_selected',
+          referred: form.elements.referral.value.trim() ? 'yes' : 'no'
+        });
       } else {
         showError();
       }
