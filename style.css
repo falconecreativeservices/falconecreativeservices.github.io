@@ -22,6 +22,9 @@ body{font-family:'Spectral',serif;background:var(--ink);color:var(--paper);overf
 /* ═══ ACCESSIBILITY ═══ */
 .skip-nav{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:10000;background:var(--paper);color:var(--ink);font-family:'Sora',sans-serif;font-size:0.875rem;font-weight:600;padding:0.75rem 1.5rem;text-decoration:none;border-radius:0 0 6px 6px;transition:none}
 .skip-nav:focus{position:fixed;left:50%;top:0;transform:translateX(-50%);width:auto;height:auto;overflow:visible}
+/* The skip link's target takes focus (tabindex="-1" in the markup) so the next Tab starts inside the content in
+   every browser. It's a whole section, not a control, so it shows no focus ring. */
+#main-content:focus,#main-content:focus-visible{outline:none;border-radius:0}
 :focus-visible{outline:2px solid var(--steel);outline-offset:3px;border-radius:2px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--platinum);outline-offset:3px;border-radius:3px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:3px}
