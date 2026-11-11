@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/Images/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design &amp; Print | Falcone Creative Services</title>
+<meta name="description" content="Catalogs, brochures, pricing guides and business cards, set up so any printer can run them.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="system.css?v=2">
+<script>if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+<style>.mk-badge{position:fixed;left:12px;bottom:12px;z-index:600;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--paper);background:rgba(15,20,27,0.8);border:1px solid rgba(183,194,204,0.25);border-radius:6px;padding:0.35rem 0.6rem;pointer-events:none}</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div class="mk-badge" aria-hidden="true">Mockup</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="/Images/nav-logo.webp" alt="FCS" width="1024" height="1024">
+    <span class="nav-wordmark">Falcone <span>Creative Services</span></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-item">
+      <a href="/services/">Services</a>
+      <div class="nav-dropdown">
+        <a href="/services/">All Services</a>
+        <div class="nav-dropdown-divider"></div>
+        <a href="video.html">Video &amp; Photo</a>
+        <a href="web.html">Web Design</a>
+        <a href="content.html">Copy &amp; Content</a>
+        <a href="design.html">Design &amp; Print</a>
+        <a href="strategy.html">Strategy &amp; Systems</a>
+      </div>
+    </li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="newsletter.html">Newsletter</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Contact</a>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="/services/">Services</a>
+  <div class="mobile-menu-sub">
+    <a href="video.html">Video &amp; Photo</a>
+    <a href="web.html">Web Design</a>
+    <a href="content.html">Copy &amp; Content</a>
+    <a href="design.html">Design &amp; Print</a>
+    <a href="strategy.html">Strategy &amp; Systems</a>
+  </div>
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="blog.html">Blog</a>
+  <a href="newsletter.html">Newsletter</a>
+  <a href="contact.html" class="mobile-menu-cta">Get in Touch</a>
+</div>
+
+<header class="pg-hero on-dark" id="main-content">
+  <div class="wrap">
+    <div>
+      <div class="page-tag"><a href="/services/">Services</a>&nbsp;/ Design &amp; Print</div>
+      <h1>Print that holds up <em>in someone&rsquo;s hands.</em></h1>
+      <p class="pg-hero-sub">Catalogs, brochures, pricing guides and business cards, set up so any printer can run them.</p>
+      <div class="pg-hero-ctas">
+        <a href="contact.html" class="btn-p">Let&rsquo;s talk &rarr;</a>
+        <a href="#catalog" class="btn-s">Flip through a catalog</a>
+      </div>
+    </div>
+    <figure class="pg-hero-photo portrait"><img src="/Images/Don Ruperto Catalog Cover.webp" alt="Don Ruperto Reserva product catalog cover" fetchpriority="high" width="900" height="1165"></figure>
+  </div>
+</header>
+
+<!-- CATALOG -->
+<section class="sect bg-paper" id="catalog">
+  <div class="wrap">
+    <div class="ch-head">
+      <h2 class="ch-title">Inside the Don Ruperto catalog.</h2>
+      <p class="ch-lede">Product pages, pricing tables and order forms under one cover. Use the buttons or your arrow keys.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-body">
+        <div class="flip-outer">
+          <div class="flipbook" id="drCatalog" tabindex="0" aria-label="Don Ruperto catalog. Use the left and right arrow keys to turn pages.">
+            <div class="flip-spine"></div>
+            <div class="flip-loading">Loading catalog</div>
+          </div>
+          <div class="flip-controls">
+            <button type="button" class="flip-btn" id="drPrev" disabled>&larr; Prev</button>
+            <span class="flip-page-num" id="drNum" aria-live="polite">Cover</span>
+            <button type="button" class="flip-btn" id="drNext">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <p class="stage-note">From the cover and the brand&rsquo;s history to a spread and SKU table for each of the four wrapper lines. Catalog photography by <b>Gabriela Berinstein</b>.</p>
+        <a class="section-btn" href="/blog/don-ruperto/">Read the Don Ruperto story &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sect bg-navy on-dark">
+  <div class="wrap">
+    <div class="ch-head">
+      <h2 class="ch-title">More from the print shelf.</h2>
+      <p class="ch-lede">A pricing guide, business cards, a trade poster and product photography.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-body">
+        <div class="gal">
+          <div class="gal-col">
+            <figure><img src="/Images/hbz-collections-spread.webp" alt="HBZ Media services and pricing guide, cover" loading="lazy" width="1236" height="1600"><figcaption>HBZ Media pricing guide, cover</figcaption></figure>
+            <figure><img src="/Images/Don Ruperto Catalog Example.webp" alt="Don Ruperto catalog spread with SKU table" loading="lazy" width="2562" height="1654"><figcaption>Don Ruperto catalog, Connecticut line</figcaption></figure>
+          </div>
+          <div class="gal-col">
+            <figure><img src="/Images/nsn-poster.webp" alt="Data security trade poster" loading="lazy" width="1035" height="1600"><figcaption>Trade show poster</figcaption></figure>
+            <figure><img src="/Images/product-photography.webp" alt="Product photography of an industrial machine" loading="lazy" width="1600" height="1067"><figcaption>Product photography</figcaption></figure>
+          </div>
+          <div class="gal-col">
+            <figure><img src="/Images/hbz-catalog-example.webp" alt="HBZ Media pricing guide, inside spread" loading="lazy" width="2358" height="1540"><figcaption>HBZ Media pricing guide, inside spread. I wrote the copy too.</figcaption></figure>
+            <figure><img src="/Images/hbz-business-card-front.webp" alt="HBZ Media business card, front" loading="lazy" width="1912" height="1130"><figcaption>HBZ Media business card, front</figcaption></figure>
+            <figure><img src="/Images/HBZ Media Business Card Back.webp" alt="HBZ Media business card, back" loading="lazy" width="1928" height="1132"><figcaption>And the back</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="sect bg-paper">
+  <div class="wrap">
+    <div class="ch-head">
+      <h2 class="ch-title">What I design.</h2>
+      <p class="ch-lede">From a single sell sheet to a full set of brand pieces.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-body">
+        <div class="cols" style="--n:3">
+          <div>
+            <h3>For the sales conversation</h3>
+            <ul>
+              <li><b>Brochures</b><span>Multi-page pieces for meetings and pitches.</span></li>
+              <li><b>Pricing sheets</b><span>Rates laid out so they&rsquo;re easy to read and act on.</span></li>
+              <li><b>Sell sheets</b><span>One page, focused, ready for any audience.</span></li>
+              <li><b>Proposal templates</b><span>Reusable, so every pitch looks the part.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>For the brand</h3>
+            <ul>
+              <li><b>Product catalogs</b><span>Spec books that hold up in print and as a PDF.</span></li>
+              <li><b>Business cards and stationery</b><span>The first thing someone holds from you.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>For the room</h3>
+            <ul>
+              <li><b>Trade show booths</b><span>Backdrops and graphics that stop foot traffic.</span></li>
+              <li><b>Event signage</b><span>Banners and displays sized for the venue.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <p class="stage-note">Every file is set up to hand off to any printer, in any format.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div style="width:100%;padding:7rem var(--g);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div class="eyebrow" style="margin-bottom:0.75rem">Get in Touch</div>
+    <h2 class="h-disp" style="margin-bottom:0.85rem">Ready to make something<br>worth handing out?</h2>
+    <p class="body-lg" style="max-width:400px;margin:0 auto 2.5rem">Send a few details and we&rsquo;ll find a time to talk. Every project starts with a conversation.</p>
+    <a href="contact.html" class="btn-p">Let&rsquo;s talk &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo" style="justify-self:start"><img src="/Images/nav-logo.webp" alt="FCS" width="1024" height="1024"><span class="ft-wm">Falcone Creative Services</span></div>
+  <div class="ft-copy" style="justify-self:center;text-align:center">&copy; 2026 Falcone Creative Services</div>
+  <div class="ft-links" style="justify-self:end">
+    <a href="https://linkedin.com/in/paulmfalcone" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="/services/">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script src="/main.js?v=11"></script>
+<script src="system.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lightbulb Social Video · FCS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Spectral:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+/* A fixed-size frame for rendering the social video: ?format=feed (1080x1350, default) or ?format=reel (1080x1920).
+   Rendered frame by frame by work/render-video.mjs, which calls window.__render(seconds) for each frame. */
+:root{--mark:#F5F0E8;--platinum:#B7C2CC;--W:1080px;--H:1350px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#0B1017}
+.frame{position:relative;width:var(--W);height:var(--H);overflow:hidden;
+  background:radial-gradient(85% 60% at 50% 44%,#22344F 0%,#141C27 58%,#0B1017 100%)}
+/* a faint version of the site's grid texture, a vignette and a whisper of grain */
+.frame::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.025) 1px,transparent 1px);background-size:60px 60px}
+.vignette{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(110% 85% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,0.5) 100%)}
+.grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+.bulbwrap{position:absolute;left:50%;top:50%;width:1000px;height:1000px;margin:-500px 0 0 -500px;transform-origin:50% 50%}
+.bulbwrap svg.bulb{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in}
+.brand{position:absolute;left:0;right:0;z-index:4;text-align:center}
+.wm{font-family:'Sora',sans-serif;font-size:58px;letter-spacing:-0.01em;line-height:1;white-space:nowrap}
+.wm .f{font-weight:600;color:#F5F0E8}
+.wm .c{font-weight:400;color:var(--platinum)}
+.wm span span{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="bulbwrap" id="bulbwrap"></div>
+  <div class="brand" id="brand">
+    <div class="wm" id="wm"><span class="f">Falcone</span> <span class="c">Creative Services</span></div>
+  </div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="/bulb/bulb-data.js"></script>
+<script src="/bulb/story-kit.js"></script>
+<script src="/bulb/seed-story.js"></script>
+<script>
+const reel = new URLSearchParams(location.search).get('format') === 'reel';
+const W = 1080, H = reel ? 1920 : 1350;
+document.documentElement.style.setProperty('--H', H + 'px');
+const $ = id => document.getElementById(id);
+
+// split the wordmark into letters so each one can bloom in on its own
+for (const word of $('wm').children) {
+  word.innerHTML = [...word.textContent].map(ch => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+}
+const letters = [...$('wm').querySelectorAll('span span')];
+
+const story = SeedStory.mount($('bulbwrap'), { pace: 0.85 });
+const { tl: storyTl, light } = story;
+const svg = story.svg, glow = svg.querySelector('#glow');
+
+// layout: where the bulb ends up and where the brand sits, for each format
+const L = reel
+  ? { bulbY: -120, bulbScale: 0.9, brandTop: 1335 }   // centred, and clear of the Reels caption and buttons at the bottom
+  : { bulbY: -128, bulbScale: 0.76, brandTop: 1005 };
+$('brand').style.top = L.brandTop + 'px';
+
+const master = gsap.timeline({ paused: true });
+master.add(storyTl.paused(false), 0);
+const lightAt = storyTl.labels.light;
+const outro = lightAt + 1.6;     // the light is up; the bulb lifts and the name comes in
+master
+  .set(letters, { opacity: 0 }, 0)
+  .to('#bulbwrap', { y: L.bulbY, scale: L.bulbScale, duration: 1.6, ease: 'power3.inOut' }, outro)
+  // each letter blooms out of a soft blur, like the specks did at the start
+  .fromTo(letters, { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out', stagger: 0.04 }, outro + 0.75)
+  // the warm light drifts gently while it holds, the way it follows the cursor on the site
+  .to(glow, { attr: { cx: 560, cy: 410 }, duration: 2.4, ease: 'sine.inOut' }, outro + 1.2)
+  .to(glow, { attr: { cx: 490, cy: 445 }, duration: 2.4, ease: 'sine.inOut' }, '>')
+  .to({}, { duration: 0.6 }, outro + 5.4);   // hold the final frame a moment
+
+const ambientStart = lightAt + 0.5;
+window.__duration = master.duration();
+// draw one exact moment: seek everything, then run the per-frame drawing once
+window.__render = t => {
+  master.seek(t, true);
+  light.ambient.time(Math.max(0, t - ambientStart), true);
+  gsap.ticker.tick();
+};
+window.__ready = document.fonts.ready.then(() => { window.__render(0); return true; });
+</script>
+</body>
+</html>

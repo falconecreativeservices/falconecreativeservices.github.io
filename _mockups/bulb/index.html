@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lightbulb Experiments · FCS mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F141B;--navy:#20324C;--platinum:#B7C2CC;--paper:#EFF1F4;--steel:#9FB1C2;--bg:#141D2A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--paper);font-family:'Sora',sans-serif;padding:48px 16px;min-height:100dvh}
+main{max-width:860px;margin:0 auto}
+h1{font-weight:600;font-size:1.5rem;text-align:center}
+.lede{text-wrap:balance;font-family:'Spectral',serif;font-style:italic;color:var(--steel);text-align:center;margin:0.5rem auto 2rem;max-width:540px;font-size:1.02rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;background:rgba(32,50,76,0.5);border:1px solid rgba(183,194,204,0.14);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .25s,transform .25s}
+a.card:hover{border-color:rgba(183,194,204,0.4);transform:translateY(-2px)}
+a.card:focus-visible{outline:2px solid var(--platinum);outline-offset:3px}
+.thumb{aspect-ratio:4/3;background:radial-gradient(70% 70% at 50% 45%,#22344F,#141C27);display:grid;place-items:center}
+.thumb img{width:46%;height:auto}
+.thumb.photo img{width:100%;height:100%;object-fit:cover}
+.body{padding:1rem 1.1rem 1.2rem}
+.phase{font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel)}
+.body h2{font-size:1rem;font-weight:600;margin-top:0.3rem}
+.body p{font-family:'Spectral',serif;color:var(--steel);font-size:0.95rem;line-height:1.5;margin-top:0.35rem}
+.foot{text-align:center;font-size:0.72rem;color:var(--steel);margin-top:2rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>The FCS lightbulb, animated</h1>
+  <p class="lede">Three experiments, in order: a clean vector of the logo, the story told in 2D, and the same story in 3D.</p>
+  <div class="cards">
+    <a class="card" href="vector.html">
+      <div class="thumb"><img src="fcs-mark.svg" alt="" width="1024" height="1024"></div>
+      <div class="body"><div class="phase">Phase 1</div><h2>The vector logo</h2><p>Traced from the 1024px image and split into parts. Compare it with the original, zoomed in.</p></div>
+    </a>
+    <a class="card" href="story.html">
+      <div class="thumb photo"><img src="thumb-story.jpg" alt="" width="600" height="600"></div>
+      <div class="body"><div class="phase">Phase 2</div><h2>The story in 2D</h2><p>The frame builds, the tree grows branch by branch, someone walks in and sits, and the light comes on.</p></div>
+    </a>
+    <a class="card" href="seed.html">
+      <div class="thumb"><img src="fcs-mark.svg" alt="" width="1024" height="1024"></div>
+      <div class="body"><div class="phase">v3 · Phase 2</div><h2>Seed to light</h2><p>Specks of light gather on the ground, a tree grows, and the camera pulls back to reveal the bulb.</p></div>
+    </a>
+    <a class="card" href="hero.html">
+      <div class="thumb"><img src="fcs-mark.svg" alt="" width="1024" height="1024"></div>
+      <div class="body"><div class="phase">v3 · Homepage</div><h2>Hero intro</h2><p>Seed to light plays as the homepage intro, then settles in behind the headline and photo. The light follows your cursor.</p></div>
+    </a>
+    <a class="card" href="ink.html">
+      <div class="thumb"><img src="fcs-mark.svg" alt="" width="1024" height="1024"></div>
+      <div class="body"><div class="phase">v2 · Phase 2</div><h2>Ink sketch</h2><p>A pen sketches the mark, ink floods each shape, then the walk and the light.</p></div>
+    </a>
+    <a class="card" href="3d.html">
+      <div class="thumb photo"><img src="thumb-3d.jpg" alt="" width="600" height="600"></div>
+      <div class="body"><div class="phase">Phase 3</div><h2>The story in 3D</h2><p>The same story inside a real glass bulb, in three styles: realistic glass, platinum line art and frosted.</p></div>
+    </a>
+  </div>
+  <p class="foot">Mockups only. Nothing here is on the live site.</p>
+</main>
+</body>
+</html>

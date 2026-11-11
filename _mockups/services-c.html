@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/Images/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Option C (Scroll Spine)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css?v=12">
+<style>
+/* ===== OPTION C — SCROLL SPINE ===== */
+.mk-hero{background:var(--ink);min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + 4rem) var(--g) 4rem calc(56px + var(--g));position:relative;overflow:hidden}
+.mk-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.04) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+.mk-hero>*{position:relative;z-index:1}
+.mk-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.6rem,6vw,5rem);font-weight:700;line-height:1;letter-spacing:-0.025em;color:var(--paper);margin-bottom:1.5rem;max-width:15ch}
+.mk-hero h1 em{font-style:normal;color:var(--platinum)}
+.mk-hero-sub{font-family:'Spectral',serif;font-size:1.15rem;line-height:1.7;color:var(--paper-86);max-width:52ch}
+.mk-hero-idx{display:flex;gap:1.5rem;margin-top:3rem;flex-wrap:wrap}
+.mk-hero-idx span{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--steel);border:1px solid rgba(183,194,204,0.2);border-radius:100px;padding:0.5rem 1rem}
+
+/* Panels */
+.mk-panel{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden}
+.mk-panel-media{position:relative;height:100vh;overflow:hidden}
+.mk-panel-media img,.mk-panel-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk-panel-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,20,27,0.1) 0%,rgba(15,20,27,0.65) 100%)}
+.mk-panel:nth-child(even) .mk-panel-media{order:2}
+.mk-panel:nth-child(even) .mk-panel-media::after{background:linear-gradient(270deg,rgba(15,20,27,0.1) 0%,rgba(15,20,27,0.65) 100%)}
+.mk-panel-body{padding:5rem calc(56px + var(--g));position:relative;z-index:2}
+.mk-panel:nth-child(even) .mk-panel-body{order:1}
+.mk-panel-bignum{font-family:'Sora',sans-serif;font-size:clamp(4rem,9vw,8rem);font-weight:700;line-height:0.8;letter-spacing:-0.04em;color:rgba(183,194,204,0.12);margin-bottom:1rem}
+.mk-panel-tag{font-family:'Sora',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);margin-bottom:0.85rem}
+.mk-panel-title{font-family:'Sora',sans-serif;font-size:clamp(2rem,3.6vw,3rem);font-weight:700;letter-spacing:-0.015em;color:var(--paper);line-height:1.02;margin-bottom:1.25rem}
+.mk-panel-title em{font-style:normal;color:var(--platinum)}
+.mk-panel-desc{font-family:'Spectral',serif;font-size:1.05rem;line-height:1.75;color:var(--paper-86);max-width:46ch;margin-bottom:1.5rem}
+.mk-panel-meta{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--steel);margin-bottom:2rem;display:flex;gap:1.25rem;flex-wrap:wrap}
+.mk-panel-meta span{position:relative;padding-left:1.25rem}
+.mk-panel-meta span::before{content:'';position:absolute;left:0;top:50%;width:5px;height:5px;border-radius:50%;background:var(--steel);transform:translateY(-50%)}
+.mk-panel-link{font-family:'Sora',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;border-bottom:1px solid var(--platinum);padding-bottom:0.35rem;transition:gap .3s}
+.mk-panel-link:hover{gap:1rem}
+.mk-panel.dark{background:var(--ink)}
+.mk-panel.paper{background:var(--navy)}
+
+/* progress dots */
+.mk-progress{position:fixed;right:1.75rem;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;gap:0.9rem}
+.mk-progress b{width:7px;height:7px;border-radius:50%;background:rgba(183,194,204,0.3);display:block}
+
+/* Process — redone clean, no animation */
+.mk-process{background:var(--paper);padding:6rem calc(56px + var(--g))}
+.mk-process-head{max-width:600px;margin-bottom:3.5rem}
+.mk-process-head .eyebrow{color:var(--navy)}
+.mk-process-head h2{font-family:'Sora',sans-serif;font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-0.01em;color:var(--ink);line-height:1.08}
+.mk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--navy)}
+.mk-step{padding:1.75rem 1.5rem 0 0;position:relative}
+.mk-step::before{content:'';position:absolute;top:-2px;left:0;width:9px;height:9px;border-radius:50%;background:var(--navy);transform:translateY(-50%)}
+.mk-step-n{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;color:var(--steel);margin-bottom:0.75rem}
+.mk-step-h{font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem;line-height:1.2}
+.mk-step-p{font-family:'Spectral',serif;font-size:0.94rem;line-height:1.65;color:#4A4A52}
+
+@media(max-width:900px){
+  .mk-hero{padding-left:var(--g)}
+  .mk-panel{grid-template-columns:1fr}
+  .mk-panel-media{height:52vh;order:1 !important}
+  .mk-panel-body{order:2 !important;padding:3rem var(--g)}
+  .mk-progress{display:none}
+  .mk-process{padding:4rem var(--g)}
+  .mk-steps{grid-template-columns:1fr;border-top:none}
+  .mk-step{border-top:2px solid var(--navy);padding:1.75rem 0 1.5rem}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="/" class="nav-logo"><img src="/Images/nav-logo.webp" alt="FCS"><span class="nav-wordmark">Falcone <span>Creative Services</span></span></a>
+  <ul class="nav-links">
+    <li class="nav-item"><a href="/services/">Services</a></li>
+    <li><a href="/work/">Work</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/newsletter/">Newsletter</a></li>
+  </ul>
+  <a href="/contact/" class="nav-cta">Contact</a>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mk-progress"><b></b><b></b><b></b><b></b><b></b></div>
+
+<!-- HERO -->
+<header class="mk-hero" id="main-content">
+  <div class="page-tag">Services</div>
+  <h1>Five crafts.<br><em>One obsessive</em> partner.</h1>
+  <p class="mk-hero-sub">Scroll through everything FCS does — each discipline in full, the way the work actually looks. No lists. No filler. Just what you get.</p>
+  <div class="mk-hero-idx">
+    <span>01 — Video &amp; Photo</span>
+    <span>02 — Web</span>
+    <span>03 — Content</span>
+    <span>04 — Design</span>
+    <span>05 — Strategy</span>
+  </div>
+</header>
+
+<!-- PANEL 01 VIDEO -->
+<section class="mk-panel">
+  <div class="mk-panel-media"><video src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Products%202026.mp4" autoplay muted loop playsinline></video></div>
+  <div class="mk-panel-body">
+    <div class="mk-panel-bignum">01</div>
+    <div class="mk-panel-tag">Production</div>
+    <div class="mk-panel-title">Video &amp; <em>Photo</em></div>
+    <p class="mk-panel-desc">Corporate interviews, brand films, industrial showcases, and product photography. 15+ years behind the lens — concept through final delivery, no handoffs.</p>
+    <div class="mk-panel-meta"><span>Interviews</span><span>Brand Films</span><span>Product</span></div>
+    <a class="mk-panel-link" href="/services/video/">Explore Video &rarr;</a>
+  </div>
+</section>
+
+<!-- PANEL 02 WEB -->
+<section class="mk-panel dark">
+  <div class="mk-panel-media"><img src="/Images/Web Hero Final.webp" alt="Web design"></div>
+  <div class="mk-panel-body">
+    <div class="mk-panel-bignum">02</div>
+    <div class="mk-panel-tag">Development</div>
+    <div class="mk-panel-title">Web <em>Design</em></div>
+    <p class="mk-panel-desc">A fully designed site with domain and hosting, or a fresh coat of paint on what you have. Every project is built to convert — not just to look good.</p>
+    <div class="mk-panel-meta"><span>WordPress</span><span>Squarespace</span><span>Custom</span></div>
+    <a class="mk-panel-link" href="/services/web/">Explore Web &rarr;</a>
+  </div>
+</section>
+
+<!-- PANEL 03 CONTENT -->
+<section class="mk-panel">
+  <div class="mk-panel-media"><img src="/Images/Home Office Content.webp" alt="Content"></div>
+  <div class="mk-panel-body">
+    <div class="mk-panel-bignum">03</div>
+    <div class="mk-panel-tag">Content</div>
+    <div class="mk-panel-title">Copy &amp; <em>Content</em></div>
+    <p class="mk-panel-desc">Blogs, email campaigns, LinkedIn, and print collateral. Every piece is written to your voice — not a template — and built to pull double duty across every channel.</p>
+    <div class="mk-panel-meta"><span>Blogs</span><span>Email</span><span>Social</span></div>
+    <a class="mk-panel-link" href="/services/content/">Explore Content &rarr;</a>
+  </div>
+</section>
+
+<!-- PANEL 04 DESIGN -->
+<section class="mk-panel dark">
+  <div class="mk-panel-media"><img src="/Images/Don Ruperto Catalog Example.webp" alt="Design and print"></div>
+  <div class="mk-panel-body">
+    <div class="mk-panel-bignum">04</div>
+    <div class="mk-panel-tag">Design</div>
+    <div class="mk-panel-title">Design &amp; <em>Print</em></div>
+    <p class="mk-panel-desc">Brand collateral, catalogs, brochures, and pricing sheets. Design built to hold up in print and look right in every format — from a business card to a 40-page catalog.</p>
+    <div class="mk-panel-meta"><span>Catalogs</span><span>Brochures</span><span>Collateral</span></div>
+    <a class="mk-panel-link" href="/services/design/">Explore Design &rarr;</a>
+  </div>
+</section>
+
+<!-- PANEL 05 STRATEGY -->
+<section class="mk-panel">
+  <div class="mk-panel-media"><img src="/Images/Systems Graphic.webp" alt="Strategy and systems"></div>
+  <div class="mk-panel-body">
+    <div class="mk-panel-bignum">05</div>
+    <div class="mk-panel-tag">Consulting</div>
+    <div class="mk-panel-title">Strategy &amp; <em>Systems</em></div>
+    <p class="mk-panel-desc">CRM setup, email marketing systems, and operational consulting. Built around your workflow — not a generic playbook. Most clients find this is what ties everything else together.</p>
+    <div class="mk-panel-meta"><span>HoneyBook</span><span>Mailchimp</span><span>Ops</span></div>
+    <a class="mk-panel-link" href="/services/strategy/">Explore Strategy &rarr;</a>
+  </div>
+</section>
+
+<!-- PROCESS (redone, static, no awkward animation) -->
+<section class="mk-process">
+  <div class="mk-process-head">
+    <div class="eyebrow dark">How It Works</div>
+    <h2>Simple by design.</h2>
+  </div>
+  <div class="mk-steps">
+    <div class="mk-step"><div class="mk-step-n">01 — Discover</div><div class="mk-step-h">Start with a conversation.</div><p class="mk-step-p">No intake forms or funnels. We talk about what you need, what you've tried, and what success looks like.</p></div>
+    <div class="mk-step"><div class="mk-step-n">02 — Propose</div><div class="mk-step-h">Get a clear proposal.</div><p class="mk-step-p">A straightforward scope, timeline, and price. No surprises — if something changes, we talk first.</p></div>
+    <div class="mk-step"><div class="mk-step-n">03 — Build</div><div class="mk-step-h">Work together, directly.</div><p class="mk-step-p">You work with me — not an account manager. Every revision and decision runs through one person.</p></div>
+    <div class="mk-step"><div class="mk-step-n">04 — Deliver</div><div class="mk-step-h">Stay in it for the long game.</div><p class="mk-step-p">Most clients come back because the work holds up — and one trusted partner beats a vendor list.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="position:relative">
+  <div style="width:100%;padding:7rem var(--g);text-align:center;display:flex;flex-direction:column;align-items:center">
+    <div class="eyebrow" style="margin-bottom:0.75rem">Get in Touch</div>
+    <h2 class="h-disp" style="margin-bottom:0.85rem">Ready to get started?</h2>
+    <p class="body-lg" style="max-width:380px;margin:0 auto 2.5rem">Tell me what you're working on. Every project starts with a conversation.</p>
+    <a href="/contact/" class="btn-p">Let's talk &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo" style="justify-self:start"><img src="/Images/nav-logo.webp" alt="FCS"><span class="ft-wm">Falcone Creative Services</span></div>
+  <div class="ft-copy" style="justify-self:center;text-align:center">&copy; 2026 Falcone Creative Services</div>
+  <div class="ft-links" style="justify-self:end"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div>
+</footer>
+
+<script src="/main.js?v=11"></script>
+</body>
+</html>

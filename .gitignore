@@ -21,3 +21,6 @@ FCS_CLAUDE_CODE_BRIEFING.md
 # Build output and tools
 node_modules/
 dist/
+
+# Mockup scratch renders (regenerable, ~100 MB)
+_mockups/bulb/work/

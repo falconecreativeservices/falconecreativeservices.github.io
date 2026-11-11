@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Spectral:ital@1&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:radial-gradient(90% 120% at 18% 0%,#2a4060 0%,#20324C 35%,#0F141B 85%);color:#EFF1F4;display:flex;align-items:center;padding:0 84px;gap:72px;font-family:'Spectral',serif;position:relative}
+body::after{content:'';position:absolute;inset:0;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px}
+.left{flex:1}
+.av{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid rgba(183,194,204,0.45);box-shadow:0 0 80px rgba(183,194,204,0.18);margin-bottom:34px;display:block}
+h1{font-family:'Sora',sans-serif;font-weight:600;font-size:68px;letter-spacing:-0.02em;line-height:1}
+p{font-style:italic;font-size:30px;color:#9FB1C2;margin-top:18px;line-height:1.35}
+.url{font-family:'Sora',sans-serif;font-weight:500;font-size:20px;letter-spacing:0.04em;color:#B7C2CC;margin-top:34px;display:flex;align-items:center;gap:12px}
+.url img{width:26px;height:26px}
+.grid{display:grid;grid-template-columns:repeat(2,190px);gap:18px}
+.t{width:190px;height:190px;border-radius:16px;overflow:hidden;background:#20324C;border:1px solid rgba(183,194,204,0.16);position:relative}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t.m img{inset:0;margin:auto;width:58%;height:58%;object-fit:contain}
+</style></head>
+<body>
+<div class="left">
+  <img class="av" src="/Images/Paul Avatar.webp">
+  <h1>Paul Falcone</h1>
+  <p>Marketer, creative and freelancer.<br>Everything I make, in one place.</p>
+  <div class="url"><img src="/Images/fcs-mark-platinum.webp">falconecreativeservices.com/links</div>
+</div>
+<div class="grid">
+  <div class="t m"><img src="/Images/fcs-mark-platinum.webp"></div>
+  <div class="t m"><img src="/Images/Dear Hope Logo edit.webp"></div>
+  <div class="t"><img src="/Images/Scan The Sky Dear Hope Album.webp"></div>
+  <div class="t"><img src="/Images/Sleep Season We Must Be Broken Album.webp" style="object-position:100% 50%"></div>
+</div>
+</body></html>

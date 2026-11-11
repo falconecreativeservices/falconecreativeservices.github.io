@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/Images/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Option B (Studio Mosaic)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css?v=12">
+<style>
+/* ===== OPTION B — STUDIO MOSAIC ===== */
+.mk-hero{background:var(--ink);padding:calc(var(--nav-h) + 6rem) var(--g) 4rem calc(56px + var(--g));position:relative;overflow:hidden}
+.mk-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.04) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+.mk-hero>*{position:relative;z-index:1}
+.mk-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.2rem,4.8vw,3.8rem);font-weight:700;line-height:1.04;letter-spacing:-0.02em;color:var(--paper);margin-bottom:1.25rem;max-width:18ch}
+.mk-hero h1 em{font-style:normal;color:var(--platinum)}
+.mk-hero-sub{font-family:'Spectral',serif;font-size:1.1rem;line-height:1.7;color:var(--paper-86);max-width:56ch}
+
+/* Bento mosaic */
+.mk-mosaic{background:var(--ink);padding:1rem var(--g) 5rem;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;gap:14px}
+.mk-tile{position:relative;overflow:hidden;border-radius:14px;text-decoration:none;display:block;background:var(--navy);border:1px solid rgba(183,194,204,0.08)}
+.mk-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,1,.3,1);filter:brightness(0.62) saturate(0.9)}
+.mk-tile:hover img{transform:scale(1.06);filter:brightness(0.72) saturate(1)}
+.mk-tile-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(150deg,rgba(15,20,27,0.15) 0%,rgba(15,20,27,0.35) 50%,rgba(15,20,27,0.9) 100%)}
+.mk-tile-body{position:absolute;inset:0;z-index:2;padding:1.75rem;display:flex;flex-direction:column;justify-content:flex-end}
+.mk-tile-num{position:absolute;top:1.5rem;left:1.75rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;color:rgba(183,194,204,0.7)}
+.mk-tile-tag{font-family:'Sora',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--platinum);margin-bottom:0.5rem}
+.mk-tile-title{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-0.01em;color:var(--paper);line-height:1.05;margin-bottom:0.4rem}
+.mk-tile-desc{font-family:'Spectral',serif;font-size:0.92rem;line-height:1.6;color:var(--paper-86);max-width:40ch;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,margin .45s ease}
+.mk-tile:hover .mk-tile-desc{max-height:8rem;opacity:1;margin-top:0.5rem}
+.mk-tile-link{font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--platinum);margin-top:0.9rem;display:inline-flex;align-items:center;gap:0.5rem}
+.mk-tile-link .ar{transition:transform .3s}
+.mk-tile:hover .mk-tile-link .ar{transform:translateX(5px)}
+
+/* tile spans */
+.t-video{grid-column:span 4;grid-row:span 2}
+.t-web{grid-column:span 2;grid-row:span 2}
+.t-design{grid-column:span 2;grid-row:span 2}
+.t-content{grid-column:span 2;grid-row:span 1}
+.t-strategy{grid-column:span 2;grid-row:span 1}
+
+/* CTA tile inside mosaic */
+.mk-tile-cta{grid-column:span 2;grid-row:span 1;background:var(--navy);border-radius:14px;padding:1.75rem;display:flex;flex-direction:column;justify-content:center;text-decoration:none;border:1px solid rgba(183,194,204,0.14)}
+.mk-tile-cta:hover{background:#26406090}
+.mk-tile-cta .h{font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:700;color:var(--paper);line-height:1.1;margin-bottom:0.5rem}
+.mk-tile-cta .l{font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--platinum);display:inline-flex;gap:0.5rem}
+
+/* What you get band */
+.mk-band{background:var(--paper);padding:6rem calc(56px + var(--g))}
+.mk-band-head{max-width:640px;margin-bottom:3.5rem}
+.mk-band-head .eyebrow{color:var(--navy)}
+.mk-band-head h2{font-family:'Sora',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-0.01em;color:var(--ink);line-height:1.1}
+.mk-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.mk-pt-n{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;color:var(--steel);margin-bottom:0.9rem}
+.mk-pt-h{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem;border-top:2px solid var(--navy);padding-top:1rem}
+.mk-pt-p{font-family:'Spectral',serif;font-size:0.98rem;line-height:1.7;color:#4A4A52}
+
+@media(max-width:900px){
+  .mk-hero{padding-left:var(--g)}
+  .mk-mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .t-video,.t-web,.t-design,.t-content,.t-strategy,.mk-tile-cta{grid-column:span 2;grid-row:span 1;min-height:220px}
+  .t-video{grid-row:span 1}
+  .mk-tile-desc{max-height:8rem;opacity:1;margin-top:0.5rem}
+  .mk-band{padding:4rem var(--g)}
+  .mk-pts{grid-template-columns:1fr;gap:2rem}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="/" class="nav-logo"><img src="/Images/nav-logo.webp" alt="FCS"><span class="nav-wordmark">Falcone <span>Creative Services</span></span></a>
+  <ul class="nav-links">
+    <li class="nav-item"><a href="/services/">Services</a></li>
+    <li><a href="/work/">Work</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/newsletter/">Newsletter</a></li>
+  </ul>
+  <a href="/contact/" class="nav-cta">Contact</a>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<header class="mk-hero" id="main-content">
+  <div class="page-tag">The Studio</div>
+  <h1>One studio. Five ways to make your business <em>look the part.</em></h1>
+  <p class="mk-hero-sub">Video, web, content, design, and strategy — each with its own craft, all held to the same standard. Hover any tile to see what's inside.</p>
+</header>
+
+<!-- MOSAIC -->
+<section class="mk-mosaic">
+  <a class="mk-tile t-video" href="/services/video/">
+    <img src="/Images/Video Hero.webp" alt="Video and photo">
+    <div class="mk-tile-grad"></div>
+    <span class="mk-tile-num">01</span>
+    <div class="mk-tile-body">
+      <div class="mk-tile-tag">Production</div>
+      <div class="mk-tile-title">Video &amp; Photo</div>
+      <p class="mk-tile-desc">Corporate interviews, brand films, industrial showcases, and product photography. 15+ years behind the lens — concept through final delivery.</p>
+      <span class="mk-tile-link">Explore <span class="ar">&rarr;</span></span>
+    </div>
+  </a>
+
+  <a class="mk-tile t-web" href="/services/web/">
+    <img src="/Images/Web Hero Final.webp" alt="Web design">
+    <div class="mk-tile-grad"></div>
+    <span class="mk-tile-num">02</span>
+    <div class="mk-tile-body">
+      <div class="mk-tile-tag">Development</div>
+      <div class="mk-tile-title">Web Design</div>
+      <p class="mk-tile-desc">A fully designed site, or a fresh coat of paint on what you have. Built to convert — not just to look good.</p>
+      <span class="mk-tile-link">Explore <span class="ar">&rarr;</span></span>
+    </div>
+  </a>
+
+  <a class="mk-tile t-design" href="/services/design/">
+    <img src="/Images/hbz-collections-spread.webp" alt="Design and print">
+    <div class="mk-tile-grad"></div>
+    <span class="mk-tile-num">04</span>
+    <div class="mk-tile-body">
+      <div class="mk-tile-tag">Design</div>
+      <div class="mk-tile-title">Design &amp; Print</div>
+      <p class="mk-tile-desc">Catalogs, brochures, pricing sheets, and brand collateral — from a business card to a 40-page catalog.</p>
+      <span class="mk-tile-link">Explore <span class="ar">&rarr;</span></span>
+    </div>
+  </a>
+
+  <a class="mk-tile t-content" href="/services/content/">
+    <img src="/Images/Home Office Content.webp" alt="Copy and content">
+    <div class="mk-tile-grad"></div>
+    <span class="mk-tile-num">03</span>
+    <div class="mk-tile-body">
+      <div class="mk-tile-tag">Content</div>
+      <div class="mk-tile-title">Copy &amp; Content</div>
+      <p class="mk-tile-desc">Blogs, email, LinkedIn, and print — written to your voice, built to pull double duty across channels.</p>
+      <span class="mk-tile-link">Explore <span class="ar">&rarr;</span></span>
+    </div>
+  </a>
+
+  <a class="mk-tile t-strategy" href="/services/strategy/">
+    <img src="/Images/Systems Graphic.webp" alt="Strategy and systems">
+    <div class="mk-tile-grad"></div>
+    <span class="mk-tile-num">05</span>
+    <div class="mk-tile-body">
+      <div class="mk-tile-tag">Consulting</div>
+      <div class="mk-tile-title">Strategy &amp; Systems</div>
+      <p class="mk-tile-desc">CRM setup, email systems, and operational consulting — the thread that ties everything else together.</p>
+      <span class="mk-tile-link">Explore <span class="ar">&rarr;</span></span>
+    </div>
+  </a>
+
+  <a class="mk-tile-cta" href="/contact/">
+    <div class="h">Not sure where to start?</div>
+    <span class="l">Let's talk it through &rarr;</span>
+  </a>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="mk-band">
+  <div class="mk-band-head">
+    <div class="eyebrow dark">Why It Works</div>
+    <h2>The same person, from first call to final file.</h2>
+  </div>
+  <div class="mk-pts">
+    <div>
+      <div class="mk-pt-n">01</div>
+      <div class="mk-pt-h">One point of contact</div>
+      <p class="mk-pt-p">You work with me — not an account manager or a junior hire. Every email, revision, and decision runs through the person doing the work.</p>
+    </div>
+    <div>
+      <div class="mk-pt-n">02</div>
+      <div class="mk-pt-h">Everything talks to everything</div>
+      <p class="mk-pt-p">Your video, your site, your print, and your systems are built by one hand — so the brand stays consistent across every format.</p>
+    </div>
+    <div>
+      <div class="mk-pt-n">03</div>
+      <div class="mk-pt-h">In it for the long game</div>
+      <p class="mk-pt-p">Most FCS clients don't come for a single project. They come back because the work holds up — and a trusted partner beats a vendor list.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="position:relative">
+  <div style="width:100%;padding:7rem var(--g);text-align:center;display:flex;flex-direction:column;align-items:center">
+    <div class="eyebrow" style="margin-bottom:0.75rem">Get in Touch</div>
+    <h2 class="h-disp" style="margin-bottom:0.85rem">Ready to get started?</h2>
+    <p class="body-lg" style="max-width:380px;margin:0 auto 2.5rem">Tell me what you're working on. Every project starts with a conversation.</p>
+    <a href="/contact/" class="btn-p">Let's talk &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo" style="justify-self:start"><img src="/Images/nav-logo.webp" alt="FCS"><span class="ft-wm">Falcone Creative Services</span></div>
+  <div class="ft-copy" style="justify-self:center;text-align:center">&copy; 2026 Falcone Creative Services</div>
+  <div class="ft-links" style="justify-self:end"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div>
+</footer>
+
+<script src="/main.js?v=11"></script>
+</body>
+</html>

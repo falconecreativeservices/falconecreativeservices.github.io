@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lightbulb Vector · FCS mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F141B;--navy:#20324C;--platinum:#B7C2CC;--paper:#EFF1F4;--steel:#9FB1C2;--bg:#141D2A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--paper);font-family:'Sora',sans-serif;padding:24px 16px 48px}
+header{text-align:center;max-width:620px;margin:0 auto}
+header a{color:var(--steel);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+header a:hover{color:var(--paper)}
+h1{font-weight:600;font-size:1.15rem;margin-top:0.6rem}
+header p{text-wrap:balance;font-family:'Spectral',serif;font-style:italic;color:var(--steel);margin-top:0.3rem;font-size:0.98rem}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin:1.2rem 0}
+.tabs button,.dl a{font:500 0.78rem 'Sora',sans-serif;letter-spacing:0.03em;color:var(--paper);background:rgba(32,50,76,0.55);border:1px solid rgba(183,194,204,0.25);border-radius:8px;padding:0.6rem 1rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tabs button[aria-pressed="true"]{background:var(--platinum);color:var(--ink);border-color:var(--platinum)}
+.tabs button:hover,.dl a:hover{border-color:var(--platinum)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--platinum);outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:980px;margin:0 auto}
+figure{background:var(--navy);border-radius:12px;overflow:hidden;border:1px solid rgba(183,194,204,0.12)}
+.view{position:relative;aspect-ratio:1;overflow:hidden}
+.view img,.view svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.zoom .view img,.zoom .view svg{transform:scale(3.2);transform-origin:44% 56%}
+.zoom .raster img{image-rendering:pixelated}
+figcaption{padding:0.8rem 1rem;font-size:0.78rem;color:var(--steel);display:flex;justify-content:space-between;gap:1rem}
+figcaption b{color:var(--paper);font-weight:600}
+.parts-key{display:none;flex-wrap:wrap;gap:0.4rem 1rem;justify-content:center;font-size:0.75rem;color:var(--steel);margin-top:12px}
+.parts .parts-key{display:flex}
+#wrap:not(.parts) #parts,.parts #vec{display:none}
+.parts-key span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.stats{max-width:980px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:rgba(32,50,76,0.45);border:1px solid rgba(183,194,204,0.12);border-radius:10px;padding:0.9rem 1rem}
+.stat b{display:block;font-size:1.25rem;font-weight:600}
+.stat span{font-size:0.75rem;color:var(--steel)}
+.dl{display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-top:20px}
+.note{max-width:640px;margin:18px auto 0;font-family:'Spectral',serif;color:var(--steel);font-size:0.98rem;line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">FCS lightbulb experiments</a>
+  <h1>Phase 1 · A clean vector logo</h1>
+  <p>The original 1024px logo image, traced into a vector that scales to any size and splits into parts that can animate on their own.</p>
+</header>
+
+<div class="tabs" role="group" aria-label="Comparison view">
+  <button type="button" data-view="side" aria-pressed="true">Side by side</button>
+  <button type="button" data-view="zoom" aria-pressed="false">Zoomed in</button>
+  <button type="button" data-view="parts" aria-pressed="false">The parts</button>
+</div>
+
+<div id="wrap" class="side">
+  <div class="pair">
+    <figure class="raster">
+      <div class="view"><img src="../../Images/fcs-mark.png" alt="The original logo image" width="1024" height="1024"></div>
+      <figcaption><b>Original</b><span>1024px PNG, 1-bit edges</span></figcaption>
+    </figure>
+    <figure>
+      <div class="view"><img id="vec" src="fcs-mark.svg" alt="The new vector logo" width="1024" height="1024"><svg id="parts" viewBox="0 0 1024 1024" aria-label="The vector split into its parts" role="img"></svg></div>
+      <figcaption><b>New vector</b><span>SVG, sharp at any size</span></figcaption>
+    </figure>
+  </div>
+  <div class="parts-key">
+    <span style="--c:#7AAAFF">Glass outline</span><span style="--c:#78DC78">Tree</span><span style="--c:#FF7878">Figure</span><span style="--c:#E6C85A">Ground</span><span style="--c:#C88CFF">Base (3 pieces)</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>98.8%</b><span>pixel overlap with the original</span></div>
+  <div class="stat"><b>1px</b><span>largest difference anywhere on the edges</span></div>
+  <div class="stat"><b>7 parts</b><span>outline, tree, figure, ground, three base pieces</span></div>
+  <div class="stat"><b>22 KB</b><span>compressed file size (58 KB raw)</span></div>
+</div>
+
+<div class="dl">
+  <a href="fcs-mark.svg" download>Download SVG</a>
+  <a href="fcs-mark-4096.png" download>Download 4096px PNG</a>
+</div>
+<p class="note">The remaining differences are along the edges of the original image, which had hard, unsmoothed pixel edges with no anti-aliasing. The vector smooths those stair-steps into clean curves. Zoom in to compare.</p>
+
+<script src="bulb-data.js"></script>
+<script>
+const wrap = document.getElementById('wrap'), parts = document.getElementById('parts');
+const colors = { ring: '#7AAAFF', tree: '#78DC78', figure: '#FF7878', ground: '#E6C85A', base1: '#C88CFF', base2: '#C88CFF', base3: '#C88CFF' };
+parts.innerHTML = Object.entries(colors).map(([k, c]) => `<path fill="${c}" fill-rule="evenodd" d="${BULB.parts[k]}"/>`).join('');
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  wrap.className = v;
+}));
+</script>
+</body>
+</html>

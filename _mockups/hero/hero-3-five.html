@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/Images/favicon.png">
+  <link rel="apple-touch-icon" href="/Images/favicon.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero mockup: Five at once</title>
+<meta name="description" content="One person, fully invested. Video, web design, content, print, and strategy for businesses that want creative work done right.">
+<meta property="og:title" content="Falcone Creative Services">
+<meta property="og:description" content="One person, fully invested. Video, web design, content, print, and strategy for businesses that want creative work done right.">
+<meta property="og:image" content="https://falconecreativeservices.com/Images/og-image.jpg">
+<meta property="og:url" content="https://falconecreativeservices.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://falconecreativeservices.com/Images/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preload" href="/Images/On Set.webp" as="image" fetchpriority="high">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/style.css?v=15">
+<script>
+/* Display settings (footer link): apply saved choices before the page paints. fcsCalm() is true when
+   the visitor asked for less motion, either on their device or in Display settings. */
+(function(){try{var p=JSON.parse(localStorage.getItem('fcs-display')||'{}'),c=document.documentElement.classList;if(p.cursor)c.add('a11y-cursor');if(p.calm)c.add('a11y-calm');}catch(e){}})();
+window.fcsCalm=function(){return document.documentElement.classList.contains('a11y-calm')||window.matchMedia('(prefers-reduced-motion:reduce)').matches;};
+</script>
+<style>
+/* ── Services index (list on the left, live preview on the right) ── */
+#services{
+  --fg:var(--ink); --fg2:#3E3E46; --fg3:#565B64; --dim:rgba(15,20,27,0.62);
+  --hair:rgba(15,20,27,0.1); --mono:#5F6C79; --accent:var(--navy);
+  --pad:clamp(1.5rem,2.6vw,2.5rem); --row-y:0.9rem; --e:cubic-bezier(.22,1,.36,1);
+}
+#services .stage{margin-top:2.25rem;background:#fff;border:1px solid rgba(15,20,27,0.08);border-radius:10px}
+#services .stage-body{padding:var(--pad)}
+#services .stage-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem 2.5rem;padding:1.25rem var(--pad);border-top:1px solid var(--hair)}
+#services .stage-note{margin:0;flex:1;font-family:'Spectral',serif;font-size:0.98rem;line-height:1.6;color:var(--fg3)}
+#services .stage-foot .section-btn{white-space:nowrap;flex-shrink:0}
+.idx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,3vw,3rem);align-items:center}
+.idx-list{list-style:none;margin:0;padding:0}
+.idx-list li + li{border-top:1px solid var(--hair)}
+.idx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0.25rem 1rem;padding:var(--row-y) 0;text-decoration:none;border-radius:4px}
+.idx-row:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.idx-name{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(1.15rem,1.6vw,1.35rem);letter-spacing:-0.015em;line-height:1.25;color:var(--dim);transition:color .25s}
+.idx-plat{font-family:'Sora',sans-serif;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mono);align-self:center;font-weight:500}
+.idx-what{grid-column:1/-1;font-family:'Spectral',serif;font-size:0.95rem;line-height:1.5;color:var(--fg3);transition:color .25s}
+.idx-go{grid-column:1/-1;font-family:'Sora',sans-serif;font-size:0.74rem;font-weight:600;letter-spacing:0.03em;color:var(--accent);height:0;overflow:hidden;opacity:0;transition:opacity .25s}
+.idx-row:hover .idx-name,.idx-row.is-active .idx-name{color:var(--fg)}
+.idx-row.is-active .idx-what{color:var(--fg2)}
+/* desktop: no extra line on hover (it would push the rows below and make the list jump);
+   the active row gets an arrow instead. Phones show the link line on every row. */
+.idx-name::after{content:'\2192';display:inline-block;margin-left:0.45rem;opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
+.idx-row.is-active .idx-name::after{opacity:1;transform:none}
+.idx-thumb{display:none}
+.idx-card.idx-thumb{display:none;position:relative}
+.idx-preview{position:relative;margin:0;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:var(--ink)}
+.idx-preview>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .5s var(--e),transform 1s var(--e)}
+.idx-preview>.on{opacity:1;transform:none}
+/* pause control for the clip (shown only while the video is the active preview) */
+.idx-preview>.idx-toggle{position:absolute;inset:auto 1rem 1rem auto;width:auto;height:auto;opacity:1;transform:none;z-index:3;font-family:'Sora',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.02em;color:var(--paper);background:rgba(15,20,27,0.62);border:1px solid rgba(183,194,204,0.3);border-radius:7px;padding:0.55rem 1rem;min-height:40px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:none;transition:background .2s,opacity .3s}
+.idx-preview>.idx-toggle:hover{background:rgba(15,20,27,0.85)}
+.idx-preview>.idx-toggle:focus-visible{outline:2px solid var(--platinum);outline-offset:2px}
+.idx-preview>.idx-toggle[hidden]{display:none}
+/* HTML "pictures" for the two services that aren't a photo */
+.idx-card{display:flex;flex-direction:column;justify-content:center;gap:0.9rem;padding:clamp(1.5rem,4vw,3.5rem);background:linear-gradient(160deg,#20324C 0%,#0F141B 100%);overflow:hidden}
+.idx-card>*{position:relative;z-index:1}
+.idx-card .idx-card-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0.2;filter:grayscale(0.3)}
+.idx-card .idx-card-bg + .idx-card-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(15,20,27,0.85) 0%,rgba(15,20,27,0.35) 100%)}
+.idx-card p{font-family:'Spectral',serif;font-style:italic;font-size:clamp(1.2rem,2.2vw,1.9rem);line-height:1.3;color:var(--paper);margin:0;max-width:24ch}
+.idx-card .mono{font-family:'Sora',sans-serif;font-size:clamp(0.62rem,0.9vw,0.75rem);letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);font-weight:500}
+/* systems: a faint photo under the site's grid-line texture, and two automations that run when you hover */
+.idx-card .idx-card-shade.grid{background:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(15,20,27,0.88) 0%,rgba(15,20,27,0.6) 100%)}
+.pipes{display:grid;grid-template-columns:auto auto;justify-content:center;align-self:center;gap:1.25rem clamp(2rem,5vw,4.5rem)}
+.pipes .mono{display:block;margin-bottom:0.9rem}
+.pipes>div{transition:opacity .4s}
+.pipes>div.waiting{opacity:0.4}
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:0.85rem}
+.pipe li,.pipe>span{font-family:'Sora',sans-serif;font-size:clamp(0.68rem,1vw,0.82rem);letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);display:flex;align-items:center;gap:0.9rem;transition:color .3s;font-weight:500}
+.pipe li::before,.pipe>span::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid var(--steel);flex-shrink:0;transition:background .3s,border-color .3s}
+.pipe li.done,.pipe>span.done{color:var(--paper)}
+.pipe li.done::before,.pipe>span.done::before{background:var(--platinum);border-color:var(--platinum)}
+@media(max-width:900px){
+  #services .stage-foot{flex-direction:column;align-items:flex-start}
+  .idx{grid-template-columns:1fr}
+  .idx-preview{display:none}
+  .idx-name{color:var(--fg)}
+  .idx-go{height:auto;opacity:1;margin-top:0.35rem}
+  .idx-name::after{display:none}
+  .idx-thumb{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-top:0.75rem}
+  .idx-card.idx-thumb{display:flex;position:relative;padding:1.5rem}
+  /* same 16:10 shape as the other thumbnails; overflow stays visible so the box can grow on very narrow phones instead of cutting the lists off */
+  .idx-card.idx-thumb.sys{aspect-ratio:16/10;padding:1.25rem;overflow:visible}
+  .idx-card.idx-thumb.sys>.idx-card-bg,.idx-card.idx-thumb.sys>.idx-card-shade{border-radius:inherit}
+  .idx-thumb .pipes{gap:0.75rem clamp(1rem,4vw,3rem)}
+  .idx-thumb .pipes .mono{margin-bottom:0.6rem;font-size:clamp(0.58rem,1.5vw,0.75rem)}
+  .idx-thumb .pipe{gap:clamp(0.55rem,1.6vw,0.85rem)}
+  .idx-thumb .pipe>span{font-size:clamp(0.6rem,1.7vw,0.82rem);letter-spacing:0.04em;gap:0.55rem;align-items:flex-start;line-height:1.35}
+  .idx-thumb .pipe>span::before{margin-top:0.2em;width:6px;height:6px}
+  .idx-row{text-align:left}
+}
+</style>
+
+<style>
+.mk-switch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;display:flex;gap:4px;padding:5px;background:rgba(10,15,23,0.92);border:1px solid rgba(183,194,204,0.25);border-radius:10px;font-family:'Sora',sans-serif;font-size:0.72rem;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.mk-switch a{color:rgba(239,241,244,0.75);text-decoration:none;padding:0.45rem 0.75rem;border-radius:7px;white-space:nowrap}
+.mk-switch a:hover{color:var(--paper)}
+.mk-switch a.on{background:var(--platinum);color:var(--ink);font-weight:600}
+@media(max-width:640px){.mk-switch{font-size:0.62rem;max-width:calc(100vw - 16px);overflow-x:auto}.mk-switch a{padding:0.4rem 0.5rem}}
+/* shared: pause control */
+.hx-pause{position:absolute;right:0;bottom:-3.25rem;z-index:5;font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;color:var(--paper);background:rgba(15,20,27,0.55);border:1px solid rgba(183,194,204,0.3);border-radius:7px;padding:0.5rem 0.95rem;min-height:36px;cursor:none}
+.hx-pause:hover{background:rgba(15,20,27,0.85)}
+.hx-pause:focus-visible{outline:2px solid var(--platinum);outline-offset:2px}
+.hx-cap{position:absolute;left:0;bottom:-3.1rem;font-family:'Sora',sans-serif;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel)}
+.hx-cap b{color:var(--paper);font-weight:600;margin-left:0.5rem;letter-spacing:0.04em;text-transform:none;font-size:0.82rem}
+
+.hx3 .hero-mark-bg{display:none}
+.fv{position:relative;width:min(560px,100%);aspect-ratio:1/0.9;display:grid;grid-template-columns:1fr 1fr 0.9fr;grid-template-rows:1.15fr 0.85fr 0.9fr;gap:8px;margin-bottom:3rem}
+.fv-t{position:relative;border-radius:6px;overflow:hidden;background:#0b0f15;border:1px solid rgba(183,194,204,0.12);opacity:0.5;transition:opacity .6s,border-color .6s,transform .6s cubic-bezier(.22,1,.36,1)}
+.fv-t.on{opacity:1;border-color:rgba(183,194,204,0.55);transform:translateY(-2px)}
+.fv-t>img,.fv-t>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fv-k{position:absolute;left:8px;bottom:7px;font-family:'Sora',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--paper);background:rgba(15,20,27,0.6);padding:0.2rem 0.45rem;border-radius:4px}
+.fv-video{grid-column:1/3;grid-row:1}
+.fv-print{grid-column:3;grid-row:1/3}
+.fv-print img{opacity:0;transition:opacity .5s}
+.fv-print img.on{opacity:1}
+.fv-bulb{grid-column:1;grid-row:2;display:flex;align-items:center;justify-content:center;background:radial-gradient(closest-side,rgba(183,194,204,0.16),transparent 80%),#0b0f15;opacity:1}
+.fv-bulb img{position:static;width:72%;height:72%;object-fit:contain;opacity:0.55;transition:opacity .4s,filter .4s}
+.fv-bulb.flash img{opacity:0.95;filter:drop-shadow(0 0 14px rgba(239,241,244,0.55))}
+.fv-copy{grid-column:2;grid-row:2;display:flex;align-items:center;padding:0.9rem;background:linear-gradient(160deg,#20324C,#0F141B)}
+.fv-copy p{font-family:'Spectral',serif;font-style:italic;font-size:clamp(0.85rem,1.2vw,1.05rem);line-height:1.3;color:var(--paper);margin:0 0 1rem}
+.fv-web{grid-column:1/3;grid-row:3}
+.fv-web img{object-position:0% 15%;transition:object-position 6s linear}
+.fv-web.on img{object-position:100% 15%}
+.fv-sys{grid-column:3;grid-row:3;padding:0.8rem;background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px),linear-gradient(160deg,#20324C,#0F141B);background-size:22px 22px,22px 22px,100% 100%}
+.fv-sys ul{list-style:none;margin:0;padding:0;display:grid;gap:0.4rem}
+.fv-sys li{font-family:'Sora',sans-serif;font-size:0.6rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--steel);display:flex;align-items:center;gap:0.45rem}
+.fv-sys li::before{content:'';width:6px;height:6px;border-radius:50%;border:1px solid var(--steel);transition:background .3s}
+.fv-sys li.done{color:var(--paper)}
+.fv-sys li.done::before{background:var(--platinum);border-color:var(--platinum)}
+@media(max-width:1024px){.fv{width:min(460px,100%);margin:0 auto 3.5rem}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <img src="/Images/nav-logo.webp" alt="FCS" width="1024" height="1024">
+    <span class="nav-wordmark">Falcone <span>Creative Services</span></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-item">
+      <a href="/services/">Services</a>
+      <div class="nav-dropdown">
+        <a href="/services/">All Services</a>
+        <div class="nav-dropdown-divider"></div>
+        <a href="/services/video/">Video &amp; Photo</a>
+        <a href="/services/web/">Web Design</a>
+        <a href="/services/content/">Copy &amp; Content</a>
+        <a href="/services/design/">Design &amp; Print</a>
+        <a href="/services/strategy/">Strategy &amp; Systems</a>
+      </div>
+    </li>
+    <li><a href="/work/">Work</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/newsletter/">Newsletter</a></li>
+  </ul>
+  <a href="/contact/" class="nav-cta">Contact</a>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="/services/">Services</a>
+  <div class="mobile-menu-sub">
+    <a href="/services/video/">Video &amp; Photo</a>
+    <a href="/services/web/">Web Design</a>
+    <a href="/services/content/">Copy &amp; Content</a>
+    <a href="/services/design/">Design &amp; Print</a>
+    <a href="/services/strategy/">Strategy &amp; Systems</a>
+  </div>
+  <a href="/work/">Work</a>
+  <a href="/about/">About</a>
+  <a href="/blog/">Blog</a>
+  <a href="/newsletter/">Newsletter</a>
+  <a href="/contact/" class="mobile-menu-cta">Get in Touch</a>
+</div>
+
+<!-- HERO -->
+<main>
+<div id="main-content" tabindex="-1" style="position:absolute;top:0"></div>
+<section id="hero" class="hx3">
+  <div class="hero-left" style="padding-left:56px">
+    <div class="hero-tag">Independent Creative Studio &middot; By Referral</div>
+    <h1>Your story,<br><em>in every format.</em></h1>
+    <p class="hero-sub">Video, web, print and the systems behind them, from one person who cares how it turns out.</p>
+    <div class="hero-ctas">
+      <a href="/contact/" class="btn-p">Let&rsquo;s talk &rarr;</a>
+      <a href="/work/" class="btn-s">See the work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="fv">
+      <div class="fv-t fv-video on" data-name="Video &amp; Photo" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="/Images/Product Reel Poster.webp" data-src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Products%202026.mp4"></video>
+        <span class="fv-k">Video</span>
+      </div>
+      <div class="fv-t fv-print" data-name="Design &amp; Print" aria-hidden="true">
+        <img class="on" src="/Images/Don Ruperto Catalog Cover.webp" alt="" width="900" height="1165">
+        <img src="/Images/Don Ruperto Catalog History Page.webp" alt="" width="900" height="1165">
+        <img src="/Images/Don Ruperto Catalog Maduro Page.webp" alt="" width="900" height="1165">
+        <span class="fv-k">Print</span>
+      </div>
+      <div class="fv-t fv-bulb" aria-hidden="true">
+        <img src="/Images/fcs-mark.webp" alt="" width="1024" height="1024">
+      </div>
+      <div class="fv-t fv-copy" data-name="Copy &amp; Content" aria-hidden="true">
+        <p>&ldquo;They need visibility, consistency, and story.&rdquo;</p>
+        <span class="fv-k">Copy</span>
+      </div>
+      <div class="fv-t fv-web" data-name="Web Design" aria-hidden="true">
+        <img src="/Images/Don Ruperto Homepage.webp" alt="" width="4164" height="2206">
+        <span class="fv-k">Web</span>
+      </div>
+      <div class="fv-t fv-sys" data-name="Strategy &amp; Systems" aria-hidden="true">
+        <ul><li class="done">Inquiry</li><li class="done">Proposal</li><li>Contract</li><li>Invoice</li></ul>
+        <span class="fv-k">Systems</span>
+      </div>
+      <div class="hx-cap" aria-live="polite">Now<b id="fv-name">Video &amp; Photo</b></div>
+      <button type="button" class="hx-pause" id="fv-pause" aria-label="Pause the hero animation">Pause</button>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <span class="si">Video &amp; Photo</span><span class="sd"></span>
+    <span class="si">Web Design</span><span class="sd"></span>
+    <span class="si">Copy &amp; Content</span><span class="sd"></span>
+    <span class="si">Strategy &amp; Systems</span><span class="sd"></span>
+    <span class="si">Design &amp; Print</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<span class="ch-rule dark" style="display:block"></span>
+<section id="services">
+  <div class="with-rail dark-rule">
+    <div class="rail dark"><span class="rail-label dark" aria-hidden="true">Services</span></div>
+    <div class="rail-content">
+      <div class="eyebrow dark">What I Do</div>
+      <h2 class="h-sec dark">A one-stop shop for the work <br>you don&rsquo;t have time for.</h2>
+      <p class="body-lg dark" style="max-width:48ch;margin-bottom:0">One person, fully invested. Every client gets fifteen years of creative work, not a handoff.</p>
+      <div class="stage">
+        <div class="stage-body">
+          <div class="idx">
+            <ul class="idx-list">
+              <li><a class="idx-row is-active" href="/services/video/" data-i="0"><span class="idx-name">Video &amp; Photo</span><span class="idx-plat">Production</span><span class="idx-what">Interviews, brand films, product videos and photography. I shoot it and I edit it.</span><span class="idx-go">Video &amp; Photo &rarr;</span><img class="idx-thumb" src="/Images/Interview Reel Poster.webp?v=2" alt="" loading="lazy" width="1280" height="720"></a></li>
+              <li><a class="idx-row" href="/services/web/" data-i="1"><span class="idx-name">Web Design</span><span class="idx-plat">Development</span><span class="idx-what">New sites, or fixing the one you have. WordPress, Squarespace, Wix, GoDaddy.</span><span class="idx-go">Web Design &rarr;</span><img class="idx-thumb" src="/Images/Don Ruperto Homepage.webp" alt="" loading="lazy" width="4164" height="2206" style="object-position:top"></a></li>
+              <li><a class="idx-row" href="/services/content/" data-i="2"><span class="idx-name">Copy &amp; Content</span><span class="idx-plat">Writing</span><span class="idx-what">Blogs, emails, LinkedIn and website copy, written in your voice.</span><span class="idx-go">Copy &amp; Content &rarr;</span><span class="idx-card idx-thumb" aria-hidden="true"><img class="idx-card-bg" src="/Images/HBZ Blog 3.webp" alt="" loading="lazy" width="1280" height="853"><span class="idx-card-shade"></span><span class="mono">HBZ Media blog</span><p>&ldquo;They need visibility, consistency, and story.&rdquo;</p></span></a></li>
+              <li><a class="idx-row" href="/services/design/" data-i="3"><span class="idx-name">Design &amp; Print</span><span class="idx-plat">Print</span><span class="idx-what">Catalogs, brochures, pricing guides and business cards, ready for the printer.</span><span class="idx-go">Design &amp; Print &rarr;</span><img class="idx-thumb" src="/Images/Don Ruperto Catalog Example.webp" alt="" loading="lazy" width="2562" height="1654"></a></li>
+              <li><a class="idx-row" href="/services/strategy/" data-i="4"><span class="idx-name">Strategy &amp; Systems</span><span class="idx-plat">Consulting</span><span class="idx-what">HoneyBook, Mailchimp, email and domains, set up so they run without you.</span><span class="idx-go">Strategy &amp; Systems &rarr;</span><span class="idx-card idx-thumb sys" aria-hidden="true"><img class="idx-card-bg" src="/Images/Helping Zach.webp" alt="" loading="lazy" width="1365" height="2048" style="object-position:50% 30%"><span class="idx-card-shade grid"></span><span class="pipes"><span><span class="mono">HoneyBook</span><span class="pipe"><span class="done">Inquiry received</span><span class="done">Proposal sent</span><span class="done">Contract signed</span><span>Invoice paid</span></span></span><span><span class="mono">Mailchimp</span><span class="pipe"><span class="done">New subscriber</span><span class="done">Welcome email sent</span><span class="done">Day 3 follow-up</span><span>Added to newsletter</span></span></span></span></span></a></li>
+            </ul>
+            <figure class="idx-preview">
+              <video class="on" aria-hidden="true" muted loop playsinline preload="none" poster="/Images/Interview Reel Poster.webp?v=2" data-src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Interviews%202026.mp4#t=0.5"></video>
+              <img aria-hidden="true" src="/Images/Don Ruperto Homepage.webp" alt="" loading="lazy" width="4164" height="2206" style="object-position:top">
+              <div class="idx-card" aria-hidden="true"><img class="idx-card-bg" src="/Images/HBZ Blog 3.webp" alt="" loading="lazy" width="1280" height="853"><span class="idx-card-shade"></span><span class="mono">HBZ Media blog, March 2026</span><p>&ldquo;Local businesses don&rsquo;t need an $8 million commercial. They need visibility, consistency, and story.&rdquo;</p></div>
+              <img aria-hidden="true" src="/Images/Don Ruperto Catalog Example.webp" alt="" loading="lazy" width="2562" height="1654">
+              <div class="idx-card" aria-hidden="true"><img class="idx-card-bg" src="/Images/Helping Zach.webp" alt="" loading="lazy" width="1365" height="2048" style="object-position:50% 30%"><span class="idx-card-shade grid"></span><div class="pipes"><div><span class="mono">HoneyBook pipeline</span><ul class="pipe"><li class="done">Inquiry received</li><li class="done">Proposal sent</li><li class="done">Contract signed</li><li>Invoice paid</li><li>Follow-up scheduled</li></ul></div><div><span class="mono">Mailchimp sequence</span><ul class="pipe"><li class="done">New subscriber</li><li class="done">Welcome email sent</li><li class="done">Day 3 follow-up</li><li>Added to newsletter</li><li>Opens tracked</li></ul></div></div></div>
+              <button class="idx-toggle" type="button" aria-label="Pause the video">Pause</button>
+            </figure>
+          </div>
+        </div>
+        <div class="stage-foot">
+          <p class="stage-note">Most clients start with one and add the rest later.</p>
+          <a class="section-btn" href="/services/">All services &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="with-rail" style="flex:1">
+    <div class="rail"><span class="rail-label" aria-hidden="true">Video</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div class="video-intro">
+        <div class="eyebrow">Video Work</div>
+        <h2 class="h-sec" style="margin-bottom:0.5rem">Stories worth watching.</h2>
+        <p class="body-lg" style="max-width:48ch">From corporate interviews to industrial product films: full production from concept through final delivery.</p>
+      </div>
+      <div class="video-paths">
+    <div class="vpath" id="vp-int" tabindex="0">
+      <div class="vpath-video"><video id="vid-int" src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Interviews%202026.mp4" poster="/Images/Interview Reel Poster.webp?v=2" muted loop playsinline preload="none"></video></div>
+      <div class="vpath-tint"></div>
+      <div class="vpath-content">
+        <div class="vpath-title">Interview<br>Reel</div>
+        <p class="vpath-desc">Executive profiles, testimonials, and corporate interview production. Every conversation captured with intention.</p>
+        <div class="vpath-play" role="button" aria-label="Play Interview Reel">
+          <div class="vpath-play-circle"><svg viewBox="0 0 24 24" width="11" height="11"><polygon points="5,3 19,12 5,21"/></svg></div>
+          Play Reel
+        </div>
+      </div>
+    </div>
+    <div class="vpath" id="vp-pro" tabindex="0">
+      <div class="vpath-video"><video id="vid-pro" src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Products%202026.mp4" poster="/Images/Product Reel Poster.webp" muted loop playsinline preload="none"></video></div>
+      <div class="vpath-tint"></div>
+      <div class="vpath-content">
+        <div class="vpath-title">Product<br>Reel</div>
+        <p class="vpath-desc">Industrial showcases, product launches, and brand films built to make complex work feel compelling.</p>
+        <div class="vpath-play" role="button" aria-label="Play Product Reel">
+          <div class="vpath-play-circle"><svg viewBox="0 0 24 24" width="11" height="11"><polygon points="5,3 19,12 5,21"/></svg></div>
+          Play Reel
+        </div>
+      </div>
+    </div>
+  </div><!-- closes video-paths -->
+    </div><!-- closes flex column -->
+  </div><!-- closes with-rail -->
+  <div class="section-btn-wrap"><a href="/services/video/" class="section-btn">Learn More &rarr;</a></div>
+</section>
+
+<!-- WEB DESIGN -->
+<span class="ch-rule dark" style="display:block"></span>
+<section id="web">
+  <div class="with-rail dark-rule">
+    <div class="rail dark"><span class="rail-label dark" aria-hidden="true">Web</span></div>
+    <div class="rail-content">
+      <div class="eyebrow dark">Web Design</div>
+      <h2 class="h-sec dark" style="margin-bottom:0.5rem">Sites that work as hard as <br>the people behind them.</h2>
+      <p class="body-lg dark" style="max-width:48ch;margin-bottom:2rem">WordPress, Squarespace, Wix, GoDaddy: the right platform for your goals, built to reflect who you are and convert the people who find you.</p>
+      <div class="project">
+        <div class="project-video"><iframe title="Don Ruperto Cigars website walkthrough" src="https://www.youtube-nocookie.com/embed/ukTQGYn_d5U?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=ukTQGYn_d5U" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+        <div class="project-info"><div class="project-plat">WordPress &middot; Elementor &middot; Branding</div><div class="project-client">Don Ruperto Cigars</div><p class="project-desc">Luxury landing page for a premium cigar brand. Custom cursor, subtle animations, high-end photography. Built to feel as refined as the product.</p><a href="/blog/don-ruperto/" class="project-learn">Read the Post <span class="project-arrow">&rarr;</span></a></div>
+      </div>
+      <div class="project flip">
+        <div class="project-video"><iframe title="HBZ Media website walkthrough" src="https://www.youtube-nocookie.com/embed/6h6BxgHyENM?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=6h6BxgHyENM" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+        <div class="project-info"><div class="project-plat">Wix &middot; Branding</div><div class="project-client">HBZ Media</div><p class="project-desc">Full rebrand and site build. Defined target markets and verticals first, then built the entire site around those findings. Ongoing retainer since 2023.</p><a href="/blog/hbz-media-relaunch/" class="project-learn">Read the Post <span class="project-arrow">&rarr;</span></a></div>
+      </div>
+      <div class="project">
+        <div class="project-video"><iframe title="Jennings Canine Consulting website walkthrough" src="https://www.youtube-nocookie.com/embed/4U0V5bbmgIA?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=4U0V5bbmgIA" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+        <div class="project-info"><div class="project-plat">WordPress &middot; Elementor &middot; Branding</div><div class="project-client">Jennings Canine Consulting</div><p class="project-desc">Full rebrand for a canine consulting practice: new logo, new color palette, and a clean site build. Migrated 150+ existing blog posts to the new platform and format.</p><a href="/services/web/" class="project-learn">Learn More <span class="project-arrow">&rarr;</span></a></div>
+      </div>
+      <div class="project flip">
+        <div class="project-video"><iframe title="Chris McLernon website walkthrough" src="https://www.youtube-nocookie.com/embed/MEyVo2l9mAA?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=MEyVo2l9mAA" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+        <div class="project-info"><div class="project-plat">Squarespace &middot; Branding</div><div class="project-client">Chris McLernon</div><p class="project-desc">35+ years of work organized into one site for the bassist of gold-selling artist Saigon Kick. Includes a fully rebuilt oldschool HTML site, hidden inside Squarespace as a secret second site.</p><a href="/services/web/" class="project-learn">Learn More <span class="project-arrow">&rarr;</span></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-btn-wrap"><a href="/services/web/" class="section-btn">Learn More &rarr;</a></div>
+</section>
+
+<!-- DESIGN / PHOTO -->
+<span class="ch-rule" style="display:block"></span>
+<section id="design">
+  <div class="with-rail">
+    <div class="rail"><span class="rail-label" aria-hidden="true">Design</span></div>
+    <div class="rail-content">
+      <div class="eyebrow">Design &amp; Photography</div>
+      <h2 class="h-sec" style="margin-bottom:0.5rem">Print and brand work <br>that holds up.</h2>
+      <p class="body-lg" style="max-width:48ch">Brochures, catalogs, product photography, and collateral built for the long haul.</p>
+      <div class="design-grid">
+        <div class="dg-item dg-spread"><img src="/Images/Don Ruperto Catalog Example.webp" alt="Don Ruperto Catalog spread" loading="lazy" width="2562" height="1654"></div>
+        <div class="dg-item"><img src="/Images/Sabrina Dear Hope.webp" alt="Sabrina Dear Hope" loading="lazy" width="665" height="425"></div>
+        <div class="dg-item"><img src="/Images/hbz-collections-spread.webp" alt="HBZ Collections spread" loading="lazy" width="1236" height="1600"></div>
+        <div class="dg-item"><img src="/Images/nsn-poster.webp" alt="NSN Poster" loading="lazy" width="1035" height="1600"></div>
+        <div class="dg-item"><img src="/Images/hbz-business-card-front.webp" alt="HBZ Media Business Card" loading="lazy" width="1912" height="1130"></div>
+        <div class="dg-item"><img src="/Images/alex-yell-dh.webp" alt="Alex Dear Hope" loading="lazy" width="5184" height="3456"></div>
+        <div class="dg-item"><img src="/PDFs/Don Ruperto Product Catalog/Don Ruperto Product Catalog copy.jpg" alt="Don Ruperto Catalog Cover" loading="lazy" width="2550" height="3300"></div>
+        <div class="dg-item dg-spread"><img src="/Images/hbz-catalog-example.webp" alt="HBZ Catalog spread" loading="lazy" width="2358" height="1540"></div>
+        <div class="dg-item"><img src="/Images/product-photography.webp" alt="Product Photography" loading="lazy" width="1600" height="1067"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-btn-wrap"><a href="/services/design/" class="section-btn">Learn More &rarr;</a></div>
+</section>
+
+<!-- ABOUT + STORY — light break before testimonials -->
+<span class="ch-rule dark" style="display:block"></span>
+<section id="about-story" style="position:relative">
+  <div class="as-rail"><span class="as-rail-label" aria-hidden="true">About</span></div>
+  <div class="as-hero">
+    <img class="as-logo" src="/Images/fcs-mark-platinum.webp" alt="Falcone Creative Services" width="512" height="512">
+    <h2 class="as-headline">Creator. Collaborator. Partner.</h2>
+    <p class="as-body">I&rsquo;ve been creating, collaborating, and building things since before I had a name for it. What started as music, two bands, two albums, a lot of late nights, evolved into photography, then video, then web, then strategy. Over 15 years across industries that had one thing in common: they needed someone who actually cared about the outcome.</p>
+    <p class="as-body">Falcone Creative Services launched in 2023 as a referral-only studio. The client list is intentionally small. The hours are focused, not full-time. The work never gets handed off. Every engagement is treated like it&rsquo;s the only one.</p>
+  </div>
+  <div class="as-block">
+    <div class="as-num" aria-hidden="true">100K</div>
+    <div class="as-content">
+      <div class="as-ey">The Origin</div>
+      <div class="as-h">Built on something that mattered.</div>
+      <p class="as-p">Before FCS, there was Dear Hope, a mental health advocacy nonprofit I ran from 2014 to 2019. It brought 100,000 readers through the site, earned a speaking invitation to Mental Health America&rsquo;s national conference, and put me on a panel alongside the now-famous Ms. Rachel. The FCS logo is a direct evolution of that chapter: where Dear Hope used a broken, inverted lightbulb, FCS uses an upright one: a tree growing inside, a figure sitting beneath it. An idea. Growth. Wonder. The work changed form, but the intent never did.</p>
+    </div>
+  </div>
+  <div class="as-block">
+    <div class="as-num" aria-hidden="true">&#x221E;</div>
+    <div class="as-content">
+      <div class="as-ey">The Approach</div>
+      <div class="as-h">Clients feel like partners.<br>That&rsquo;s by design.</div>
+      <p class="as-p">Every relationship at FCS is built on one principle: treat their business like your own. That means showing up with real opinions, pushing back when something isn&rsquo;t right, and staying invested long after the deliverable is done. Most clients find FCS through referrals from people who&rsquo;ve experienced exactly that, and want their network to experience it too.</p>
+    </div>
+  </div>
+  <div class="section-btn-wrap"><a href="/about/" class="section-btn">Learn More &rarr;</a></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="t-rail"><span class="t-rail-label" aria-hidden="true">Testimonials</span></div>
+  <div class="t-inner">
+    <div class="t-head">
+      <div class="eyebrow">What Clients Say</div>
+      <h2 class="h-sec" style="margin-bottom:0">The work speaks. <br>So do the people behind it.</h2>
+    </div>
+    <div class="testimonial-card">
+      <div class="tc-body">
+        <span class="q-mark">&ldquo;</span>
+        <p class="q-text">Over the last year, I brought Paul on to my team for marketing and logistics assistance. He has brought a high level of professionalism to our systems, processes, and our overall presentation. His hard work has been paramount for the new direction of my business.</p>
+        <span class="q-name">Zach Johnson</span>
+        <span class="q-role">CEO &middot; HBZ Media</span>
+      </div>
+      <div class="tc-photo">
+        <img src="/Images/HBZ Media Zach.webp" alt="Zach Johnson" width="5720" height="3813">
+        <div class="tc-photo-overlay"></div>
+      </div>
+    </div>
+    <div class="testimonial-card flip">
+      <div class="tc-body">
+        <span class="q-mark">&ldquo;</span>
+        <p class="q-text">Paul did an exceptional job restructuring our website and providing creative support throughout the process. His professionalism, attention to detail, and willingness to go above and beyond exceeded our expectations. We are extremely satisfied with the final result and grateful for his expertise, patience, and dedication. I highly recommend Paul to anyone looking for high-quality web and creative services.</p>
+        <span class="q-name">Sheena Pinet</span>
+        <span class="q-role">CEO &middot; Don Ruperto Cigars</span>
+      </div>
+      <div class="tc-photo">
+        <img src="/Images/testimonial.webp" alt="Don Ruperto Cigars" width="800" height="532">
+        <div class="tc-photo-overlay"></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="tc-body">
+        <span class="q-mark">&ldquo;</span>
+        <p class="q-text">Paul has an artist&rsquo;s eye and a project manager&rsquo;s patience. He came highly recommended, and surpassed every expectation. You cannot lose by hiring him.</p>
+        <span class="q-name">Chris McLernon</span>
+        <span class="q-role">Saigon Kick &middot; Cold Sweat &amp; more</span>
+      </div>
+      <div class="tc-photo">
+        <img src="/Images/CM Pic.webp" alt="Chris McLernon" width="1000" height="667">
+        <div class="tc-photo-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSWORTHY -->
+<span class="ch-rule" style="display:block"></span>
+<section id="newsworthy">
+  <div class="with-rail dark-rule">
+    <div class="rail"><span class="rail-label" aria-hidden="true">News</span></div>
+    <div class="rail-content">
+      <div class="eyebrow">Newsworthy</div>
+      <h2 class="h-sec" style="margin-bottom:0.5rem">Latest from FCS.</h2>
+      <p class="body-lg" style="max-width:42ch;margin-bottom:0">Project recaps, industry thoughts, and updates from the studio.</p>
+      <div class="news-grid">
+        <div class="news-card"><a href="/blog/building-fcs-site/"><img class="news-thumb" src="/Images/On Set.webp" alt="Building the FCS Site" loading="lazy" width="2048" height="1365"><div class="news-meta"><div class="news-date">Jul 1, 2026</div><div class="news-ttl">The Hardest Client I&rsquo;ve Ever Had Was Me</div></div></a></div>
+        <div class="news-card"><a href="/blog/don-ruperto/"><img class="news-thumb" src="/Images/Don Ruperto Thumbnail.webp" alt="Don Ruperto" loading="lazy" width="1000" height="665"><div class="news-meta"><div class="news-date">Apr 13, 2026</div><div class="news-ttl">Luxury Branding Brought to Life: Don Ruperto Cigars</div></div></a></div>
+        <div class="news-card"><a href="/blog/matec/"><img class="news-thumb" src="/Images/Matec Blog Thumbnail.webp" alt="Matec" loading="lazy" width="3092" height="1750"><div class="news-meta"><div class="news-date">Feb 26, 2026</div><div class="news-ttl">Bringing Industrial Precision to Screen: Matec Instrument Companies</div></div></a></div>
+        <div class="news-card"><a href="/blog/dear-hope/"><img class="news-thumb" src="/Images/Dear Hope Blog Thumbnail.webp" alt="Dear Hope" loading="lazy" width="1400" height="900"><div class="news-meta"><div class="news-date">Feb 1, 2025</div><div class="news-ttl">Celebrating 10 Years of Dear Hope</div></div></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-btn-wrap"><a href="/blog/" class="section-btn">View All Posts &rarr;</a></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="rail" style="position:absolute;left:0;top:0;bottom:0;width:56px;display:flex;align-items:center;justify-content:center;z-index:2">
+    <span class="rail-label" aria-hidden="true">Contact</span>
+  </div>
+  <div style="width:100%;padding:7rem var(--g);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div class="eyebrow" style="margin-bottom:0.75rem">Get in Touch</div>
+  <h2 class="h-disp" style="margin-bottom:0.85rem">Sometimes a great idea<br>just needs a push.</h2>
+  <p class="body-lg" style="max-width:380px;margin:0 auto 2.5rem">Tell me what you&rsquo;re working on. Every project starts with a conversation.</p>
+  <a href="/contact/" class="btn-p">Let&rsquo;s talk &rarr;</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo" style="justify-self:start">
+    <img src="/Images/nav-logo.webp" alt="FCS" width="1024" height="1024">
+    <span class="ft-wm">Falcone Creative Services</span>
+  </div>
+  <div class="ft-copy" style="justify-self:center;text-align:center">&copy; 2026 Falcone Creative Services<span class="ft-legal"><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a><button type="button" class="ft-display" data-display-settings>Display settings</button></span></div>
+  <div class="ft-links" style="justify-self:end">
+    <a href="https://linkedin.com/in/paulmfalcone" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="/services/">Services</a>
+    <a href="/work/">Work</a>
+    <a href="/about/">About</a>
+    <a href="/blog/">Blog</a>
+    <a href="/contact/">Contact</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <span class="lb-title" id="lb-title">Reel</span>
+    <button class="lb-close" id="lb-close">Close &#x2715;</button>
+  </div>
+  <div class="lb-body"><video id="lb-video" controls></video></div>
+</div>
+
+<script src="/main.js?v=12"></script>
+<script>
+// Services index: hover, focus or tap picks a service. The video preview plays on its own while
+// it's the active row and on screen, pauses when another service is picked or it scrolls away,
+// never autoplays under reduced motion, and always has a pause button.
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#services .idx-row'));
+  var fig=document.querySelector('#services .idx-preview');
+  if(!rows.length||!fig) return;
+  var shots=[].slice.call(fig.querySelectorAll(':scope>:not(.idx-toggle)'));
+  var reduce=window.fcsCalm();
+  var vid=fig.querySelector('video'), btn=fig.querySelector('.idx-toggle');
+  var active=0, inView=false, userPaused=reduce;
+  // Systems card: the HoneyBook list ticks off top to bottom, then the Mailchimp list does.
+  // The second column stays dimmed until its turn so the hand-off reads clearly.
+  var lists=[].slice.call(fig.querySelectorAll('.pipe'));
+  var cols=lists.map(function(l){return l.parentElement;});
+  var timers=[];
+  function runPipe(){
+    timers.forEach(clearTimeout); timers=[];
+    if(reduce) return;
+    lists.forEach(function(l){ [].forEach.call(l.children,function(step){step.classList.remove('done');}); });
+    cols.forEach(function(c,i){ c.classList.toggle('waiting',i>0); });
+    var at=300;
+    lists.forEach(function(l,li){
+      if(li>0){ at+=250; (function(c,t){ timers.push(setTimeout(function(){c.classList.remove('waiting');},t-200)); })(cols[li],at); }
+      [].forEach.call(l.children,function(step){
+        (function(st,t){ timers.push(setTimeout(function(){st.classList.add('done');},t)); })(step,at);
+        at+=280;
+      });
+    });
+  }
+  function setBtn(){
+    btn.hidden = active!==0;
+    var p=vid.paused; btn.textContent=p?'Play':'Pause'; btn.setAttribute('aria-label',p?'Play the video':'Pause the video');
+  }
+  function sync(){
+    // only load and play when the preview is actually showing (it's hidden on phones)
+    var shown = fig.offsetParent!==null;
+    if(active===0 && inView && shown && !userPaused){
+      if(!vid.src){ vid.src=vid.getAttribute('data-src'); }
+      vid.play().catch(function(){});
+    } else if(!vid.paused){ vid.pause(); }
+    setBtn();
+  }
+  function act(i){
+    active=i;
+    rows.forEach(function(r,j){r.classList.toggle('is-active',j===i);});
+    shots.forEach(function(el,j){el.classList.toggle('on',j===i);});
+    if(i===4) runPipe();
+    sync();
+  }
+  rows.forEach(function(r,i){
+    r.addEventListener('mouseenter',function(){ if(active!==i) act(i); });
+    r.addEventListener('focus',function(){ if(active!==i) act(i); });
+  });
+  btn.addEventListener('click',function(){
+    if(vid.paused){ userPaused=false; if(!vid.src){vid.src=vid.getAttribute('data-src');} vid.play().catch(function(){}); }
+    else { userPaused=true; vid.pause(); }
+  });
+  vid.addEventListener('play',setBtn); vid.addEventListener('pause',setBtn);
+  new IntersectionObserver(function(es){ inView=es[0].isIntersecting; sync(); },{threshold:0.35}).observe(fig);
+  setBtn();
+})();
+</script>
+<div class="mk-switch" role="navigation" aria-label="Hero mockups"><a href="hero-1-window.html">1. The bulb is the window</a><a href="hero-2-lights-on.html">2. The bulb turns on</a><a href="hero-3-five.html" class="on">3. Five at once</a><a href="/">Current</a></div>
+<script>
+(function(){
+  var order=['fv-video','fv-web','fv-print','fv-copy','fv-sys'];
+  var tiles=order.map(function(c){return document.querySelector('.'+c);});
+  var bulb=document.querySelector('.fv-bulb'), name=document.getElementById('fv-name'), btn=document.getElementById('fv-pause');
+  var vid=document.querySelector('.fv-video video'), pages=[].slice.call(document.querySelectorAll('.fv-print img'));
+  var steps=[].slice.call(document.querySelectorAll('.fv-sys li'));
+  var calm=window.fcsCalm(), paused=calm, i=0, timer=null, sub=[];
+  function clearSub(){ sub.forEach(clearTimeout); sub=[]; }
+  function show(n){
+    clearSub();
+    tiles.forEach(function(t,j){ t.classList.toggle('on',j===n); });
+    name.innerHTML=tiles[n].dataset.name;
+    bulb.classList.add('flash'); sub.push(setTimeout(function(){bulb.classList.remove('flash');},500));
+    if(n===0&&!paused){ if(!vid.src) vid.src=vid.dataset.src; vid.play().catch(function(){}); } else vid.pause();
+    if(n===2&&!paused){ var p=0; [1,2].forEach(function(k){ sub.push(setTimeout(function(){ pages.forEach(function(im,j){im.classList.toggle('on',j===k);}); },k*1300)); }); }
+    else pages.forEach(function(im,j){im.classList.toggle('on',j===0);});
+    if(n===4&&!paused){ steps.forEach(function(s,k){ s.classList.toggle('done',k<1); }); [1,2,3].forEach(function(k){ sub.push(setTimeout(function(){ steps[k].classList.add('done'); },k*700)); }); }
+  }
+  function start(){ stop(); show(i); timer=setInterval(function(){ i=(i+1)%tiles.length; show(i); },4200); }
+  function stop(){ clearInterval(timer); timer=null; clearSub(); vid.pause(); }
+  function label(){ btn.textContent=paused?'Play':'Pause'; btn.setAttribute('aria-label',(paused?'Play':'Pause')+' the hero animation'); }
+  btn.addEventListener('click',function(){ paused=!paused; paused?stop():start(); label(); });
+  new IntersectionObserver(function(es){ if(paused) return; es[0].isIntersecting?start():stop(); },{threshold:0.2}).observe(document.querySelector('.fv'));
+  label(); if(paused){ tiles.forEach(function(t){t.classList.add('on');}); }
+})();
+</script>
+</body>
+</html>

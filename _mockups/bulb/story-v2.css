@@ -1,0 +1,20 @@
+/* Shared look for the v2 lightbulb stories */
+:root{--ink:#0F141B;--navy:#20324C;--platinum:#B7C2CC;--paper:#EFF1F4;--mark:#F5F0E8;--steel:#9FB1C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(90% 70% at 50% 42%,#21324B 0%,#141C27 58%,#0B1017 100%);color:var(--paper);font-family:'Sora',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:24px 16px;overflow-x:hidden}
+/* cinematic finish: a soft vignette and a whisper of film grain over everything */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,0.45) 100%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+header{text-align:center;max-width:580px;position:relative;z-index:7}
+header a{color:var(--steel);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+header a:hover{color:var(--paper)}
+h1{font-weight:600;font-size:1.15rem;margin-top:0.6rem}
+header p{text-wrap:balance;font-family:'Spectral',serif;font-style:italic;color:var(--steel);margin-top:0.3rem;font-size:0.98rem}
+.stage{flex:1;display:grid;place-items:center;width:100%;padding:12px 0}
+svg.bulb{width:min(76vh,92vw);height:auto;display:block;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.controls{display:flex;gap:0.6rem;position:relative;z-index:7}
+.controls button{font:500 0.8rem 'Sora',sans-serif;letter-spacing:0.03em;color:var(--paper);background:rgba(32,50,76,0.6);border:1px solid rgba(183,194,204,0.3);border-radius:8px;padding:0.65rem 1.2rem;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s}
+.controls button:hover{background:rgba(32,50,76,0.95);border-color:var(--platinum)}
+.controls button:focus-visible{outline:2px solid var(--platinum);outline-offset:3px}
+.note{font-size:0.7rem;color:var(--steel);margin-top:0.8rem;text-align:center;position:relative;z-index:7}

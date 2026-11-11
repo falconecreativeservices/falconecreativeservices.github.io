@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Ink Sketch · FCS mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story-v2.css">
+</head>
+<body>
+<header>
+  <a href="./">FCS lightbulb experiments</a>
+  <h1>v2 · Ink sketch</h1>
+  <p>A pen sketches the whole mark in fine lines, ink floods into each shape, someone walks in and sits down, and the light comes on.</p>
+</header>
+
+<div class="stage">
+  <svg class="bulb" id="bulb" viewBox="-44 -36 1112 1112" role="img" aria-labelledby="bulb-title">
+    <title id="bulb-title">The Falcone Creative Services lightbulb: a tree inside a lightbulb with a person sitting beneath it</title>
+    <defs>
+      <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#F7D58E" stop-opacity="0.55"/>
+        <stop offset="0.5" stop-color="#C89B4E" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#C89B4E" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-inner" cx="50%" cy="58%" r="55%">
+        <stop offset="0" stop-color="#FFD98A" stop-opacity="0.42"/>
+        <stop offset="0.6" stop-color="#E0A85A" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#E0A85A" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-spark" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#FFF4D6" stop-opacity="0.9"/>
+        <stop offset="0.25" stop-color="#FFD98A" stop-opacity="0.35"/>
+        <stop offset="1" stop-color="#FFD98A" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-ray" gradientUnits="userSpaceOnUse" cx="512" cy="430" r="560">
+        <stop offset="0.15" stop-color="#FFE2A8" stop-opacity="0.09"/>
+        <stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="f-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+      <clipPath id="clip-hole"><path id="hole-clip"/></clipPath>
+      <g id="flood-masks"></g>
+    </defs>
+    <g id="rays" opacity="0" style="mix-blend-mode:screen"></g>
+    <circle id="glow" cx="512" cy="430" r="500" fill="url(#g-glow)" opacity="0" style="mix-blend-mode:screen"/>
+    <path id="glass-tint" fill="url(#g-inner)" opacity="0" style="mix-blend-mode:screen"/>
+    <g id="mark" fill="#F5F0E8" fill-rule="evenodd">
+      <path id="base1"/><path id="base2"/><path id="base3"/>
+      <path id="ground"/>
+      <path id="ring"/>
+      <path id="tree"/>
+      <path id="figure" opacity="0"/>
+    </g>
+    <!-- the sketch: a fine line plus a fainter second pass, like going over a drawing twice -->
+    <g id="sketch" fill="none" stroke="#F3EBDD" stroke-linecap="round" stroke-linejoin="round">
+      <g id="pass2" stroke-width="1.2" opacity="0.38" transform="translate(1.6 1.1)"></g>
+      <g id="pass1" stroke-width="2.3" opacity="0.92"></g>
+    </g>
+    <g id="walker" clip-path="url(#clip-hole)" opacity="0"></g>
+    <g id="motes" clip-path="url(#clip-hole)" style="mix-blend-mode:screen"></g>
+    <g id="tips" style="mix-blend-mode:screen"></g>
+  </svg>
+</div>
+
+<div class="controls">
+  <button type="button" id="btn-replay">Replay</button>
+  <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+</div>
+<p class="note" id="note"></p>
+
+<script src="bulb-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="story-kit.js"></script>
+<script>
+const K = BulbKit, B = BULB, $ = id => document.getElementById(id);
+const svg = $('bulb');
+const PARTS = ['base1', 'base2', 'base3', 'ground', 'ring', 'tree', 'figure'];
+for (const k of PARTS) $(k).setAttribute('d', B.parts[k]);
+$('hole-clip').setAttribute('d', B.parts.hole);
+$('glass-tint').setAttribute('d', B.parts.hole);
+
+// ---- ink floods: each shape fills from one point outward through a soft-edged circle
+const FLOOD_FROM = { base1: [512, 766], base2: [512, 819], base3: [512, 877], ground: [512, 690], ring: [512, 128], tree: [497, 598] };
+const floods = {};
+for (const [k, [cx, cy]] of Object.entries(FLOOD_FROM)) {
+  const m = K.el('mask', { id: `m-f-${k}`, maskUnits: 'userSpaceOnUse', x: -100, y: -100, width: 1224, height: 1224 }, $('flood-masks').parentNode);
+  floods[k] = K.el('circle', { cx, cy, r: 0, fill: '#fff', filter: 'url(#f-soft)' }, m);
+  $(k).setAttribute('mask', `url(#m-f-${k})`);
+}
+
+// ---- sketch lines: every outline of every shape, drawn by a pen; the long ones carry a glowing nib
+function sketch(d, { nib = false } = {}) {
+  const a = K.el('path', { d }, $('pass1')), b = K.el('path', { d }, $('pass2'));
+  const len = a.getTotalLength();
+  for (const p of [a, b]) { p.style.strokeDasharray = `${len} ${len + 1}`; p.style.strokeDashoffset = len; }
+  let tip = null;
+  if (nib) { tip = K.el('g', { opacity: 0 }, $('tips')); K.el('circle', { r: 18, fill: 'url(#g-spark)' }, tip); K.el('circle', { r: 2.4, fill: '#FFF8EA' }, tip); }
+  const state = { p: 0 };
+  let last = -1;
+  K.onFrame(() => {
+    if (state.p === last) return;
+    last = state.p;
+    const l = len * K.clamp(state.p), l2 = len * K.clamp(state.p - 0.04);   // the second pass trails a little
+    a.style.strokeDashoffset = len - l; b.style.strokeDashoffset = len - l2;
+    if (tip) {
+      const pt = a.getPointAtLength(l);
+      tip.setAttribute('transform', `translate(${K.fmt(pt.x)} ${K.fmt(pt.y)})`);
+      tip.setAttribute('opacity', K.fmt(K.smooth(state.p * 25) * (1 - K.smooth((state.p - 0.96) * 25)) * 100) / 100);
+    }
+  });
+  return { state, len };
+}
+const lines = {};
+for (const k of ['ring', 'ground', 'base1', 'base2', 'base3', 'tree']) {
+  const subs = K.subpaths(B.parts[k]);
+  // the longest outline of each shape gets the nib
+  const longest = subs.reduce((m, d, i, all) => d.length > all[m].length ? i : m, 0);
+  lines[k] = subs.map((d, i) => sketch(d, { nib: (k === 'ring' || k === 'tree') && (i === longest || (k === 'ring' && subs.length <= 3)) }));
+}
+
+const fig = K.walker($('walker'), { from: 700, cycle: 84, outline: '#1A2638' });
+const STOP = 700 - 84 * 3.25;
+fig.state.stopX = STOP;
+const light = K.lightShow(svg, { glow: $('glow'), tint: $('glass-tint'), rays: $('rays'), motes: $('motes'), holePath: $('hole-clip'), markGroup: $('mark') });
+
+const st = arr => arr.map(l => l.state);
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+window.bulbTimeline = tl; // handy for scrubbing in the console while reviewing the mockup
+tl.addLabel('sketch', 0)
+  .set([$('figure'), $('walker')], { opacity: 0 }, 0)
+  .set(['#glow', '#glass-tint', '#rays'], { opacity: 0 }, 0)
+  .set('#mark', { attr: { fill: '#F5F0E8' } }, 0)
+  .set('#sketch', { opacity: 1 }, 0)
+  .set(Object.values(floods), { attr: { r: 0 } }, 0)
+  .set(['#base1', '#base2', '#base3', '#ground', '#ring', '#tree'], { attr: { mask: (i, t) => `url(#m-f-${t.id})` } }, 0)
+  // a slow push-in across the whole piece
+  .fromTo('#bulb', { attr: { viewBox: '-44 -36 1112 1112' } }, { attr: { viewBox: '0 0 1024 1024' }, duration: 15, ease: 'sine.inOut' }, 0)
+  // the pen: glass first, then the ground and base, then the tree in one long sweep
+  .fromTo(st(lines.ring), { p: 0 }, { p: 1, duration: 2.0, ease: 'power2.inOut' }, 'sketch+=0.3')
+  .fromTo(st(lines.ground), { p: 0 }, { p: 1, duration: 1.3, ease: 'power2.inOut' }, 'sketch+=1.1')
+  .fromTo(st([...lines.base1, ...lines.base2, ...lines.base3]), { p: 0 }, { p: 1, duration: 0.8, stagger: 0.16, ease: 'power2.inOut' }, 'sketch+=1.5')
+  .fromTo(st(lines.tree), { p: 0 }, { p: 1, duration: 3.4, ease: 'power1.inOut' }, 'sketch+=2.0')
+  // ink floods into each shape
+  .addLabel('ink', 'sketch+=5.2')
+  .to([floods.base3, floods.base2, floods.base1], { attr: { r: 260 }, duration: 0.9, stagger: 0.1, ease: 'power2.out' }, 'ink')
+  .to(floods.ground, { attr: { r: 330 }, duration: 1.1, ease: 'power2.out' }, 'ink+=0.15')
+  .to(floods.ring, { attr: { r: 980 }, duration: 1.6, ease: 'power2.inOut' }, 'ink+=0.35')
+  .to(floods.tree, { attr: { r: 560 }, duration: 1.8, ease: 'power2.inOut' }, 'ink+=0.6')
+  .to('#sketch', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 'ink+=1.7')
+  // someone walks in from the right edge of the glass, slows, and sits down under the tree
+  .addLabel('walk', 'ink+=2.1')
+  .set('#walker', { opacity: 1 }, 'walk')
+  .fromTo(fig.state, { x: 700, sit: 0 }, { x: 472, duration: 2.55, ease: 'none' }, 'walk')
+  .to(fig.state, { x: STOP, duration: 0.9, ease: 'power2.out' }, '>')
+  .to(fig.state, { sit: 1, duration: 0.4, ease: 'power1.inOut' }, '>')
+  .to(fig.state, { sit: 2, duration: 0.55, ease: 'power2.inOut' }, '>')
+  .to(fig.state, { sit: 3, duration: 0.75, ease: 'back.out(1.3)' }, '>')
+  .to('#figure', { opacity: 1, duration: 0.2, ease: 'none' }, '>-0.12')
+  .to('#walker', { opacity: 0, duration: 0.3, ease: 'none' }, '>')
+  .set(['#base1', '#base2', '#base3', '#ground', '#ring', '#tree'], { attr: { mask: 'none' } }, '>');
+light.addTo(tl, '>-0.1');
+
+K.controls(tl, { replay: $('btn-replay'), pause: $('btn-pause'), note: $('note'), ambient: light.ambient, onReset: light.reset });
+</script>
+</body>
+</html>

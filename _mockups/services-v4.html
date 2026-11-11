@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/Images/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Services (v4 test) | Falcone Creative Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css?v=12">
+<script>if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+<style>
+/*
+  Page system (applies to every chapter):
+  1. Header: title + one sentence on the left, the section's button on the right.
+  2. Stage: the work always sits in one framed panel (10px radius, 1px border, same padding).
+     Inside a stage, hairlines divide things. Nothing inside a stage gets its own box.
+  3. Note: one line of credits under the stage.
+  Buttons: .section-btn for "More on...", .btn-p / .btn-s in hero and closing CTA.
+*/
+:root{--e:cubic-bezier(.22,1,.36,1);--hair:rgba(15,20,27,0.1);--hair-d:rgba(183,194,204,0.12)}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--g);padding-right:var(--g)}
+
+/* chapter skeleton */
+.ch{background:var(--paper);padding:5.5rem 0}
+.ch + .ch:not(.on-dark){border-top:1px solid var(--hair)}
+.ch.on-dark{background:var(--ink)}
+.ch-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 3rem;align-items:end;margin-bottom:2rem}
+.ch-title{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(2.1rem,3.6vw,3.2rem);line-height:1.02;letter-spacing:-0.03em;color:var(--ink);margin:0 0 0.85rem}
+.on-dark .ch-title{color:var(--paper)}
+.ch-lede{font-family:'Spectral',serif;font-size:1.08rem;line-height:1.65;color:#3E3E46;max-width:56ch;margin:0}
+.on-dark .ch-lede{color:var(--paper-86)}
+.ch-head .section-btn{white-space:nowrap;margin-bottom:0.2rem}
+.stage{background:#fff;border:1px solid rgba(15,20,27,0.08);border-radius:10px;padding:clamp(1.25rem,2.6vw,2.5rem)}
+.on-dark .stage{background:#151B24;border-color:var(--hair-d)}
+.stage.flush{padding:0;overflow:hidden}
+.stage-note{font-family:'Spectral',serif;font-size:0.98rem;line-height:1.6;color:#5A5F68;margin:1rem 0 0;max-width:78ch}
+.on-dark .stage-note{color:rgba(239,241,244,0.62)}
+.stage-note b{font-weight:500;color:var(--ink)}
+.on-dark .stage-note b{color:var(--paper)}
+
+/* reveals (motion allowed only) */
+.js-motion .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--e),transform .7s var(--e)}
+.js-motion .rv.in{opacity:1;transform:none}
+
+/* ── HERO ── */
+.v4-hero{background:var(--ink);padding:calc(var(--nav-h) + 4rem) 0 4.5rem}
+.v4-hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.page-tag{font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.85rem}
+.page-tag::before{content:'';display:block;width:1.75rem;height:1px;background:var(--platinum);flex-shrink:0}
+.v4-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.4rem,4.6vw,3.9rem);font-weight:700;line-height:1.04;letter-spacing:-0.03em;color:var(--paper);margin:0 0 1.35rem;max-width:17ch}
+.v4-hero h1 em{font-style:normal;color:var(--platinum);display:block}
+.v4-hero-sub{font-family:'Spectral',serif;font-size:1.12rem;line-height:1.7;color:var(--paper-86);max-width:42ch;margin:0 0 2rem}
+.v4-hero-ctas{display:flex;gap:0.85rem;flex-wrap:wrap}
+.v4-hero-photo{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5;max-height:calc(100vh - var(--nav-h) - 9rem);width:100%;border:1px solid var(--hair-d)}
+.v4-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;display:block}
+
+/* ── VIDEO ── */
+.cv-film{position:relative;aspect-ratio:21/9;background:#0b0f15}
+.cv-film video{width:100%;height:100%;object-fit:cover;display:block}
+.cv-toggle{position:absolute;right:1rem;bottom:1rem;font-family:'Sora',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.02em;color:var(--paper);background:rgba(15,20,27,0.62);border:1px solid rgba(183,194,204,0.3);border-radius:7px;padding:0.55rem 1rem;min-height:40px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+.cv-toggle:hover{background:rgba(15,20,27,0.85)}
+
+/* ── WEB ── */
+.cw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,3vw,3rem);align-items:center}
+.cw-list{list-style:none;margin:0;padding:0}
+.cw-list li + li{border-top:1px solid var(--hair)}
+.cw-row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0.25rem 1rem;width:100%;padding:0.95rem 0;cursor:pointer;border-radius:4px}
+.cw-row:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.cw-name{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(1.15rem,1.6vw,1.35rem);letter-spacing:-0.015em;line-height:1.25;color:rgba(15,20,27,0.55);transition:color .25s}
+.cw-plat{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:#6A707A;align-self:center}
+.cw-what{grid-column:1/-1;font-family:'Spectral',serif;font-size:0.95rem;line-height:1.5;color:#6A6A72;transition:color .25s}
+.cw-row:hover .cw-name,.cw-row.is-active .cw-name{color:var(--ink)}
+.cw-row.is-active .cw-what{color:#3E3E46}
+.cw-thumb{display:none}
+.cw-preview{position:relative;margin:0;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:var(--ink)}
+.cw-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transform:scale(1.02);transition:opacity .5s var(--e),transform 1s var(--e)}
+.cw-preview img.on{opacity:1;transform:none}
+
+/* ── DESIGN (tabletop inside the stage) ── */
+.ch-design .stage{background:#F7F8FA}
+.cd-table{position:relative;aspect-ratio:2.25/1}
+.cd-obj{position:absolute;margin:0;border-radius:2px;overflow:hidden;background:#fff;transform:rotate(var(--r));box-shadow:0 20px 40px -20px rgba(15,20,27,0.45),0 2px 6px rgba(15,20,27,0.1);transition:transform .9s var(--e) var(--d,0s),opacity .7s var(--e) var(--d,0s),box-shadow .35s}
+.cd-obj img{display:block;width:100%;height:auto}
+.js-motion .cd-table:not(.laid) .cd-obj{opacity:0;transform:translateY(40px) rotate(0deg)}
+.cd-table.laid .cd-obj:hover{transform:rotate(calc(var(--r) * 0.3)) translateY(-8px);box-shadow:0 30px 56px -24px rgba(15,20,27,0.5),0 2px 6px rgba(15,20,27,0.1);z-index:9;transition-delay:0s}
+
+/* ── COPY (real published articles) ── */
+.cc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cc-feature{padding-right:clamp(1.5rem,3vw,3rem);border-right:1px solid var(--hair);display:flex;flex-direction:column}
+.cc-item.cc-feature{display:flex;flex-direction:column}
+.cc-feature .cc-big{flex:1}
+.cc-side{padding-left:clamp(1.5rem,3vw,3rem);display:grid;align-content:space-between}
+.cc-side .cc-item + .cc-item{border-top:1px solid var(--hair);padding-top:1.5rem;margin-top:1.5rem}
+.cc-item{display:block;text-decoration:none;color:inherit}
+.cc-meta{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:#5F6C79;margin:0 0 0.9rem}
+.cc-big{font-family:'Spectral',serif;font-style:italic;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.28;color:var(--ink);margin:0 0 1.5rem;max-width:26ch}
+.cc-title{font-family:'Sora',sans-serif;font-weight:600;font-size:1.06rem;line-height:1.35;color:var(--ink);margin:0;transition:color .2s}
+.cc-feature .cc-title{font-size:1.2rem}
+.cc-excerpt{font-family:'Spectral',serif;font-size:0.98rem;line-height:1.6;color:#4A4A52;margin:0.55rem 0 0}
+.cc-read{display:inline-block;font-family:'Sora',sans-serif;font-size:0.74rem;font-weight:600;letter-spacing:0.03em;color:var(--navy);margin-top:0.9rem;transition:transform .2s}
+.cc-item:hover .cc-title{color:var(--navy)}
+.cc-item:hover .cc-read{transform:translateX(3px)}
+.cc-item:focus-visible{outline:2px solid var(--navy);outline-offset:6px;border-radius:4px}
+
+/* ── STRATEGY ── */
+.cs{display:grid;grid-template-columns:1fr 1fr}
+.cs-group:first-child{padding-right:clamp(1.5rem,3vw,3rem);border-right:1px solid var(--hair)}
+.cs-group:last-child{padding-left:clamp(1.5rem,3vw,3rem)}
+.cs-group h3{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:600;color:var(--ink);margin:0 0 1rem}
+.cs-group ul{list-style:none;margin:0;padding:0}
+.cs-group li{font-family:'Spectral',serif;font-size:1.02rem;line-height:1.5;color:#3E3E46;padding:0.7rem 0;border-top:1px solid var(--hair)}
+
+/* ── HBZ ── */
+.hz-story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.hz-nav{position:sticky;top:calc(var(--nav-h) + 2rem)}
+.hz-steps{list-style:none;margin:0;padding:0}
+.hz-steps li + li{border-top:1px solid var(--hair-d)}
+.hz-steps a{display:block;font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.3;color:rgba(239,241,244,0.5);text-decoration:none;padding:0.85rem 0;transition:color .3s,padding-left .4s var(--e)}
+.hz-steps a:hover{color:rgba(239,241,244,0.8)}
+.hz-steps a.on{color:var(--paper);padding-left:0.6rem}
+.hz-frames{display:grid}
+.hz-frame{margin:0;padding:2.25rem 0;scroll-margin-top:calc(var(--nav-h) + 2rem)}
+.hz-frame:first-child{padding-top:0}
+.hz-frame + .hz-frame{border-top:1px solid var(--hair-d)}
+.hz-pics{display:grid;gap:10px}
+.hz-pics.cards{grid-template-columns:1fr 1fr}
+.hz-pics.guide{grid-template-columns:0.77fr 1.53fr}
+.hz-pic{border-radius:6px;overflow:hidden;background:#0b0f15}
+.hz-pic img{display:block;width:100%;height:auto}
+.hz-frame figcaption{font-family:'Spectral',serif;font-size:1rem;line-height:1.6;color:rgba(239,241,244,0.72);margin-top:0.9rem;max-width:58ch}
+.hz-sys-line{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.38;letter-spacing:-0.015em;color:var(--paper);margin:0;max-width:32ch}
+.hz-quote{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid var(--hair-d)}
+.hz-quote .hz-pic{aspect-ratio:4/5;max-width:300px}
+.hz-quote .hz-pic img{height:100%;object-fit:cover}
+.hz-quote blockquote{margin:0}
+.hz-cap{font-family:'Spectral',serif;font-size:0.9rem;color:rgba(239,241,244,0.55);margin-top:0.6rem}
+.hz-quote blockquote p{font-family:'Spectral',serif;font-style:italic;font-size:clamp(1.45rem,2.6vw,2.2rem);line-height:1.32;color:var(--paper);margin:0 0 1.4rem;max-width:34ch}
+.hz-quote cite{font-style:normal;display:block;font-family:'Sora',sans-serif;font-size:0.9rem;font-weight:600;color:var(--platinum)}
+.hz-quote cite span{display:block;font-family:'Spectral',serif;font-weight:400;font-size:0.95rem;color:rgba(239,241,244,0.6);margin-top:0.2rem}
+
+/* ── Q&A ── */
+.qa{display:grid}
+.qa-item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0.5rem clamp(1.5rem,4vw,4rem);padding:1.4rem 0;border-top:1px solid var(--hair)}
+.qa-item:first-child{border-top:none;padding-top:0}
+.qa-item:last-child{padding-bottom:0}
+.qa-q{font-family:'Sora',sans-serif;font-size:1.06rem;font-weight:600;line-height:1.4;color:var(--ink);margin:0}
+.qa-a{font-family:'Spectral',serif;font-size:1.02rem;line-height:1.65;color:#4A4A52;margin:0;max-width:52ch}
+
+@media(max-width:900px){
+  .ch{padding:4rem 0}
+  .ch-head{grid-template-columns:1fr;align-items:start}
+  .ch-head .section-btn{justify-self:start}
+  .v4-hero{padding-top:calc(var(--nav-h) + 2.75rem)}
+  .v4-hero .wrap{grid-template-columns:1fr}
+  .v4-hero-photo{aspect-ratio:4/3;max-height:none}
+  .cv-film{aspect-ratio:16/9}
+  .cw{grid-template-columns:1fr}
+  .cw-preview{display:none}
+  .cw-name{color:var(--ink)}
+  .cw-thumb{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px;margin-top:0.75rem}
+  .cd-table{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .cd-obj{position:relative;left:auto!important;top:auto!important;width:auto!important;transform:rotate(calc(var(--r) * 0.35))}
+  .cd-obj.big{grid-column:1/-1}
+  .cc{grid-template-columns:1fr}
+  .cc-feature{padding-right:0;border-right:none;padding-bottom:1.5rem;border-bottom:1px solid var(--hair)}
+  .cc-side{padding-left:0;padding-top:1.5rem}
+  .cs{grid-template-columns:1fr}
+  .cs-group:first-child{padding-right:0;border-right:none;padding-bottom:1.5rem}
+  .cs-group:last-child{padding-left:0}
+  .hz-story,.hz-quote{grid-template-columns:1fr}
+  .hz-nav{display:none}
+  .qa-item{grid-template-columns:1fr}
+  .hz-head-eyebrow{text-align:left;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">
+    <img src="/Images/nav-logo.webp" alt="FCS">
+    <span class="nav-wordmark">Falcone <span>Creative Services</span></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-item">
+      <a href="/services/">Services</a>
+      <div class="nav-dropdown">
+        <a href="/services/">All Services</a>
+        <div class="nav-dropdown-divider"></div>
+        <a href="/services/video/">Video &amp; Photo</a>
+        <a href="/services/web/">Web Design</a>
+        <a href="/services/content/">Copy &amp; Content</a>
+        <a href="/services/design/">Design &amp; Print</a>
+        <a href="/services/strategy/">Strategy &amp; Systems</a>
+      </div>
+    </li>
+    <li><a href="/work/">Work</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/newsletter/">Newsletter</a></li>
+  </ul>
+  <a href="/contact/" class="nav-cta">Contact</a>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="/services/">Services</a>
+  <div class="mobile-menu-sub">
+    <a href="/services/video/">Video &amp; Photo</a>
+    <a href="/services/web/">Web Design</a>
+    <a href="/services/content/">Copy &amp; Content</a>
+    <a href="/services/design/">Design &amp; Print</a>
+    <a href="/services/strategy/">Strategy &amp; Systems</a>
+  </div>
+  <a href="/work/">Work</a>
+  <a href="/about/">About</a>
+  <a href="/blog/">Blog</a>
+  <a href="/newsletter/">Newsletter</a>
+  <a href="/contact/" class="mobile-menu-cta">Get in Touch</a>
+</div>
+
+<!-- HERO -->
+<header class="v4-hero" id="main-content">
+  <div class="wrap">
+    <div>
+      <div class="page-tag">Services</div>
+      <h1>Most clients hire me for one thing. <em>Then they stay.</em></h1>
+      <p class="v4-hero-sub">I shoot video, build websites, write copy, design print, and set up the systems a small business runs on.</p>
+      <div class="v4-hero-ctas">
+        <a href="/contact/" class="btn-p">Let&rsquo;s talk &rarr;</a>
+        <a href="#hbz" class="btn-s">See one client&rsquo;s whole story</a>
+      </div>
+    </div>
+    <figure class="v4-hero-photo"><img src="/Images/Paul Smiling.webp" alt="Paul Falcone on set, smiling" fetchpriority="high"></figure>
+  </div>
+</header>
+
+<!-- VIDEO -->
+<section class="ch on-dark">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <h2 class="ch-title">Video &amp; Photo</h2>
+        <p class="ch-lede">Interviews, brand films, product videos and photography. I&rsquo;ve been behind a camera for more than fifteen years, and I edit what I shoot.</p>
+      </div>
+      <a class="section-btn" href="/services/video/">More on video &rarr;</a>
+    </div>
+    <div class="stage flush rv">
+      <figure class="cv-film" style="margin:0">
+        <video muted loop playsinline preload="none" poster="/Images/Tata and Howard Still.webp" aria-label="FCS interview reel" src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Interviews%202026.mp4"></video>
+        <button class="cv-toggle" type="button" aria-label="Play video">Play</button>
+      </figure>
+    </div>
+    <p class="stage-note rv">Lately: thirteen executive interviews across two locations for <b>Tata &amp; Howard</b>, a three-part equipment series for <b>Matec Instrument Companies</b> made with Parthena Design and HBZ Media, and a commercial plus a product walkthrough for <b>DIENES</b>.</p>
+  </div>
+</section>
+
+<!-- WEB -->
+<section class="ch">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <h2 class="ch-title">Web Design</h2>
+        <p class="ch-lede">New sites from scratch, or fixing the one you already have. Wherever you already are is usually fine.</p>
+      </div>
+      <a class="section-btn" href="/services/web/">More on web &rarr;</a>
+    </div>
+    <div class="stage rv">
+      <div class="cw">
+        <ul class="cw-list">
+          <li><button type="button" class="cw-row is-active" aria-pressed="true"><span class="cw-name">Don Ruperto Cigars</span><span class="cw-plat">WordPress</span><span class="cw-what">A luxury landing page with a custom cursor and a gated catalog download.</span><img class="cw-thumb" src="/Images/Don Ruperto Homepage.webp" alt="Don Ruperto Cigars website" loading="lazy"></button></li>
+          <li><button type="button" class="cw-row" aria-pressed="false"><span class="cw-name">HBZ Media</span><span class="cw-plat">Wix</span><span class="cw-what">A full rebuild for a Boston film company, with HoneyBook connected.</span><img class="cw-thumb" src="/_mockups/img/6h6BxgHyENM.webp" alt="HBZ Media website" loading="lazy"></button></li>
+          <li><button type="button" class="cw-row" aria-pressed="false"><span class="cw-name">Chris McLernon</span><span class="cw-plat">Squarespace</span><span class="cw-what">35+ years of music in one site, with a hidden 90s-style site inside it.</span><img class="cw-thumb" src="/_mockups/img/MEyVo2l9mAA.webp" alt="Chris McLernon website" loading="lazy"></button></li>
+          <li><button type="button" class="cw-row" aria-pressed="false"><span class="cw-name">Jennings Canine Consulting</span><span class="cw-plat">WordPress</span><span class="cw-what">A full build for a canine consulting practice.</span><img class="cw-thumb" src="/Images/Jennings Hero.webp" alt="Jennings Canine Consulting website" loading="lazy"></button></li>
+          <li><button type="button" class="cw-row" aria-pressed="false"><span class="cw-name">Olympic Wine &amp; Liquors</span><span class="cw-plat">GoDaddy</span><span class="cw-what">A new site for a Worcester-area wine and spirits shop.</span><img class="cw-thumb" src="/_mockups/img/fTTW5r078hU.webp" alt="Olympic Wine &amp; Liquors website" loading="lazy"></button></li>
+        </ul>
+        <figure class="cw-preview" aria-hidden="true">
+          <img class="on" src="/Images/Don Ruperto Homepage.webp" alt="">
+          <img src="/_mockups/img/6h6BxgHyENM.webp" alt="" loading="lazy">
+          <img src="/_mockups/img/MEyVo2l9mAA.webp" alt="" loading="lazy">
+          <img src="/Images/Jennings Hero.webp" alt="" loading="lazy">
+          <img src="/_mockups/img/fTTW5r078hU.webp" alt="" loading="lazy">
+        </figure>
+      </div>
+    </div>
+    <p class="stage-note rv">Every site here was designed and built by me, from the first layout to launch day.</p>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section class="ch ch-design">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <h2 class="ch-title">Design &amp; Print</h2>
+        <p class="ch-lede">Business cards, brochures, pricing guides and catalogs, set up so the printer doesn&rsquo;t call you with problems.</p>
+      </div>
+      <a class="section-btn" href="/services/design/">More on design &rarr;</a>
+    </div>
+    <div class="stage">
+      <div class="cd-table">
+        <figure class="cd-obj big" style="--r:-2deg;--d:0s;left:2%;top:30%;width:44%;z-index:1"><img src="/Images/Don Ruperto Catalog Example.webp" alt="Don Ruperto catalog, Connecticut line spread with SKU table" loading="lazy"></figure>
+        <figure class="cd-obj" style="--r:-6deg;--d:.1s;left:6%;top:2%;width:17%;z-index:2"><img src="/_mockups/img/dr-cover.webp" alt="Don Ruperto Reserva product catalog cover" loading="lazy"></figure>
+        <figure class="cd-obj" style="--r:3deg;--d:.2s;left:46%;top:8%;width:17%;z-index:2"><img src="/_mockups/img/dr-history.webp" alt="Don Ruperto catalog page on the history of Honduran cigars" loading="lazy"></figure>
+        <figure class="cd-obj" style="--r:-3deg;--d:.3s;left:58%;top:40%;width:17%;z-index:3"><img src="/_mockups/img/dr-maduro.webp" alt="Don Ruperto catalog page for the Maduro line with SKU table" loading="lazy"></figure>
+        <figure class="cd-obj" style="--r:4deg;--d:.4s;left:79%;top:12%;width:17%;z-index:4"><img src="/Images/nsn-poster.webp" alt="Data security trade poster" loading="lazy"></figure>
+      </div>
+    </div>
+    <p class="stage-note rv">Recently: an 11-page catalog for <b>Don Ruperto Cigars</b>, from the cover and the brand&rsquo;s history to a two-page spread and SKU table for each of its four wrapper lines. Catalog photography by Gabriela Berinstein.</p>
+  </div>
+</section>
+
+<!-- COPY -->
+<section class="ch">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <h2 class="ch-title">Copy &amp; Content</h2>
+        <p class="ch-lede">Blogs, emails, LinkedIn posts and website copy, written in your voice. Which means I&rsquo;ll ask a lot of questions first.</p>
+      </div>
+      <a class="section-btn" href="/services/content/">More on content &rarr;</a>
+    </div>
+    <div class="stage rv">
+      <div class="cc">
+        <a class="cc-item cc-feature" href="https://www.hbzmedia.video/post/why-global-brands-live-and-die-by-video-and-why-local-brands-should-follow" target="_blank" rel="noopener noreferrer">
+          <p class="cc-meta">HBZ Media blog, March 2026</p>
+          <p class="cc-big">&ldquo;Local businesses don&rsquo;t need an $8 million commercial. They need visibility, consistency, and story.&rdquo;</p>
+          <h3 class="cc-title">Why Global Brands Live and Die by Video, and Why Local Brands Should Follow</h3>
+          <span class="cc-read">Read the post &rarr;</span>
+        </a>
+        <div class="cc-side">
+          <a class="cc-item" href="https://www.hbzmedia.video/post/5-essentials-for-a-successful-brand-video-shoot" target="_blank" rel="noopener noreferrer">
+            <p class="cc-meta">HBZ Media blog, April 2026</p>
+            <h3 class="cc-title">5 Essentials for a Successful Brand Video Shoot</h3>
+            <p class="cc-excerpt">Video is one of the most powerful investments a brand can make. And like any worthwhile investment, the return depends on the work you put in before the big day.</p>
+            <span class="cc-read">Read the post &rarr;</span>
+          </a>
+          <a class="cc-item" href="https://www.hbzmedia.video/post/how-to-communicate-your-wedding-vision-to-vendors" target="_blank" rel="noopener noreferrer">
+            <p class="cc-meta">HBZ Media blog, January 2026</p>
+            <h3 class="cc-title">How to Communicate Your Wedding Vision to Vendors</h3>
+            <p class="cc-excerpt">When it comes to your wedding footage, clearly communicating your vision is what will leave you feeling confident putting full trust in your vendors to capture those special moments forever.</p>
+            <span class="cc-read">Read the post &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="stage-note rv">All three were written for HBZ Media and published on their blog.</p>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section class="ch">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <h2 class="ch-title">Strategy &amp; Systems</h2>
+        <p class="ch-lede">The unglamorous part. Email, domains, CRMs and invoicing, set up properly so you can stop thinking about them.</p>
+      </div>
+      <a class="section-btn" href="/services/strategy/">More on systems &rarr;</a>
+    </div>
+    <div class="stage rv">
+      <div class="cs">
+        <div class="cs-group">
+          <h3>Getting set up</h3>
+          <ul>
+            <li>Domain transfers and DNS</li>
+            <li>Business email and platform migrations</li>
+            <li>Website moves to a new platform</li>
+          </ul>
+        </div>
+        <div class="cs-group">
+          <h3>Keeping it running</h3>
+          <ul>
+            <li>HoneyBook pipelines with proposals, contracts and automations</li>
+            <li>Mailchimp audiences, templates and launch sequences</li>
+            <li>Invoicing and project management software</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="stage-note rv">The tools I work in most: HoneyBook, Mailchimp, WordPress, Squarespace and GoDaddy.</p>
+  </div>
+</section>
+
+<!-- HBZ -->
+<section class="ch on-dark" id="hbz">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <div class="eyebrow hz-head-eyebrow" style="margin-bottom:1rem">One client, all five</div>
+        <h2 class="ch-title">HBZ Media</h2>
+        <p class="ch-lede">Zach Johnson runs HBZ Media, a wedding and brand film company in Boston. When he relaunched in 2024, I worked on nearly every piece of it, and we&rsquo;ve kept working together since.</p>
+      </div>
+      <a class="section-btn" href="/blog/hbz-media-relaunch/">Read the HBZ story &rarr;</a>
+    </div>
+    <div class="stage">
+      <div class="hz-story">
+        <div class="hz-nav" role="navigation" aria-label="HBZ Media project pieces">
+          <ol class="hz-steps">
+            <li><a href="#hz-site" class="on">The website</a></li>
+            <li><a href="#hz-film">The relaunch film</a></li>
+            <li><a href="#hz-cards">Identity and business cards</a></li>
+            <li><a href="#hz-guide">A pricing guide</a></li>
+            <li><a href="#hz-sys">Everything behind the scenes</a></li>
+          </ol>
+        </div>
+        <div class="hz-frames">
+          <figure class="hz-frame" id="hz-site">
+            <div class="hz-pic"><img src="/_mockups/img/6h6BxgHyENM.webp" alt="HBZ Media website homepage" loading="lazy"></div>
+            <figcaption>The website, rebuilt with his portfolio and HoneyBook connected.</figcaption>
+          </figure>
+          <figure class="hz-frame" id="hz-film">
+            <div class="hz-pic"><img src="/_mockups/img/AfR3GpKjJlk.webp" alt="Still from the HBZ Media relaunch video" loading="lazy"></div>
+            <figcaption>A relaunch video introducing the new HBZ to the people who already knew the old one.</figcaption>
+          </figure>
+          <figure class="hz-frame" id="hz-cards">
+            <div class="hz-pics cards">
+              <div class="hz-pic"><img src="/Images/hbz-business-card-front.webp" alt="HBZ Media business card, front" loading="lazy"></div>
+              <div class="hz-pic"><img src="/Images/HBZ Media Business Card Back.webp" alt="HBZ Media business card, back" loading="lazy"></div>
+            </div>
+            <figcaption>A new identity, carried onto the business cards.</figcaption>
+          </figure>
+          <figure class="hz-frame" id="hz-guide">
+            <div class="hz-pics guide">
+              <div class="hz-pic"><img src="/Images/hbz-collections-spread.webp" alt="HBZ Media services and pricing guide, cover" loading="lazy"></div>
+              <div class="hz-pic"><img src="/Images/hbz-catalog-example.webp" alt="HBZ Media pricing guide, inside spread" loading="lazy"></div>
+            </div>
+            <figcaption>A services and pricing guide. I wrote the copy and designed the layout.</figcaption>
+          </figure>
+          <figure class="hz-frame" id="hz-sys">
+            <p class="hz-sys-line">Domains secured, business email set up, and new software for project management and invoicing.</p>
+            <figcaption>The part nobody sees, and the part that made the rest easier to run.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="hz-quote">
+        <figure style="margin:0"><div class="hz-pic"><img src="/Images/Helping Zach.webp" alt="Paul adjusting Zach's collar on set" loading="lazy"></div><figcaption class="hz-cap">On set with Zach.</figcaption></figure>
+        <blockquote>
+          <p>&ldquo;He has brought a high level of professionalism to our systems, processes, and our overall presentation.&rdquo;</p>
+          <cite>Zach Johnson<span>CEO, HBZ Media</span></cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q&A -->
+<section class="ch">
+  <div class="wrap">
+    <div class="ch-head rv">
+      <div>
+        <h2 class="ch-title">Things people usually ask.</h2>
+      </div>
+    </div>
+    <div class="stage rv">
+      <div class="qa">
+        <div class="qa-item"><h3 class="qa-q">Do I have to hire you for everything?</h3><p class="qa-a">No. Most people start with one thing. If you need more later, you won&rsquo;t have to bring someone new up to speed.</p></div>
+        <div class="qa-item"><h3 class="qa-q">Can you work with the site I already have?</h3><p class="qa-a">Usually, yes. WordPress, Squarespace, Wix, GoDaddy. A lot of web work is fixing what&rsquo;s there rather than starting over.</p></div>
+        <div class="qa-item"><h3 class="qa-q">How does pricing work?</h3><p class="qa-a">We talk first. Then you get a written scope, timeline and price before anything starts. If something changes partway through, we talk about it before it turns into a surprise.</p></div>
+        <div class="qa-item"><h3 class="qa-q">Who will I actually be working with?</h3><p class="qa-a">Me. No account manager, no junior designer. The person on the call is the person doing the work.</p></div>
+        <div class="qa-item"><h3 class="qa-q">Are you taking on new work?</h3><p class="qa-a">FCS is a part-time studio and most of my work comes through referrals, so I keep a small client list. If someone sent you, mention their name when you reach out.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<span class="ch-rule" style="display:block"></span>
+<section id="contact" style="position:relative">
+  <div style="width:100%;padding:7rem var(--g);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <h2 class="h-disp" style="margin-bottom:0.85rem">Tell me what you&rsquo;re working on.</h2>
+    <p class="body-lg" style="max-width:400px;margin:0 auto 2.5rem">Send a few details and we&rsquo;ll find a time to talk.</p>
+    <a href="/contact/" class="btn-p">Let&rsquo;s talk &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo" style="justify-self:start"><img src="/Images/nav-logo.webp" alt="FCS"><span class="ft-wm">Falcone Creative Services</span></div>
+  <div class="ft-copy" style="justify-self:center;text-align:center">&copy; 2026 Falcone Creative Services</div>
+  <div class="ft-links" style="justify-self:end">
+    <a href="https://linkedin.com/in/paulmfalcone" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a>
+  </div>
+</footer>
+
+<script src="/main.js?v=11"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  if(!reduce){
+    var ro = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{rootMargin:'0px 0px -60px 0px',threshold:0.08});
+    document.querySelectorAll('.rv').forEach(function(el){ro.observe(el);});
+    var table = document.querySelector('.cd-table');
+    if(table){var to = new IntersectionObserver(function(es){if(es[0].isIntersecting){table.classList.add('laid');to.disconnect();}},{threshold:0.2});to.observe(table);}
+  }
+
+  // Reel: plays only while visible, never under reduced motion, always pausable
+  var v = document.querySelector('.cv-film video'), btn = document.querySelector('.cv-toggle');
+  if(v && btn){
+    var userPaused = reduce;
+    var setBtn = function(){var p=v.paused; btn.textContent = p ? 'Play' : 'Pause'; btn.setAttribute('aria-label', p ? 'Play video' : 'Pause video');};
+    v.addEventListener('play', setBtn); v.addEventListener('pause', setBtn);
+    btn.addEventListener('click', function(){ if(v.paused){userPaused=false; v.play().catch(function(){});} else {userPaused=true; v.pause();} });
+    new IntersectionObserver(function(es){var e=es[0]; if(e.isIntersecting && !userPaused){v.play().catch(function(){});} else if(!e.isIntersecting){v.pause();}},{threshold:0.35}).observe(v);
+    setBtn();
+  }
+
+  // Web: hover, keyboard focus, or tap switches the preview
+  var rows = [].slice.call(document.querySelectorAll('.cw-row')), shots = [].slice.call(document.querySelectorAll('.cw-preview img'));
+  var act = function(i){rows.forEach(function(r,j){var on=(j===i); r.classList.toggle('is-active',on); r.setAttribute('aria-pressed', on?'true':'false');}); shots.forEach(function(im,j){im.classList.toggle('on', j===i);});};
+  rows.forEach(function(r,i){
+    ['mouseenter','focus','click'].forEach(function(ev){r.addEventListener(ev,function(){act(i);});});
+    r.addEventListener('mouseenter',function(){document.body.classList.remove('cb');document.body.classList.add('ch');});
+    r.addEventListener('mouseleave',function(){document.body.classList.remove('ch');});
+  });
+
+  // HBZ: the frame closest to the middle of the screen is "on"
+  var links = [].slice.call(document.querySelectorAll('.hz-steps a')), frames = [].slice.call(document.querySelectorAll('.hz-frame'));
+  if(links.length){
+    var pick = function(){
+      var mid = window.innerHeight/2, best = null, bd = Infinity;
+      frames.forEach(function(f){var r=f.getBoundingClientRect(); if(r.bottom>0 && r.top<window.innerHeight){var d=Math.abs((r.top+r.bottom)/2-mid); if(d<bd){bd=d; best=f;}}});
+      if(best){var id='#'+best.id; links.forEach(function(a){a.classList.toggle('on', a.getAttribute('href')===id);});}
+    };
+    var th=[]; for(var i=0;i<=20;i++) th.push(i/20);
+    var fo = new IntersectionObserver(pick,{threshold:th});
+    frames.forEach(function(f){fo.observe(f);});
+  }
+})();
+</script>
+</body>
+</html>

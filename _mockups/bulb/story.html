@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lightbulb Story · FCS mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F141B;--navy:#20324C;--platinum:#B7C2CC;--paper:#EFF1F4;--mark:#F5F0E8;--steel:#9FB1C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(90% 70% at 50% 40%,#22344F 0%,#141C27 60%,var(--ink) 100%);color:var(--paper);font-family:'Sora',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:24px 16px}
+header{text-align:center;max-width:560px}
+header a{color:var(--steel);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+header a:hover{color:var(--paper)}
+h1{font-weight:600;font-size:1.15rem;margin-top:0.6rem}
+header p{text-wrap:balance;font-family:'Spectral',serif;font-style:italic;color:var(--steel);margin-top:0.3rem;font-size:0.98rem}
+.stage{flex:1;display:grid;place-items:center;width:100%;padding:12px 0}
+svg.bulb{width:min(78vh,92vw);height:auto;display:block;overflow:visible}
+.mark{fill:var(--mark)}
+.walker{stroke:var(--mark);stroke-linecap:round;fill:none}
+.walker circle{fill:var(--mark);stroke:none}
+.controls{display:flex;gap:0.6rem}
+.controls button{font:500 0.8rem 'Sora',sans-serif;letter-spacing:0.03em;color:var(--paper);background:rgba(32,50,76,0.6);border:1px solid rgba(183,194,204,0.3);border-radius:8px;padding:0.65rem 1.2rem;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s}
+.controls button:hover{background:rgba(32,50,76,0.95);border-color:var(--platinum)}
+.controls button:focus-visible{outline:2px solid var(--platinum);outline-offset:3px}
+.note{font-size:0.7rem;color:var(--steel);margin-top:0.8rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">FCS lightbulb experiments</a>
+  <h1>Phase 2 · The story in 2D</h1>
+  <p>The frame builds, the tree grows, someone walks in and sits down, and the light comes on.</p>
+</header>
+
+<div class="stage">
+  <svg class="bulb" id="bulb" viewBox="0 0 1024 1024" role="img" aria-labelledby="bulb-title">
+    <title id="bulb-title">The Falcone Creative Services lightbulb: a tree inside a lightbulb with a person sitting beneath it</title>
+    <defs>
+      <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#F7D58E" stop-opacity="0.55"/>
+        <stop offset="0.5" stop-color="#C89B4E" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#C89B4E" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-inner" cx="50%" cy="58%" r="55%">
+        <stop offset="0" stop-color="#FFD98A" stop-opacity="0.42"/>
+        <stop offset="0.6" stop-color="#E0A85A" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#E0A85A" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="clip-hole"><path id="hole-clip"/></clipPath>
+      <clipPath id="clip-ground"><rect id="ground-rect" x="0" y="740" width="1024" height="300"/></clipPath>
+      <mask id="m-ring" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g id="ring-strokes" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+      <mask id="m-tree" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g id="tree-strokes" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+    </defs>
+    <circle id="glow" cx="512" cy="430" r="500" fill="url(#g-glow)" opacity="0" style="mix-blend-mode:screen"/>
+    <path id="glass-tint" fill="url(#g-inner)" opacity="0" style="mix-blend-mode:screen"/>
+    <g class="mark" fill-rule="evenodd">
+      <path id="base3"/><path id="base2"/><path id="base1"/>
+      <path id="ground" clip-path="url(#clip-ground)"/>
+      <path id="ring" mask="url(#m-ring)"/>
+      <path id="tree" mask="url(#m-tree)"/>
+      <path id="figure" opacity="0"/>
+    </g>
+    <!-- walking figure: a simple rig posed each frame, clipped to the glass so it walks in from the edge -->
+    <g class="walker" id="walker" clip-path="url(#clip-hole)" opacity="0">
+      <g id="legB"><line y2="27" stroke-width="14"/><g class="shin"><line y2="27" stroke-width="13"/></g></g>
+      <g id="armB"><line y2="20" stroke-width="10"/><g class="fore"><line y2="19" stroke-width="9.5"/></g></g>
+      <g id="torso"><line y2="-38" stroke-width="23"/><circle cy="-55" r="13.5"/></g>
+      <g id="legF"><line y2="27" stroke-width="14"/><g class="shin"><line y2="27" stroke-width="13"/></g></g>
+      <g id="armF"><line y2="20" stroke-width="10"/><g class="fore"><line y2="19" stroke-width="9.5"/></g></g>
+    </g>
+  </svg>
+</div>
+
+<div class="controls">
+  <button type="button" id="btn-replay">Replay</button>
+  <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+</div>
+<p class="note" id="note"></p>
+
+<script src="bulb-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin);
+const B = window.BULB, NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+
+// ---- shapes from the traced vector
+for (const k of ['base1','base2','base3','ground','ring','tree','figure']) $(k).setAttribute('d', B.parts[k]);
+$('hole-clip').setAttribute('d', B.parts.hole);
+$('glass-tint').setAttribute('d', B.parts.hole);
+
+// growth strokes (reveal masks): each one starts hidden so a round cap can't show as a dot at 0 length
+function strokes(group, list) {
+  return list.map(s => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', s.d); p.setAttribute('stroke-width', s.w); p.style.visibility = 'hidden';
+    group.appendChild(p); return p;
+  });
+}
+const ringStrokes = strokes($('ring-strokes'), B.ring);
+const treeStrokes = strokes($('tree-strokes'), B.tree);
+
+// ---- walking figure rig (angles in degrees; limbs point down at 0, positive swings forward/left)
+const TH = 27, SH = 27, TO = 38, UA = 20;
+const groundY = x => { const s = B.seam; for (let i = 1; i < s.length; i++) if (x <= s[i][0]) { const [x0, y0] = s[i-1], [x1, y1] = s[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return s[s.length-1][1]; };
+const rig = { x: 700, y: 0, torso: -4, tF: 0, sF: 0, tB: 0, sB: 0, aF: 0, fF: 12, aB: 0, fB: 12 };
+const el = { legF: $('legF'), legB: $('legB'), armF: $('armF'), armB: $('armB'), torso: $('torso') };
+function pose() {
+  const r = rig, rad = r.torso * Math.PI / 180;
+  const sx = r.x + (TO - 4) * Math.sin(rad), sy = r.y - (TO - 4) * Math.cos(rad);
+  el.torso.setAttribute('transform', `translate(${r.x} ${r.y}) rotate(${r.torso})`);
+  for (const [leg, t, s] of [['legF', r.tF, r.sF], ['legB', r.tB, r.sB]]) {
+    el[leg].setAttribute('transform', `translate(${r.x} ${r.y}) rotate(${t})`);
+    el[leg].querySelector('.shin').setAttribute('transform', `translate(0 ${TH}) rotate(${s})`);
+  }
+  for (const [arm, a, f] of [['armF', r.aF, r.fF], ['armB', r.aB, r.fB]]) {
+    el[arm].setAttribute('transform', `translate(${sx} ${sy}) rotate(${a})`);
+    el[arm].querySelector('.fore').setAttribute('transform', `translate(0 ${UA}) rotate(${f})`);
+  }
+}
+const standY = x => groundY(x) - TH - SH + 1;
+const STRIDE = 46;          // px of travel per step
+// six full steps, so the walk ends with the feet together, ready to sit
+const WALK_FROM = 712, WALK_TO = WALK_FROM - STRIDE * 6;
+const SIT = { x: 450, y: 603.5, torso: -29, tF: 135, sF: -86, tB: 128, sB: -82, aF: 34, fF: 26, aB: 28, fB: 32 };
+// the timeline only tweens these two numbers; the pose is worked out from them every frame,
+// so scrubbing, replaying and jumping to the end all land on the right pose
+const walk = { x: WALK_FROM, sit: 0 };
+function walkPose(x) {
+  const ph = (WALK_FROM - x) / STRIDE * Math.PI, s = Math.sin(ph);
+  return {
+    x, y: standY(x) + 2.5 * Math.abs(s), torso: -5,
+    tF: 24 * s, tB: -24 * s,
+    sF: -20 * (1 - Math.cos(ph - 1)), sB: -20 * (1 - Math.cos(ph - 1 + Math.PI)),
+    aF: -16 * s, aB: 16 * s, fF: 14, fB: 14
+  };
+}
+let lastKey = '';
+const sitEase = gsap.parseEase('power2.inOut');
+function walkFrame() {
+  const key = walk.x.toFixed(2) + '|' + walk.sit.toFixed(3);
+  if (key === lastKey) return;
+  lastKey = key;
+  const w = walkPose(walk.x), k = sitEase(walk.sit);
+  for (const p in w) rig[p] = w[p] + (SIT[p] - w[p]) * k;
+  pose();
+}
+gsap.ticker.add(walkFrame);
+
+// ---- the story timeline
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+window.bulbTimeline = tl; // handy for scrubbing in the console while reviewing the mockup
+tl.addLabel('frame', 0)
+  .set([$('ring'), $('tree')], { attr: { mask: (i, t) => `url(#m-${t.id})` } }, 0)
+  .set($('figure'), { autoAlpha: 0 }, 0)
+  .set($('walker'), { autoAlpha: 0 }, 0)
+  .set([$('glow'), $('glass-tint')], { opacity: 0 }, 0)
+  .fromTo(['#base3', '#base2', '#base1'], { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.12 }, 'frame')
+  .fromTo('#ground-rect', { attr: { y: 740 } }, { attr: { y: 585 }, duration: 0.8, ease: 'power2.inOut' }, 'frame+=0.35')
+  .set(ringStrokes, { visibility: 'visible' }, 'frame+=0.9')
+  .fromTo(ringStrokes, { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: 1.3, ease: 'power1.inOut' }, 'frame+=0.9');
+
+// tree: one tween moves a growth front out from the base of the trunk; each branch segment is drawn
+// as far as the front has reached it (one tween instead of hundreds, and it scrubs cleanly)
+const GROW = 2.6;
+const grow = { reach: 0 };
+const segs = treeStrokes.map((p, i) => {
+  const len = p.getTotalLength();
+  p.style.strokeDasharray = `${len} ${len + 1}`; p.style.strokeDashoffset = len;
+  return { p, len, t0: B.tree[i].t0, shown: -1 };
+});
+let lastReach = -1;
+function growFrame() {
+  if (grow.reach === lastReach) return; // nothing moved since the last frame
+  lastReach = grow.reach;
+  for (const s of segs) {
+    const f = Math.min(Math.max((grow.reach - s.t0) / s.len, 0), 1);
+    if (f === s.shown) continue;
+    s.shown = f;
+    s.p.style.visibility = f > 0 ? 'visible' : 'hidden';
+    s.p.style.strokeDashoffset = s.len * (1 - f);
+  }
+}
+gsap.ticker.add(growFrame);
+tl.addLabel('tree', 'frame+=2.15')
+  .fromTo(grow, { reach: 0 }, { reach: B.treeMax + 30, duration: GROW, ease: 'none' }, 'tree');
+
+// walk in from the right edge of the glass, stop, sit down under the tree
+tl.addLabel('walk', 'tree+=1.9')
+  .set($('walker'), { autoAlpha: 1 }, 'walk')
+  .fromTo(walk, { x: WALK_FROM, sit: 0 }, { x: WALK_TO, duration: 3.0, ease: 'none' }, 'walk')
+  .to(walk, { sit: 1, duration: 0.95, ease: 'none' }, '>')
+  .to($('figure'), { autoAlpha: 1, duration: 0.2, ease: 'none' }, '>-0.15')
+  .to($('walker'), { autoAlpha: 0, duration: 0.2, ease: 'none' }, '>');
+
+// lights on: a quick flicker, then a warm glow
+tl.addLabel('light', '>-0.1')
+  .to($('glow'), { keyframes: [{ opacity: 0.35, duration: 0.12 }, { opacity: 0.08, duration: 0.1 }, { opacity: 0.6, duration: 0.9, ease: 'sine.out' }] }, 'light')
+  .to($('glass-tint'), { opacity: 1, duration: 1.1, ease: 'sine.out' }, 'light+=0.22')
+  // finished: show the exact traced artwork with no masks
+  .set([$('ring'), $('tree')], { attr: { mask: 'none' } });
+
+// ---- controls, reduced motion
+const btnPause = $('btn-pause');
+function setPause(paused) { btnPause.textContent = paused ? 'Play' : 'Pause'; btnPause.setAttribute('aria-pressed', paused); }
+$('btn-replay').addEventListener('click', () => { tl.restart(); setPause(false); });
+btnPause.addEventListener('click', () => {
+  if (tl.progress() === 1) { tl.restart(); setPause(false); return; }
+  tl.paused(!tl.paused()); setPause(tl.paused());
+});
+tl.eventCallback('onComplete', () => setPause(true));
+
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calm\b/.test(location.search);
+walkFrame(); growFrame();
+const seekTo = new URLSearchParams(location.search).get('t'); // ?t=5.4 freezes on one moment, for reviewing frames
+if (seekTo !== null) {
+  tl.seek(parseFloat(seekTo)).pause(); setPause(true);
+} else if (calm) {
+  tl.progress(1);
+  $('note').textContent = 'Reduced motion is on, so this shows the finished mark. Press Replay to watch it.';
+} else {
+  tl.play();
+}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) { tl.progress(1); setPause(true); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/Images/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newsletter | Falcone Creative Services</title>
+<meta name="description" content="Occasional notes on what I&rsquo;m working on and the projects worth sharing.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="system.css?v=2">
+<script>if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+<style>.mk-badge{position:fixed;left:12px;bottom:12px;z-index:600;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--paper);background:rgba(15,20,27,0.8);border:1px solid rgba(183,194,204,0.25);border-radius:6px;padding:0.35rem 0.6rem;pointer-events:none}</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div class="mk-badge" aria-hidden="true">Mockup</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="/Images/nav-logo.webp" alt="FCS" width="1024" height="1024">
+    <span class="nav-wordmark">Falcone <span>Creative Services</span></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-item">
+      <a href="/services/">Services</a>
+      <div class="nav-dropdown">
+        <a href="/services/">All Services</a>
+        <div class="nav-dropdown-divider"></div>
+        <a href="video.html">Video &amp; Photo</a>
+        <a href="web.html">Web Design</a>
+        <a href="content.html">Copy &amp; Content</a>
+        <a href="design.html">Design &amp; Print</a>
+        <a href="strategy.html">Strategy &amp; Systems</a>
+      </div>
+    </li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="newsletter.html">Newsletter</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Contact</a>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="/services/">Services</a>
+  <div class="mobile-menu-sub">
+    <a href="video.html">Video &amp; Photo</a>
+    <a href="web.html">Web Design</a>
+    <a href="content.html">Copy &amp; Content</a>
+    <a href="design.html">Design &amp; Print</a>
+    <a href="strategy.html">Strategy &amp; Systems</a>
+  </div>
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="blog.html">Blog</a>
+  <a href="newsletter.html">Newsletter</a>
+  <a href="contact.html" class="mobile-menu-cta">Get in Touch</a>
+</div>
+
+<header class="pg-hero on-dark" id="main-content">
+  <div class="wrap">
+    <div>
+      <div class="page-tag">Newsletter</div>
+      <h1>Stay in <em>the loop.</em></h1>
+      <p class="pg-hero-sub">Occasional notes from me: what I&rsquo;m working on and the projects worth sharing. No schedule, no spam.</p>
+    </div>
+    <div class="fm-panel">
+      <form class="fm" data-done="fm-done" novalidate>
+        <div class="fm-row">
+          <div><label for="fname">First name</label><input id="fname" name="FNAME" type="text" autocomplete="given-name" required></div>
+          <div><label for="lname">Last name</label><input id="lname" name="LNAME" type="text" autocomplete="family-name" required></div>
+        </div>
+        <div><label for="nl-email">Email</label><input id="nl-email" name="EMAIL" type="email" autocomplete="email" required></div>
+        <button class="fm-submit" type="submit" data-label="Subscribe &rarr;">Subscribe &rarr;</button>
+        <p class="hint" style="margin:0">You can unsubscribe from any email.</p>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+      <div class="fm-done" id="fm-done" hidden>
+        <span class="mono">You&rsquo;re on the list</span>
+        <h2>Thanks for signing up.</h2>
+        <p>The next one will come from me, whenever there&rsquo;s something worth sending.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sect bg-paper">
+  <div class="wrap">
+    <div class="ch-head">
+      <h2 class="ch-title">The kind of thing I send.</h2>
+      <p class="ch-lede">Mostly new work and the stories behind it. These are the latest posts.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-body">
+        <ul class="posts">
+          <li><a class="post-row" href="/blog/building-fcs-site/"><figure><img src="/Images/On Set.webp" alt="" loading="lazy" width="2048" height="1365"></figure><div><span class="mono">Jul 1, 2026</span><h3>The Hardest Client I&rsquo;ve Ever Had Was Me</h3></div><span class="post-read">Read &rarr;</span></a></li>
+          <li><a class="post-row" href="/blog/don-ruperto/"><figure><img src="/Images/Don Ruperto Thumbnail.webp" alt="" loading="lazy" width="1000" height="665"></figure><div><span class="mono">Apr 13, 2026</span><h3>Luxury Branding Brought to Life: Don Ruperto Cigars</h3></div><span class="post-read">Read &rarr;</span></a></li>
+          <li><a class="post-row" href="/blog/matec/"><figure><img src="/Images/Matec Blog Thumbnail.webp" alt="" loading="lazy" width="3092" height="1750"></figure><div><span class="mono">Feb 26, 2026</span><h3>Bringing Industrial Precision to Screen: Matec Instrument Companies</h3></div><span class="post-read">Read &rarr;</span></a></li>
+        </ul>
+      </div>
+      <div class="stage-foot">
+        <p class="stage-note">Five posts so far, going back to 2024.</p>
+        <a class="section-btn" href="blog.html">All posts &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo" style="justify-self:start"><img src="/Images/nav-logo.webp" alt="FCS" width="1024" height="1024"><span class="ft-wm">Falcone Creative Services</span></div>
+  <div class="ft-copy" style="justify-self:center;text-align:center">&copy; 2026 Falcone Creative Services</div>
+  <div class="ft-links" style="justify-self:end">
+    <a href="https://linkedin.com/in/paulmfalcone" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="/services/">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script src="/main.js?v=11"></script>
+<script src="system.js?v=2"></script>
+</body>
+</html>

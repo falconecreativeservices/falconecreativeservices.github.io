@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lightbulb 3D · FCS mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F141B;--navy:#20324C;--platinum:#B7C2CC;--paper:#EFF1F4;--steel:#9FB1C2;--bg:#141D2A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--paper);font-family:'Sora',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:24px 16px}
+header{text-align:center;max-width:600px}
+header a{color:var(--steel);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+header a:hover{color:var(--paper)}
+h1{font-weight:600;font-size:1.15rem;margin-top:0.6rem}
+header p{text-wrap:balance;font-family:'Spectral',serif;font-style:italic;color:var(--steel);margin-top:0.3rem;font-size:0.98rem}
+.styles{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:1rem}
+.styles button,.controls button{font:500 0.78rem 'Sora',sans-serif;letter-spacing:0.03em;color:var(--paper);background:rgba(32,50,76,0.55);border:1px solid rgba(183,194,204,0.25);border-radius:8px;padding:0.6rem 1rem;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.styles button:hover,.controls button:hover{background:rgba(32,50,76,0.95);border-color:var(--platinum)}
+.styles button[aria-pressed="true"]{background:var(--platinum);color:var(--ink);border-color:var(--platinum)}
+button:focus-visible{outline:2px solid var(--platinum);outline-offset:3px}
+.stage{flex:1;width:100%;max-width:900px;min-height:420px;position:relative;margin:8px 0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--steel);font-size:0.8rem}
+.controls{display:flex;gap:0.6rem}
+.note{font-size:0.7rem;color:var(--steel);margin-top:0.8rem;text-align:center;max-width:520px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">FCS lightbulb experiments</a>
+  <h1>Phase 3 · The story in 3D</h1>
+  <p>The traced logo given depth inside a real 3D bulb. Move your cursor over it (or drag on a phone) to tilt it, and switch styles below.</p>
+  <div class="styles" role="group" aria-label="Bulb style">
+    <button type="button" data-style="glass" aria-pressed="true">Realistic glass</button>
+    <button type="button" data-style="line" aria-pressed="false">Platinum line art</button>
+    <button type="button" data-style="frost" aria-pressed="false">Frosted</button>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+  <div class="loading" id="loading">Loading the 3D bulb</div>
+  <canvas id="c" aria-label="A 3D lightbulb with a tree growing inside and a person sitting beneath it" role="img"></canvas>
+</div>
+
+<div class="controls">
+  <button type="button" id="btn-replay">Replay</button>
+  <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+</div>
+<p class="note" id="note"></p>
+
+<script src="bulb-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const B = window.BULB;
+const AX = B.profiles.axis, MID = 512, S = 1 / 200;        // 200 logo units = 1 world unit
+const wx = x => (x - AX) * S, wy = y => (MID - y) * S;      // logo (y down) to world (y up)
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calm\b/.test(location.search);
+const $ = id => document.getElementById(id);
+
+// ---------- renderer, scene, camera
+const stage = $('stage'), canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const maxDpr = matchMedia('(pointer: coarse)').matches ? 1.5 : 2;
+renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.localClippingEnabled = true;                      // the build-up reveals use per-material clipping planes
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x141D2A);              // glass refracts this, so it matches the page
+const pmrem = new THREE.PMREMGenerator(renderer);
+const room = new RoomEnvironment();
+scene.environment = pmrem.fromScene(room, 0.04).texture;
+scene.environmentIntensity = 0.38;
+room.dispose(); pmrem.dispose();
+
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 4, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fb1c2, 1.2); rim.position.set(-4, 2, -3); scene.add(rim);
+const bulbLight = new THREE.PointLight(0xffd9a0, 0, 6, 2); bulbLight.position.set(0, wy(420), 0.4); scene.add(bulbLight);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0, 0.28, 0.9);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- geometry from the traced vector
+const root = new THREE.Group(); scene.add(root);          // tilts with the cursor
+const svgLoader = new SVGLoader();
+function extrude(d, depth, bevel = true) {
+  // mirror into y-up space before extruding, so faces keep the right winding
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(${-AX} ${MID}) scale(1 -1)"><path fill-rule="evenodd" d="${d}"/></g></svg>`;
+  const shapes = svgLoader.parse(svg).paths.flatMap(p => SVGLoader.createShapes(p));
+  const g = new THREE.ExtrudeGeometry(shapes, { depth, curveSegments: 5, bevelEnabled: bevel, bevelThickness: 3, bevelSize: 0.8, bevelSegments: 2 });
+  g.translate(0, 0, -depth / 2); g.scale(S, S, S); g.computeVertexNormals();
+  return g;
+}
+function lathe(points, segs = 96) {
+  const v = points.map(([r, y]) => new THREE.Vector2(Math.max(r, 0) * S, wy(y)));
+  return new THREE.LatheGeometry(v, segs);
+}
+const closed = prof => [[0, prof[0][1]], ...prof, [0, prof[prof.length - 1][1]]];
+
+const mat = {
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, transmission: 1, thickness: 0.06, ior: 1.45, side: THREE.FrontSide, clippingPlanes: [] }),
+  inner: new THREE.MeshStandardMaterial({ color: 0xF5F0E8, roughness: 0.55, metalness: 0, emissive: 0xFFD49A, emissiveIntensity: 0, clippingPlanes: [] }),
+  tree: null, ground: null,
+  ring: new THREE.MeshStandardMaterial({ color: 0xB7C2CC, roughness: 0.32, metalness: 0.85, clippingPlanes: [] }),
+  metal: new THREE.MeshStandardMaterial({ color: 0xC9CED4, roughness: 0.3, metalness: 1, transparent: true })
+};
+mat.tree = mat.inner.clone(); mat.ground = mat.inner.clone();
+
+const planes = { glass: new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), ground: new THREE.Plane(new THREE.Vector3(0, -1, 0), 0) };
+mat.glass.clippingPlanes = [planes.glass]; mat.ring.clippingPlanes = [planes.glass];
+mat.ground.clippingPlanes = [planes.ground];
+
+// tree growth: the 2D version's branch centerlines are drawn into a small canvas as the growth front
+// moves out from the trunk, and the tree's shader hides anything the canvas hasn't reached yet
+const growCanvas = document.createElement('canvas'); growCanvas.width = growCanvas.height = 512;
+const gctx = growCanvas.getContext('2d');
+const growTex = new THREE.CanvasTexture(growCanvas); growTex.generateMipmaps = false; growTex.minFilter = THREE.LinearFilter;
+const growSegs = B.tree.map(t => ({ path: new Path2D(t.d), w: t.w, t0: t.t0, len: Math.max(t.len, 0.5) }));
+const grow = { reach: 0 }; let drawnReach = -1;
+function drawGrowth() {
+  if (grow.reach === drawnReach) return;
+  drawnReach = grow.reach;
+  gctx.setTransform(1, 0, 0, 1, 0, 0); gctx.clearRect(0, 0, 512, 512);
+  gctx.fillStyle = gctx.strokeStyle = '#fff';
+  if (grow.reach >= B.treeMax) { gctx.fillRect(0, 0, 512, 512); growTex.needsUpdate = true; return; }
+  gctx.setTransform(0.5, 0, 0, 0.5, 0, 0); gctx.lineCap = 'round'; gctx.lineJoin = 'round';
+  for (const g of growSegs) {
+    const f = (grow.reach - g.t0) / g.len;
+    if (f <= 0) continue;
+    gctx.lineWidth = g.w; gctx.setLineDash(f >= 1 ? [] : [g.len * f, g.len * 2]);
+    gctx.stroke(g.path);
+  }
+  growTex.needsUpdate = true;
+}
+const f6 = n => n.toFixed(6);
+mat.tree.onBeforeCompile = shader => {
+  shader.uniforms.growMap = { value: growTex };
+  shader.vertexShader = 'varying vec2 vLogoUv;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    vLogoUv = vec2((position.x / ${f6(S)} + ${f6(AX)}) / 1024.0, 1.0 - (${f6(MID)} - position.y / ${f6(S)}) / 1024.0);`);
+  shader.fragmentShader = 'uniform sampler2D growMap;\nvarying vec2 vLogoUv;\n' + shader.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+    if (texture2D(growMap, vLogoUv).r < 0.5) discard;`);
+};
+mat.tree.customProgramCacheKey = () => 'tree-grow';
+
+const glassProfile = B.profiles.glass.map(([r, y]) => [r - 0.5, y]);
+const mesh = {
+  glass: new THREE.Mesh(lathe([[0, glassProfile[0][1]], ...glassProfile]), mat.glass),
+  ring: new THREE.Mesh(extrude(B.parts.ring, 26), mat.ring),
+  // solid earth filling the neck, a little inside the glass; the extruded hill on top keeps the logo's outline
+  neck: new THREE.Mesh(lathe(closed(B.profiles.glass.filter(([, y]) => y >= 612).map(([r, y]) => [r - 8, y]))), mat.ground),
+  ground: new THREE.Mesh(extrude(B.parts.ground, 30), mat.ground),
+  tree: new THREE.Mesh(extrude(B.parts.tree, 22), mat.tree),
+  figure: new THREE.Mesh(extrude(B.parts.figure, 26), mat.inner),
+  base: ['base1', 'base2', 'base3'].map(k => new THREE.Mesh(lathe(closed(B.profiles[k]), 72), mat.metal.clone()))
+};
+mesh.ground.scale.set(0.985, 1, 1);
+mesh.glass.renderOrder = 2;
+root.add(mesh.neck, mesh.ground, mesh.tree, mesh.figure, mesh.ring, mesh.glass, ...mesh.base);
+
+// ---------- walking figure: the same rig as the 2D version, built from capsules
+const TH = 27, SH = 27, TO = 38, UA = 20, FA = 19, HR = 13.5;
+const limb = (len, w, up = false) => { const g = new THREE.CapsuleGeometry(w / 2 * S, len * S, 4, 10); g.translate(0, (up ? 1 : -1) * len * S / 2, 0); return g; };
+const walkerMat = mat.inner;
+function joint(len, w) { const g = new THREE.Group(); g.add(new THREE.Mesh(limb(len, w), walkerMat)); const child = new THREE.Group(); child.position.y = -len * S; g.add(child); return [g, child]; }
+const walker = new THREE.Group();
+const torso = new THREE.Group(); torso.add(new THREE.Mesh(limb(TO, 23, true), walkerMat));
+const head = new THREE.Mesh(new THREE.SphereGeometry(HR * S, 20, 14), walkerMat); head.position.y = (TO + 4 + HR) * S; torso.add(head);
+const legs = {}, arms = {};
+for (const side of ['F', 'B']) {
+  const [thigh, knee] = joint(TH, 14); const [shin] = joint(SH, 13); knee.add(shin); legs[side] = { thigh, shin };
+  const [upper, elbow] = joint(UA, 10); const [fore] = joint(FA, 9.5); elbow.add(fore); arms[side] = { upper, fore };
+  walker.add(thigh, upper);
+}
+walker.add(torso); root.add(walker);
+
+const groundY = x => { const s = B.seam; for (let i = 1; i < s.length; i++) if (x <= s[i][0]) { const [x0, y0] = s[i-1], [x1, y1] = s[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return s[s.length-1][1]; };
+const STRIDE = 46, WALK_FROM = 666, WALK_TO = WALK_FROM - STRIDE * 5;
+const SIT = { x: 450, y: 603.5, torso: -29, tF: 135, sF: -86, tB: 128, sB: -82, aF: 34, fF: 26, aB: 28, fB: 32, z: 0 };
+const walk = { x: WALK_FROM, sit: 0 };
+const rad = d => d * Math.PI / 180;
+function walkPose(x) {
+  const ph = (WALK_FROM - x) / STRIDE * Math.PI, s = Math.sin(ph);
+  return { x, y: groundY(x) - TH - SH + 1 + 2.5 * Math.abs(s), torso: -5, tF: 24 * s, tB: -24 * s,
+    sF: -20 * (1 - Math.cos(ph - 1)), sB: -20 * (1 - Math.cos(ph - 1 + Math.PI)), aF: -16 * s, aB: 16 * s, fF: 14, fB: 14, z: 0.13 };
+}
+const rig = {}, hip = new THREE.Vector3(), sh = new THREE.Vector3();   // reused every frame, no per-frame allocation
+const sitEase = gsap.parseEase('power2.inOut');
+function setLeg(leg, t, s, z) { leg.thigh.position.copy(hip).setZ(hip.z + z); leg.thigh.rotation.z = -rad(t); leg.shin.rotation.z = -rad(s); }
+function setArm(arm, a, f, z) { arm.upper.position.copy(sh).setZ(sh.z + z); arm.upper.rotation.z = -rad(a); arm.fore.rotation.z = -rad(f); }
+function poseWalker() {
+  const w = walkPose(walk.x), k = sitEase(walk.sit);
+  for (const p in w) rig[p] = w[p] + (SIT[p] - w[p]) * k;
+  // SVG angles turn clockwise on screen; in y-up world space that is a negative z rotation
+  hip.set(wx(rig.x), wy(rig.y), rig.z);
+  torso.position.copy(hip); torso.rotation.z = -rad(rig.torso);
+  sh.set(Math.sin(rad(rig.torso)), Math.cos(rad(rig.torso)), 0).multiplyScalar((TO - 4) * S).add(hip);
+  setLeg(legs.F, rig.tF, rig.sF, 0.03); setLeg(legs.B, rig.tB, rig.sB, -0.03);
+  setArm(arms.F, rig.aF, rig.fF, 0.05); setArm(arms.B, rig.aB, rig.fB, -0.05);
+}
+
+// ---------- the story (same beats and timing as the 2D version)
+const reveal = { glass: wy(735), ground: wy(740), light: 0, walker: 0 };
+const yTop = wy(110);
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+window.bulbTimeline = tl; // handy for scrubbing in the console while reviewing the mockup
+const baseMats = mesh.base.map(m => m.material);
+tl.addLabel('frame', 0)
+  .set(mesh.figure, { visible: false }, 0)
+  .fromTo(mesh.base.map(m => m.position), { y: -0.25 }, { y: 0, duration: 0.6, stagger: { each: 0.12, from: 'end' } }, 'frame')
+  .fromTo(baseMats, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: { each: 0.12, from: 'end' } }, 'frame')
+  .fromTo(reveal, { ground: wy(740) }, { ground: wy(585), duration: 0.8, ease: 'power2.inOut' }, 'frame+=0.35')
+  .fromTo(reveal, { glass: wy(735) }, { glass: yTop, duration: 1.3, ease: 'power1.inOut' }, 'frame+=0.9')
+  .addLabel('tree', 'frame+=2.15')
+  .fromTo(grow, { reach: 0 }, { reach: B.treeMax + 30, duration: 2.6, ease: 'none' }, 'tree')
+  .addLabel('walk', 'tree+=1.9')
+  .fromTo(reveal, { walker: 0 }, { walker: 1, duration: 0.4, ease: 'none' }, 'walk')
+  .fromTo(walk, { x: WALK_FROM, sit: 0 }, { x: WALK_TO, duration: 2.5, ease: 'none' }, 'walk')
+  .to(walk, { sit: 1, duration: 0.95, ease: 'none' }, '>')
+  .set(mesh.figure, { visible: true }, '>-0.1')
+  .to(reveal, { walker: 0, duration: 0.01 }, '>')
+  .addLabel('light', '>')
+  .to(reveal, { keyframes: [{ light: 0.45, duration: 0.12 }, { light: 0.1, duration: 0.1 }, { light: 1, duration: 1.1, ease: 'sine.out' }] }, 'light');
+
+// ---------- styles
+const STYLES = {
+  glass: { glass: { roughness: 0.03, transmission: 1, thickness: 0.06, opacity: 1, transparent: false }, ring: false, inner: 0xF5F0E8, innerRough: 0.55, innerMetal: 0, glow: 1, bloom: 0.3, attenuation: 0xffe2b0 },
+  line:  { glass: { roughness: 0.15, transmission: 0, thickness: 0, opacity: 0.07, transparent: true }, ring: true, inner: 0xB7C2CC, innerRough: 0.3, innerMetal: 0.85, glow: 0.6, bloom: 0.1, attenuation: 0xffffff },
+  frost: { glass: { roughness: 0.5, transmission: 1, thickness: 0.35, opacity: 1, transparent: false }, ring: false, inner: 0xF5F0E8, innerRough: 0.6, innerMetal: 0, glow: 1.0, bloom: 0.28, attenuation: 0xffd49a }
+};
+let style = STYLES.glass;
+function applyStyle(name) {
+  style = STYLES[name];
+  Object.assign(mat.glass, style.glass); mat.glass.attenuationColor.set(style.attenuation); mat.glass.attenuationDistance = name === 'glass' ? 3 : 1.5; mat.glass.needsUpdate = true;
+  mesh.ring.visible = style.ring;
+  for (const m of [mat.inner, mat.tree, mat.ground]) { m.color.set(style.inner); m.roughness = style.innerRough; m.metalness = style.innerMetal; }
+  document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', b.dataset.style === name));
+}
+document.querySelectorAll('[data-style]').forEach(b => b.addEventListener('click', () => applyStyle(b.dataset.style)));
+applyStyle(new URLSearchParams(location.search).get('style') || 'glass');
+
+// ---------- per-frame: reveals, glow, walker, tilt
+const tilt = { x: 0, y: 0 }, tiltTo = { x: 0, y: 0 };
+const tiltX = gsap.quickTo(tilt, 'x', { duration: 0.8, ease: 'power3' }), tiltY = gsap.quickTo(tilt, 'y', { duration: 0.8, ease: 'power3' });
+stage.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  tiltY(((e.clientX - r.left) / r.width - 0.5) * 0.7);
+  tiltX(((e.clientY - r.top) / r.height - 0.5) * 0.3);
+});
+stage.addEventListener('pointerleave', () => { tiltX(0); tiltY(0); });
+
+const timer = new THREE.Timer(); timer.connect(document);
+let swayPaused = calm;
+const glowMats = [mat.inner, mat.tree, mat.ground];
+function frame() {
+  timer.update();
+  planes.glass.constant = reveal.glass; planes.ground.constant = reveal.ground;
+  drawGrowth();
+  const glow = reveal.light * style.glow;
+  for (const m of glowMats) m.emissiveIntensity = glow * 0.32;
+  bulbLight.intensity = glow * 2.2;
+  bloom.strength = reveal.light * style.bloom;
+  walker.visible = reveal.walker > 0.01;
+  if (walker.visible) poseWalker();
+  const sway = swayPaused ? 0 : Math.sin(timer.getElapsed() * 0.45) * 0.12;
+  root.rotation.y = tilt.y + sway;
+  root.rotation.x = tilt.x * 0.6;
+  composer.render();
+}
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h;
+  const fit = 4.35 / 2 / Math.tan(rad(camera.fov / 2));    // keep the whole bulb in view
+  camera.position.set(0, 0, Math.max(fit, fit / camera.aspect * 0.8));
+  camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize();
+
+// pause rendering while the stage is off screen
+let onScreen = true;
+new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; renderer.setAnimationLoop(onScreen ? frame : null); }).observe(stage);
+renderer.setAnimationLoop(frame);
+$('loading').remove();
+
+// ---------- controls
+const btnPause = $('btn-pause');
+function setPause(p) { btnPause.textContent = p ? 'Play' : 'Pause'; btnPause.setAttribute('aria-pressed', p); }
+$('btn-replay').addEventListener('click', () => { tl.restart(); swayPaused = calm; setPause(false); });
+btnPause.addEventListener('click', () => {
+  const pausing = !(btnPause.getAttribute('aria-pressed') === 'true');
+  if (pausing) { tl.pause(); swayPaused = true; } else { if (tl.progress() < 1) tl.play(); swayPaused = calm; }
+  setPause(pausing);
+});
+const seekTo = new URLSearchParams(location.search).get('t');
+if (seekTo !== null) { tl.seek(parseFloat(seekTo)).pause(); swayPaused = true; setPause(true); }
+else if (calm) { tl.progress(1); setPause(true); $('note').textContent = 'Reduced motion is on, so this shows the finished bulb without the slow sway. Press Replay to watch it.'; }
+else tl.play();
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) { tl.progress(1); swayPaused = true; setPause(true); } });
+</script>
+</body>
+</html>
