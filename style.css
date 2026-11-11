@@ -20,6 +20,10 @@ body{font-family:'Spectral',serif;background:var(--ink);color:var(--paper);overf
 .img-fade.img-in{opacity:1!important;transition:opacity .45s cubic-bezier(.22,1,.36,1)!important}
 
 /* ═══ ACCESSIBILITY ═══ */
+/* Bigger tap areas for small links (footer, back links, Learn More, View All Work, lightbox Close): an invisible
+   ::after reaches past the text so a fingertip lands on it. Nothing moves; at least 24px tall on phones. */
+.ft-links a,.ft-legal a,.ft-legal button,.post-back,.project-learn,.vi-link,.lb-close,.page-breadcrumb a{position:relative}
+.ft-links a::after,.ft-legal a::after,.ft-legal button::after,.post-back::after,.project-learn::after,.vi-link::after,.lb-close::after,.page-breadcrumb a::after{content:'';position:absolute;inset:-6px -3px}
 .skip-nav{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:10000;background:var(--paper);color:var(--ink);font-family:'Sora',sans-serif;font-size:0.875rem;font-weight:600;padding:0.75rem 1.5rem;text-decoration:none;border-radius:0 0 6px 6px;transition:none}
 .skip-nav:focus{position:fixed;left:50%;top:0;transform:translateX(-50%);width:auto;height:auto;overflow:visible}
 /* The skip link's target takes focus (tabindex="-1" in the markup) so the next Tab starts inside the content in
