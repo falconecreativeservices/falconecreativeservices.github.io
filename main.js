@@ -14,7 +14,7 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     var chDepth=0;
     function enterCh(){chDepth++;document.body.classList.add('ch');}
     function leaveCh(){if(--chDepth<=0){chDepth=0;document.body.classList.remove('ch');}}
-    document.querySelectorAll('a,.svc-card,.dg-item,.news-card,.project,.vpath').forEach(function(el){
+    document.querySelectorAll('a,.dg-item,.news-card,.project,.vpath').forEach(function(el){
       el.addEventListener('mouseenter',enterCh);
       el.addEventListener('mouseleave',leaveCh);
     });
@@ -126,7 +126,6 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     rev('.as-headline,.as-body',80);
     rev('.as-block',100);
     rev('.section-btn-wrap',0);
-    rev('.svc-card',70);
     rev('.dg-item',80);
     rev('.testimonial-card',90);
     rev('.news-card',80);
@@ -140,25 +139,21 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     rev('.h-sec,.h-disp',0);
     // About page
     rev('.chapter-inner',0);
-    rev('.value-item',70);
     // Services overview (section header, then its framed panel)
     rev('.ch-head',0);
     rev('.stage',0);
     // Services: video
     rev('.reel-panel',90);
     rev('.cap-card',80);
-    rev('.work-item',0);
     // Services: web
     rev('.tier-card',90);
     rev('.project-card',0);
     // Services: content
     rev('.content-card',80);
-    rev('.sample-strip',80);
     // Services: design
     rev('.deliv-card',80);
     // Services: strategy
     rev('.offering',80);
-    rev('.strat-case',90);
     // Work + blog
     rev('.work-card',80);
     rev('.blog-card',80);

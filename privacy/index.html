@@ -226,38 +226,5 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   </div>
 </footer>
 <script src="/main.js?v=12"></script>
-<script>
-(function(){
-  var form = document.querySelector('.contact-form');
-  var btn = document.getElementById('form-btn');
-  var success = document.getElementById('form-success');
-  var errorEl = document.getElementById('form-error');
-  if(!form) return;
-  var showError = function(){
-    btn.textContent = 'Send Message';
-    btn.disabled = false;
-    errorEl.textContent = 'That didn\u2019t send. Your message is still here, so give it another try in a moment.';
-    errorEl.hidden = false;
-  };
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    errorEl.hidden = true;
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function(res){
-      if(res.ok){
-        form.style.display = 'none';
-        success.style.display = 'block';
-      } else {
-        showError();
-      }
-    }).catch(showError);
-  });
-})();
-</script>
 </body>
 </html>

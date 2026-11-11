@@ -275,14 +275,5 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   </div>
 </footer>
 <script src="/main.js?v=12"></script>
-<script>
-// Filter buttons
-document.querySelectorAll('.filter-btn').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
-    btn.classList.add('active');
-  });
-});
-</script>
 </body>
 </html>
