@@ -57,7 +57,7 @@ nav.elevated{background:rgba(32,50,76,0.97);border-bottom-color:rgba(183,194,204
 .nav-cta:hover{background:var(--paper)}
 .nav-item{position:relative}
 .nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--navy);border:1px solid rgba(183,194,204,0.12);border-radius:0 0 8px 8px;padding:12px 0 0.5rem;min-width:200px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateX(-50%) translateY(-4px);box-shadow:0 8px 32px rgba(15,20,27,0.5);z-index:100}
-.nav-item:hover .nav-dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+.nav-item:hover .nav-dropdown,.nav-item:focus-within .nav-dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
 .nav-dropdown a{display:block;padding:0.55rem 1.25rem;font-family:'Sora',sans-serif;font-size:0.76rem;font-weight:400;letter-spacing:0.02em;color:var(--steel);text-decoration:none;transition:color .15s,background .15s;white-space:nowrap}
 .nav-dropdown a:hover{color:var(--paper);background:rgba(183,194,204,0.05)}
 .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0}
