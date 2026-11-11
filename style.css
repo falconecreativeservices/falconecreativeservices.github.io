@@ -453,3 +453,88 @@ html.a11y-calm .hero-tag,html.a11y-calm #hero h1,html.a11y-calm .hero-sub,html.a
 .yt-toggle{position:absolute;right:0.85rem;bottom:0.85rem;z-index:3;font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.02em;color:var(--paper);background:rgba(15,20,27,0.62);border:1px solid rgba(183,194,204,0.3);border-radius:7px;padding:0.5rem 0.95rem;min-height:36px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:none;transition:background .2s}
 .yt-toggle:hover{background:rgba(15,20,27,0.85)}
 .yt-toggle:focus-visible{outline:2px solid var(--platinum);outline-offset:2px}
+
+/* ═══ INNER PAGE HERO ═══
+   Shared by every inner page. Each page sets its own .page-hero photo and padding in its <style>. */
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:1;}
+.page-hero>*{position:relative;z-index:2}
+.page-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.08;letter-spacing:-0.01em;color:var(--paper);margin-bottom:1.25rem;}
+.page-breadcrumb{font-family:'Sora',sans-serif;font-size:0.62rem;letter-spacing:0.02em;color:var(--steel);margin-bottom:1.5rem;font-weight:400}
+.page-breadcrumb a{color:var(--steel);text-decoration:none}
+.page-breadcrumb a:hover{color:var(--platinum)}
+
+/* ═══ BLOG CARDS ═══
+   Blog index, "More from the blog" on posts, and the Copy & Content page. Column breakpoints are set per page. */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.blog-card{background:rgba(255,255,255,0.03);overflow:hidden;border-radius:10px;border:1px solid rgba(183,194,204,0.07);text-decoration:none;transition:background .2s,transform .2s;display:flex;flex-direction:column}
+.blog-card:hover{background:rgba(255,255,255,0.06);transform:translateY(-2px)}
+.blog-card-img{aspect-ratio:16/9;overflow:hidden;background:rgba(15,20,27,0.5)}
+.blog-card-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.85);transition:filter .4s,transform .4s}
+.blog-card:hover .blog-card-img img{filter:brightness(1);transform:scale(1.03)}
+.blog-card-body{padding:1.5rem 1.5rem 2rem;flex:1;display:flex;flex-direction:column}
+.blog-card-date{font-family:'Sora',sans-serif;font-size:0.62rem;letter-spacing:0.02em;color:var(--steel);margin-bottom:0.5rem;font-weight:400}
+.blog-card-title{font-family:'Sora',sans-serif;font-size:0.97rem;font-weight:600;color:var(--paper);line-height:1.35;letter-spacing:-0.01em;flex:1}
+
+/* ═══ BLOG POST ═══
+   The post template. Each post sets its own .post-hero photo in its <style>, plus a few small overrides. */
+.post-hero>*{position:relative;z-index:2}
+.post-hero-inner{padding-left:calc(56px + var(--g))}
+.post-cat{font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.85rem;}
+.post-cat::before{content:'';display:block;width:1.75rem;height:1px;background:var(--platinum);flex-shrink:0}
+.post-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;line-height:1.07;letter-spacing:-0.02em;color:var(--paper);margin-bottom:1.5rem;max-width:760px;}
+.post-meta{font-family:'Sora',sans-serif;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);display:flex;gap:2rem;align-items:center;flex-wrap:wrap;font-weight:500}
+.post-article{background:#fff;padding:0;position:relative;}
+.post-article::before{content:'';position:absolute;left:56px;top:0;bottom:0;width:1px;background:rgba(15,20,27,0.1);pointer-events:none;}
+.post-article::after{content:'';position:absolute;right:56px;top:0;bottom:0;width:1px;background:rgba(15,20,27,0.1);pointer-events:none;}
+.post-inner{max-width:720px;margin:0 auto;padding:6rem calc(56px + var(--g));}
+.post-lede{font-family:'Spectral',serif;font-size:1.15rem;line-height:1.85;color:#2A2A32;margin-bottom:3rem;border-left:3px solid var(--navy);padding-left:1.5rem;}
+.post-body p{font-family:'Spectral',serif;font-size:1rem;line-height:1.92;color:#4A4A52;margin-bottom:1.5rem;}
+.post-body h2{font-family:'Sora',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy);margin:3rem 0 1rem;}
+.post-pull{font-family:'Spectral',serif;font-style:italic;font-size:1.35rem;line-height:1.6;color:var(--navy);border-top:1px solid rgba(32,50,76,0.15);border-bottom:1px solid rgba(32,50,76,0.15);padding:2rem 0;margin:3rem 0;}
+.post-img{width:100%;height:auto;display:block;margin:2.5rem 0;border-radius:2px;}
+.post-img-caption{font-family:'Sora',sans-serif;font-size:0.62rem;letter-spacing:0.1em;color:var(--steel);text-transform:uppercase;margin-top:0.6rem;margin-bottom:2.5rem;font-weight:500}
+.post-foot{background:var(--ink);position:relative;}
+.post-foot::before{content:'';position:absolute;left:56px;top:0;bottom:0;width:1px;background:rgba(183,194,204,0.1);pointer-events:none;}
+.post-foot::after{content:'';position:absolute;right:56px;top:0;bottom:0;width:1px;background:rgba(183,194,204,0.1);pointer-events:none;}
+.post-foot-inner{padding:5rem calc(56px + var(--g));display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.post-back:hover{color:var(--paper);background-size:100% 1px}
+.post-cta-wrap{text-align:right;}
+.post-cta-label{font-family:'Sora',sans-serif;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);margin-bottom:1rem;font-weight:500}
+.post-cta-wrap .btn-p{margin-top:0.5rem;display:inline-block;}
+.post-video{width:100%;aspect-ratio:16/9;border:none;display:block;margin:2.5rem 0;border-radius:2px;background:var(--ink)}
+@media(max-width:900px){
+  .post-inner{padding:4rem calc(56px + var(--g)) 4rem var(--g);}
+}
+@media(max-width:600px){
+  .post-inner{padding:3rem var(--g);}
+  .post-article::before,.post-article::after{display:none;}
+}
+.post-more{background:var(--ink);padding:4rem calc(56px + var(--g));border-top:1px solid rgba(183,194,204,0.08)}
+.post-more-label{font-family:'Sora',sans-serif;font-size:0.67rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);margin-bottom:2rem;font-weight:500}
+
+/* ═══ LEGAL PAGES (privacy, accessibility) ═══ */
+#doc{background:var(--paper);position:relative}
+#doc::after{content:'';position:absolute;right:56px;top:0;bottom:0;width:1px;background:rgba(15,20,27,0.1);pointer-events:none}
+.doc{max-width:68ch;color:var(--ink)}
+.doc .updated{font-family:'Sora',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#5F6C79;margin:0 0 2rem;font-weight:500}
+.doc h2{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-0.01em;color:var(--ink);margin:2.5rem 0 0.75rem;padding-top:2rem;border-top:1px solid rgba(15,20,27,0.1)}
+.doc h2:first-of-type{margin-top:0;padding-top:0;border-top:none}
+.doc p,.doc li{font-family:'Spectral',serif;font-size:1.05rem;line-height:1.75;color:#3E3E46}
+.doc p{margin:0 0 1rem}
+.doc ul{margin:0 0 1rem;padding-left:1.25rem}
+.doc li{margin-bottom:0.5rem}
+.doc li b,.doc p b{font-weight:600;color:var(--ink)}
+.doc a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.doc a:hover{color:var(--ink)}
+.doc a:focus-visible,.doc button:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px}
+@media(max-width:1024px){
+  #doc::after{display:none}
+}
+
+/* ═══ FORMS (contact, newsletter) ═══
+   Field styles (.form-input and friends) differ between the two pages and stay in each page. */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem}
+.form-label{font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);}
+.form-submit{align-self:flex-start;font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;background:var(--navy);color:var(--paper);padding:0.75rem 2rem;border-radius:7px;border:none;cursor:pointer;transition:background .2s,transform .15s;}
+.form-submit:hover{background:var(--ink);transform:translateY(-1px)}

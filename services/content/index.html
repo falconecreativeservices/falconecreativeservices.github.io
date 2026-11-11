@@ -41,28 +41,11 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   padding:calc(var(--nav-h) + 7rem) var(--g) 8rem;
   position:relative;overflow:hidden;
 }
-.page-hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px);
-  background-size:60px 60px;pointer-events:none;z-index:1;
-}
-.page-hero>*{position:relative;z-index:2}
-.page-hero h1{
-  font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
-  font-weight:700;line-height:1.08;letter-spacing:-0.01em;
-  color:var(--paper);margin-bottom:1.25rem;
-}
 .page-hero h1 em{font-style:normal;color:var(--platinum)}
 .page-hero-sub{
   font-family:'Spectral',serif;font-size:1rem;
   line-height:1.72;color:var(--paper-86);max-width:480px;
 }
-.page-breadcrumb{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.02em;color:var(--steel);margin-bottom:1.5rem;font-weight:400}
-.page-breadcrumb a{color:var(--steel);text-decoration:none}
-.page-breadcrumb a:hover{color:var(--platinum)}
 
 /* ── CONTENT TYPE CARDS ── */
 .content-grid{
@@ -92,27 +75,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 
 /* ── BLOG CARDS ── */
-.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-.blog-card{
-  background:rgba(255,255,255,0.03);overflow:hidden;border-radius:10px;
-  border:1px solid rgba(183,194,204,0.07);text-decoration:none;
-  transition:background .2s,transform .2s;display:flex;flex-direction:column;
-}
-.blog-card:hover{background:rgba(255,255,255,0.06);transform:translateY(-2px);}
-.blog-card-img{aspect-ratio:16/9;overflow:hidden;background:rgba(15,20,27,0.5);}
-.blog-card-img img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:brightness(0.85);transition:filter .4s,transform .4s;
-}
-.blog-card:hover .blog-card-img img{filter:brightness(1);transform:scale(1.03);}
-.blog-card-body{padding:1.5rem 1.5rem 2rem;flex:1;display:flex;flex-direction:column;}
-.blog-card-date{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.02em;color:var(--steel);margin-bottom:0.5rem;font-weight:400}
-.blog-card-title{
-  font-family:'Sora',sans-serif;font-size:0.97rem;font-weight:600;
-  color:var(--paper);line-height:1.35;letter-spacing:-0.01em;flex:1;
-}
 
 /* ── RETAINER BLOCK ── */
 .retainer-block{

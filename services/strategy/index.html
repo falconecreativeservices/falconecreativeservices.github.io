@@ -41,28 +41,11 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   padding:calc(var(--nav-h) + 7rem) var(--g) 8rem;
   position:relative;overflow:hidden;
 }
-.page-hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px);
-  background-size:60px 60px;pointer-events:none;z-index:1;
-}
-.page-hero>*{position:relative;z-index:2}
-.page-hero h1{
-  font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
-  font-weight:700;line-height:1.08;letter-spacing:-0.01em;
-  color:var(--paper);margin-bottom:1.25rem;
-}
 .page-hero h1 em{font-style:normal;color:var(--platinum)}
 .page-hero-sub{
   font-family:'Spectral',serif;font-size:1rem;
   line-height:1.72;color:var(--paper-86);max-width:480px;
 }
-.page-breadcrumb{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.02em;color:var(--steel);margin-bottom:1.5rem;font-weight:400}
-.page-breadcrumb a{color:var(--steel);text-decoration:none}
-.page-breadcrumb a:hover{color:var(--platinum)}
 
 /* ── PLATFORM BADGES ── */
 .platform-badges{

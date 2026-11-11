@@ -42,18 +42,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   padding:calc(var(--nav-h) + 7rem) var(--g) 8rem;
   position:relative;overflow:hidden;
 }
-.page-hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px);
-  background-size:60px 60px;pointer-events:none;z-index:1;
-}
-.page-hero>*{position:relative;z-index:2}
-.page-hero h1{
-  font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
-  font-weight:700;line-height:1.08;letter-spacing:-0.01em;
-  color:var(--paper);margin-bottom:1.25rem;
-}
 .page-hero-sub{
   font-family:'Spectral',serif;font-size:1.05rem;
   line-height:1.72;color:rgba(239,241,244,0.78);max-width:46ch;
@@ -87,12 +75,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 
 /* Form styles */
 .nl-form{display:flex;flex-direction:column;gap:1.25rem}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
-.form-group{display:flex;flex-direction:column;gap:0.4rem}
-.form-label{
-  font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;
-  letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);
-}
 .form-input{
   font-family:'Spectral',serif;font-size:0.95rem;
   color:var(--ink);background:#fff;
@@ -104,16 +86,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   border-color:var(--navy);
   box-shadow:0 0 0 3px rgba(32,50,76,0.08);
 }
-.form-submit{
-  align-self:flex-start;
-  font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:600;
-  letter-spacing:0.04em;
-  background:var(--navy);color:var(--paper);
-  padding:0.75rem 2rem;border-radius:7px;
-  border:none;cursor:pointer;
-  transition:background .2s,transform .15s;
-}
-.form-submit:hover{background:var(--ink);transform:translateY(-1px)}
 
 /* Mailchimp response messages */
 #mce-error-response{

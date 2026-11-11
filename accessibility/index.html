@@ -41,41 +41,14 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   padding:calc(var(--nav-h) + 7rem) var(--g) 8rem;
   position:relative;overflow:hidden;
 }
-.page-hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px);
-  background-size:60px 60px;pointer-events:none;z-index:1;
-}
-.page-hero>*{position:relative;z-index:2}
-.page-hero h1{
-  font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
-  font-weight:700;line-height:1.08;letter-spacing:-0.01em;
-  color:var(--paper);margin-bottom:1.25rem;
-}
 .page-hero h1 em{font-style:normal;color:var(--platinum)}
 .page-hero-sub{
   font-family:'Spectral',serif;font-size:1rem;
   line-height:1.72;color:var(--paper-86);max-width:480px;
 }
 /* ── Plain-language page body ── */
-#doc{background:var(--paper);position:relative}
-#doc::after{content:'';position:absolute;right:56px;top:0;bottom:0;width:1px;background:rgba(15,20,27,0.1);pointer-events:none}
-.doc{max-width:68ch;color:var(--ink)}
-.doc .updated{font-family:'Sora',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#5F6C79;margin:0 0 2rem;font-weight:500}
-.doc h2{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-0.01em;color:var(--ink);margin:2.5rem 0 0.75rem;padding-top:2rem;border-top:1px solid rgba(15,20,27,0.1)}
-.doc h2:first-of-type{margin-top:0;padding-top:0;border-top:none}
-.doc p,.doc li{font-family:'Spectral',serif;font-size:1.05rem;line-height:1.75;color:#3E3E46}
-.doc p{margin:0 0 1rem}
-.doc ul{margin:0 0 1rem;padding-left:1.25rem}
-.doc li{margin-bottom:0.5rem}
-.doc li b,.doc p b{font-weight:600;color:var(--ink)}
-.doc a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
-.doc a:hover{color:var(--ink)}
-.doc a:focus-visible,.doc button:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px}
 .doc .doc-btn{font-family:'Sora',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.04em;background:var(--navy);color:var(--paper);border:none;border-radius:8px;padding:0.75rem 1.4rem;min-height:44px;cursor:none;margin:0.25rem 0 1rem}
 .doc .doc-btn:hover{background:var(--ink)}
-@media(max-width:1024px){#doc::after{display:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
