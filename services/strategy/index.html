@@ -48,12 +48,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   background-size:60px 60px;pointer-events:none;z-index:1;
 }
 .page-hero>*{position:relative;z-index:2}
-.page-tag{
-  font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:600;
-  letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);
-  margin-bottom:1.5rem;display:flex;align-items:center;gap:0.85rem;
-}
-.page-tag::before{content:'';display:block;width:1.75rem;height:1px;background:var(--platinum);flex-shrink:0}
 .page-hero h1{
   font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
   font-weight:700;line-height:1.08;letter-spacing:-0.01em;
@@ -134,50 +128,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 
 /* ── CASE STUDIES ── */
-.strat-case-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:3rem;
-}
-.strat-case{display:flex;flex-direction:column;gap:0.7rem}
-.strat-case-tag{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.1em;text-transform:uppercase;
-  color:var(--navy);opacity:0.6;font-weight:500}
-.strat-case-title{
-  font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:700;
-  color:var(--ink);letter-spacing:-0.01em;
-}
-.strat-case-desc{
-  font-family:'Spectral',serif;font-size:0.9rem;
-  color:#5A5A62;line-height:1.85;max-width:52ch;
-}
-.strat-case-list{
-  list-style:none;padding:0;margin:0;
-  display:flex;flex-direction:column;gap:0.3rem;
-}
-.strat-case-list li{
-  font-family:'Spectral',serif;font-size:0.87rem;
-  color:#5A5A62;display:flex;align-items:baseline;gap:0.6rem;
-}
-.strat-case-list li::before{content:'—';color:var(--steel);font-size:0.7rem;flex-shrink:0}
-.strat-case-badge{
-  font-family:'Sora',sans-serif;font-size:0.58rem;
-  letter-spacing:0.1em;text-transform:uppercase;
-  color:var(--navy);background:rgba(32,50,76,0.07);
-  padding:0.28rem 0.65rem;border-radius:4px;display:inline-block;
-  width:fit-content;margin-bottom:0.25rem;font-weight:500}
-.strat-case-img{
-  width:100%;height:200px;object-fit:cover;border-radius:8px;
-  display:block;margin-top:auto;padding-top:0.5rem;
-  filter:grayscale(10%);transition:filter .4s;
-}
-.strat-case:hover .strat-case-img{filter:none}
-.strat-case-full{
-  padding-top:2.5rem;border-top:1px solid rgba(15,20,27,0.08);
-  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;
-}
-.strat-case-list--cols{
-  display:grid;grid-template-columns:1fr 1fr;gap:0.3rem 2rem;align-content:start;
-}
 
 /* ── TOOLS GRID ── */
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 3rem}
@@ -198,7 +148,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 @media(max-width:1024px){
   .offering{grid-template-columns:1fr;gap:1.5rem}
   .consult-callout{grid-template-columns:1fr}
-  .strat-case-grid,.strat-case-full,.strat-case-list--cols{grid-template-columns:1fr}
   .tools-grid{grid-template-columns:1fr}
   .work-island-grid{grid-template-columns:1fr}
 }
@@ -216,11 +165,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 .work-island:hover{box-shadow:0 4px 20px rgba(15,20,27,0.09);transform:translateY(-1px)}
 .work-island-dash{color:var(--steel);flex-shrink:0;margin-top:0.05em}
-.work-island-client{flex-direction:column;gap:0.85rem}
-.island-logo{height:22px;width:auto;object-fit:contain;opacity:0.8}
-.island-meta{display:flex;flex-direction:column;gap:0.2rem}
-.island-client{font-family:'Sora',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel)}
-.island-service{font-family:'Spectral',serif;font-size:0.97rem;line-height:1.65;color:var(--navy)}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>

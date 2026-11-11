@@ -48,12 +48,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   background-size:60px 60px;pointer-events:none;z-index:1;
 }
 .page-hero>*{position:relative;z-index:2}
-.page-tag{
-  font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:600;
-  letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);
-  margin-bottom:1.5rem;display:flex;align-items:center;gap:0.85rem;
-}
-.page-tag::before{content:'';display:block;width:1.75rem;height:1px;background:var(--platinum);flex-shrink:0}
 .page-hero h1{
   font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
   font-weight:700;line-height:1.08;letter-spacing:-0.01em;
@@ -116,34 +110,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .dg-item-full:hover img{filter:saturate(1) brightness(1)}
 
 /* ── CASE STUDY ── */
-.case-study{
-  border:1px solid var(--ink-08);border-radius:12px;
-  overflow:hidden;margin-bottom:1.5rem;
-  background:var(--paper);
-}
-.case-study:last-child{margin-bottom:0}
-.case-top{
-  padding:2.5rem 2.5rem 0;
-}
-.case-type{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.1em;text-transform:uppercase;
-  color:var(--steel);margin-bottom:0.4rem;font-weight:500}
-.case-title{
-  font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:700;
-  color:var(--ink);letter-spacing:-0.01em;margin-bottom:0.6rem;
-}
-.case-desc{
-  font-family:'Spectral',serif;font-size:0.88rem;
-  color:#5A5A62;line-height:1.8;margin-bottom:1.5rem;
-  max-width:52ch;
-}
-.case-img{
-  width:100%;height:240px;object-fit:cover;
-  display:block;filter:grayscale(15%);
-  transition:filter .4s;
-}
-.case-study:hover .case-img{filter:none}
 
 @media(max-width:1024px){
   .design-grid-full{columns:2}
@@ -175,7 +141,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .flip-spread.going-out{animation:flipOut .26s ease forwards}
 @keyframes flipIn{from{opacity:0;transform:perspective(800px) rotateY(10deg)}to{opacity:1;transform:none}}
 @keyframes flipOut{from{opacity:1;transform:none}to{opacity:0;transform:perspective(800px) rotateY(-10deg)}}
-.flip-left,.flip-right{overflow:hidden}
 .flip-controls{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1rem}
 .flip-btn{
   font-family:'Sora',sans-serif;font-size:0.68rem;font-weight:600;

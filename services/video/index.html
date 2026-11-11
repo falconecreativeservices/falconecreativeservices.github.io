@@ -49,12 +49,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   background-size:60px 60px;pointer-events:none;z-index:1;
 }
 .page-hero>*{position:relative;z-index:2}
-.page-tag{
-  font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:600;
-  letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);
-  margin-bottom:1.5rem;display:flex;align-items:center;gap:0.85rem;
-}
-.page-tag::before{content:'';display:block;width:1.75rem;height:1px;background:var(--platinum);flex-shrink:0}
 .page-hero h1{
   font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
   font-weight:700;line-height:1.08;letter-spacing:-0.01em;
@@ -135,32 +129,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 
 /* ── WORK GRID ── */
-.work-item{
-  display:grid;grid-template-columns:1fr 1fr;
-  border:1px solid var(--ink-08);border-radius:12px;
-  overflow:hidden;margin-bottom:2rem;
-  transition:transform .3s,box-shadow .3s;
-}
-.work-item:last-child{margin-bottom:0}
-.work-item:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(15,20,27,0.08)}
-.work-item.flip .work-info{order:-1}
-.work-video iframe{width:100%;aspect-ratio:16/9;border:none;display:block;background:#e8e4dc}
-.work-info{
-  padding:2.5rem;display:flex;flex-direction:column;
-  justify-content:center;background:#fff;
-}
-.work-client{
-  font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;
-  letter-spacing:-0.01em;color:var(--ink);margin-bottom:0.3rem;
-}
-.work-type{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.1em;color:var(--steel);
-  text-transform:uppercase;margin-bottom:0.85rem;font-weight:500}
-.work-desc{
-  font-family:'Spectral',serif;font-size:0.87rem;
-  line-height:1.75;color:#6A6A72;
-}
 
 /* ── VIDEO ISLANDS ── */
 .vid-island{
@@ -216,8 +184,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 @media(max-width:1024px){
   .reel-grid{grid-template-columns:1fr}
   .cap-grid{grid-template-columns:1fr}
-  .work-item{grid-template-columns:1fr}
-  .work-item.flip .work-info{order:0}
   .vid-island,.vid-island.flip{grid-template-columns:1fr}
   .vid-island.flip .vi-video,.vid-island.flip .vi-info{order:0}
   .vid-island-double{grid-template-columns:1fr}

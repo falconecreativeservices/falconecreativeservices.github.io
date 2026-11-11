@@ -78,32 +78,7 @@ a{color:inherit;text-decoration:none}
 .site-btn:active{transform:scale(0.97)}
 
 /* ── Lightbulb story: closed by default so the links stay first ── */
-.story{margin:1.4rem auto 0;max-width:440px;border:1px solid var(--line);border-radius:12px;background:rgba(32,50,76,0.25)}
-.story summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:0.55rem;padding:0.8rem 1rem;font-family:'Sora',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.02em;color:var(--platinum);cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
-.story summary::-webkit-details-marker{display:none}
-.story summary .pm{position:relative;width:10px;height:10px}
-.story summary .pm::before,.story summary .pm::after{content:'';position:absolute;left:0;top:4.5px;width:10px;height:1.5px;background:currentColor;border-radius:1px;transition:transform .35s var(--ease)}
-.story summary .pm::after{transform:rotate(90deg)}
-.story[open] summary .pm::after{transform:rotate(0)}
-@media (hover:hover){.story summary:hover{color:var(--paper)}}
-.story-body{padding:0.4rem 1.1rem 1.25rem;text-align:left}
-.story[open] .story-body{animation:open .5s var(--ease)}
 @keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.bulbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.6rem;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
-.bulbs figure{text-align:center}
-.bulbs .pic{position:relative;aspect-ratio:1;border-radius:8px;background:var(--navy);overflow:hidden;margin-bottom:0.5rem}
-.bulbs .pic img{position:absolute;inset:0;margin:auto;display:block;width:62%;height:62%;object-fit:contain}
-.bulbs .pic.cover img{width:100%;height:100%;object-fit:cover}
-.bulbs b{display:block;font-family:'Sora',sans-serif;font-size:0.66rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel)}
-.bulbs figcaption{font-size:0.86rem;line-height:1.35;color:var(--paper);margin-top:0.15rem}
-.story-body p{font-size:0.98rem;line-height:1.6;color:var(--steel)}
-.story-body p+p{margin-top:0.7rem}
-.story-body p:first-child{color:var(--paper)}
-.story-body p.bulb-note{margin-top:0.8rem;text-align:center;font-style:italic;font-size:0.9rem}
-.story-body .more{display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.9rem;font-family:'Sora',sans-serif;font-size:0.76rem;font-weight:500;color:var(--platinum)}
-@media (hover:hover){.story-body .more:hover{color:var(--paper)}}
-html.a11y-calm .story[open] .story-body{animation:none}
-@media (prefers-reduced-motion:reduce){.story[open] .story-body{animation:none}}
 
 /* ── Social icons ── */
 .social{display:flex;justify-content:center;gap:0.7rem;margin-top:1.1rem}
@@ -141,7 +116,6 @@ html.a11y-calm .story[open] .story-body{animation:none}
 .row .thumb{flex:0 0 56px;height:56px;border-radius:8px;overflow:hidden;background:var(--navy);display:grid;place-items:center}
 .row .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .row .thumb.mark img{width:70%;height:70%;object-fit:contain}
-.row .thumb.dh img{width:44px;height:44px}
 .row .txt{flex:1;min-width:0}
 .row strong{display:block;font-family:'Sora',sans-serif;font-weight:600;font-size:0.98rem;line-height:1.3}
 .row span{text-wrap:pretty;display:block;color:var(--steel);font-size:0.92rem;line-height:1.4;margin-top:0.1rem}
@@ -172,21 +146,6 @@ html.a11y-calm .story[open] .story-body{animation:none}
 .post:active{transform:scale(0.985)}
 
 /* ── Album tiles ── */
-.albums{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem}
-.album{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);transition:border-color .3s var(--ease),transform .3s var(--ease)}
-.album .cover{aspect-ratio:1;overflow:hidden;background:var(--navy)}
-.album .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
-.album .meta{padding:0.7rem 0.85rem 0.8rem}
-.album strong{display:block;font-family:'Sora',sans-serif;font-weight:600;font-size:0.9rem;line-height:1.3}
-.album span{display:block;color:var(--steel);font-size:0.88rem;font-style:italic;margin-top:0.1rem}
-.album .svc{display:flex;flex-direction:column;gap:0.4rem;margin-top:0.7rem}
-.album .svc a{display:block;text-align:center;padding:0.55rem 0.5rem;border:1px solid var(--line);border-radius:8px;font-family:'Sora',sans-serif;font-size:0.74rem;font-weight:500;letter-spacing:0.02em;color:var(--platinum);transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
-.album .svc a:active{transform:scale(0.97)}
-@media (hover:hover){
-  .album:hover{border-color:rgba(183,194,204,0.28)}
-  .album:hover .cover img{transform:scale(1.04)}
-  .album .svc a:hover{background:var(--platinum);color:var(--ink);border-color:var(--platinum)}
-}
 
 /* ── Footer ── */
 footer{margin-top:2.75rem;text-align:center}
@@ -201,7 +160,6 @@ html.a11y-calm .in{opacity:1;transform:none;animation:none}
 html.a11y-calm *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none;animation:none}*{transition:none!important}}
 
-@media (max-width:360px){.albums{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
