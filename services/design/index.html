@@ -47,33 +47,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 
 /* ── DELIVERABLE CARDS ── */
-.deliv-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2.5rem}
-.deliv-card{
-  background:#fff;padding:2.25rem;border-radius:12px;
-  display:flex;flex-direction:column;position:relative;overflow:hidden;
-  border:1px solid rgba(15,20,27,0.07);
-  box-shadow:0 2px 12px rgba(15,20,27,0.08);
-  transition:box-shadow .25s,transform .25s;
-}
-.deliv-card:hover{box-shadow:0 6px 28px rgba(15,20,27,0.14);transform:translateY(-2px)}
-.deliv-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--ink);border-radius:12px 12px 0 0;
-  transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
-}
-.deliv-card:hover::before{transform:scaleX(1)}
-.deliv-num{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  color:var(--steel);letter-spacing:0.02em;margin-bottom:0.75rem;font-weight:400}
-.deliv-num{color:#5F6C79}
-.deliv-name{
-  font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:700;
-  color:var(--ink);margin-bottom:0.5rem;
-}
-.deliv-desc{
-  font-family:'Spectral',serif;font-size:0.85rem;
-  line-height:1.72;color:#5A5A62;flex:1;
-}
 
 /* ── EXPANDED MASONRY GRID ── */
 .design-grid-full{
@@ -97,7 +70,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   .design-grid-full{columns:2}
 }
 @media(max-width:640px){
-  .deliv-grid{grid-template-columns:1fr}
 }
 
 /* ── CATALOG FLIPBOOK ── */
@@ -136,6 +108,19 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .flip-page-num{
   font-family:'Sora',sans-serif;font-size:0.62rem;
   letter-spacing:0.02em;color:var(--navy);min-width:120px;text-align:center;font-weight:400}
+/* what I build: real pieces, not numbered cards */
+.sample-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.sample{margin:0}
+.sample-img{aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:#E3E7EC;border:1px solid rgba(15,20,27,0.08)}
+.sample-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sample:hover .sample-img img{transform:scale(1.03)}
+/* wide pieces (spreads, cards) sit whole in the frame instead of being cropped */
+.sample-img.wide img{object-fit:contain;object-position:center;padding:0 9%;filter:drop-shadow(0 10px 18px rgba(15,20,27,0.18))}
+.sample figcaption{display:flex;flex-direction:column;gap:0.15rem;margin-top:0.85rem;text-align:center}
+.sample figcaption b{font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:600;color:var(--ink)}
+.sample figcaption span{font-family:'Spectral',serif;font-size:0.92rem;color:#5F6C79}
+.sample-also{font-family:'Spectral',serif;font-size:1rem;color:#4A4A52;text-align:center;margin:2.25rem 0 0}
+@media(max-width:1024px){.sample-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
@@ -218,48 +203,13 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       <div class="eyebrow dark">What We Build</div>
       <h2 class="h-sec dark" style="margin-bottom:0.5rem">Everything your brand needs in print.</h2>
       <p class="body-lg dark" style="max-width:52ch;margin-bottom:0">From a single sell sheet to a full brand system, built to hand off to any printer, in any format.</p>
-      <div class="deliv-grid">
-        <div class="deliv-card">
-          <div class="deliv-num">01</div>
-          <div class="deliv-name">Brand Brochures</div>
-          <div class="deliv-desc">Multi-page formatted materials built for sales conversations and client meetings.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">02</div>
-          <div class="deliv-name">Pricing Sheets</div>
-          <div class="deliv-desc">Clean, structured layouts that make your rates easy to read and act on.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">03</div>
-          <div class="deliv-name">Product Catalogs</div>
-          <div class="deliv-desc">Paginated spec books built to hold up across print runs and digital formats.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">04</div>
-          <div class="deliv-name">Sell Sheets</div>
-          <div class="deliv-desc">One-page sales support: clear, focused, and ready for any audience.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">05</div>
-          <div class="deliv-name">Trade Show Booths</div>
-          <div class="deliv-desc">Booth graphics, backdrops, and display systems built to stop foot traffic.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">06</div>
-          <div class="deliv-name">Proposal Templates</div>
-          <div class="deliv-desc">Structured, reusable document templates that make your pitch look the part.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">07</div>
-          <div class="deliv-name">Business Cards</div>
-          <div class="deliv-desc">Cards and stationery built to represent the brand from the first handshake.</div>
-        </div>
-        <div class="deliv-card">
-          <div class="deliv-num">08</div>
-          <div class="deliv-name">Event Signage</div>
-          <div class="deliv-desc">Banners, displays, and printed signage scaled and formatted for any venue.</div>
-        </div>
+      <div class="sample-grid">
+        <figure class="sample"><div class="sample-img"><img src="/Images/Don Ruperto Catalog Maduro Page.webp" alt="Don Ruperto catalog page for the Maduro line" loading="lazy" width="900" height="1165"></div><figcaption><b>Product catalog</b><span>Don Ruperto Cigars</span></figcaption></figure>
+        <figure class="sample"><div class="sample-img"><img src="/Images/hbz-collections-spread.webp" alt="HBZ Media services and pricing guide cover" loading="lazy" width="1236" height="1600"></div><figcaption><b>Pricing guide</b><span>HBZ Media</span></figcaption></figure>
+        <figure class="sample"><div class="sample-img wide"><img src="/Images/hbz-catalog-example.webp" alt="HBZ Media wedding brochure spread" loading="lazy" width="2358" height="1540"></div><figcaption><b>Brochure</b><span>HBZ Media</span></figcaption></figure>
+        <figure class="sample"><div class="sample-img wide"><img src="/Images/HBZ Media Business Card Back.webp" alt="HBZ Media business card" loading="lazy" width="1928" height="1132"></div><figcaption><b>Business cards</b><span>HBZ Media</span></figcaption></figure>
       </div>
+      <p class="sample-also">I also design sell sheets, proposal templates, trade show graphics and event signage.</p>
     </div>
   </div>
 </section>
@@ -275,12 +225,9 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       <p class="body-lg" style="max-width:52ch;margin-bottom:0">Print pieces, brand collateral, and photography, from first concept to final file.</p>
       <div class="design-grid-full">
         <div class="dg-item-full"><img src="/PDFs/Don Ruperto Product Catalog/Don Ruperto Product Catalog copy.jpg" alt="Don Ruperto Catalog Cover" loading="lazy" width="1275" height="1650"></div>
-        <div class="dg-item-full"><img src="/Images/hbz-collections-spread.webp" alt="HBZ Collections spread" loading="lazy" width="1236" height="1600"></div>
         <div class="dg-item-full"><img src="/Images/Don Ruperto Catalog Example.webp" alt="Don Ruperto Catalog spread" loading="lazy" width="2562" height="1654"></div>
         <div class="dg-item-full"><img src="/Images/hbz-business-card-front.webp" alt="HBZ Media Business Card Front" loading="lazy" width="1912" height="1130"></div>
-        <div class="dg-item-full"><img src="/Images/HBZ Media Business Card Back.webp" alt="HBZ Media Business Card Back" loading="lazy" width="1928" height="1132"></div>
         <div class="dg-item-full"><img src="/Images/nsn-poster.webp" alt="NSN Poster" loading="lazy" width="1035" height="1600"></div>
-        <div class="dg-item-full"><img src="/Images/hbz-catalog-example.webp" alt="HBZ Catalog spread" loading="lazy" width="2358" height="1540"></div>
       </div>
     </div>
   </div>
