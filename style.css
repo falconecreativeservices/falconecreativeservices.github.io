@@ -510,6 +510,8 @@ html.a11y-calm .hero-tag,html.a11y-calm #hero h1,html.a11y-calm .hero-sub,html.a
    The post template. Each post sets its own .post-hero photo in its <style>, plus a few small overrides. */
 .post-hero>*{position:relative;z-index:2}
 .post-hero-inner{padding-left:calc(56px + var(--g))}
+/* links in post text: navy, underlined (they were browser blue on every post but Chris McLernon's) */
+.post-body a{color:var(--navy)}
 .post-cat{font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--platinum);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.85rem;}
 .post-cat::before{content:'';display:block;width:1.75rem;height:1px;background:var(--platinum);flex-shrink:0}
 .post-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;line-height:1.07;letter-spacing:-0.02em;color:var(--paper);margin-bottom:1.5rem;max-width:760px;}
