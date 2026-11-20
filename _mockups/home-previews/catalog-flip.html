@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Renders the Don Ruperto catalog page-turn used on Home (Design & Print preview).
+     render(t) draws the frame at t seconds; render-flip.cjs steps through it and encodes the video.
+     Open http://localhost:8000/_mockups/home-previews/catalog-flip.html?play to watch it live. -->
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1120px;height:700px;overflow:hidden;background:#0F141B}
+.stage{position:relative;width:1120px;height:700px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 50% 52%,rgba(183,194,204,0.10),transparent 70%),linear-gradient(157deg,#0F141B 0%,#1B2A3F 60%,#20324C 100%)}
+.stage::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.05) 1px,transparent 1px);background-size:40px 40px}
+.book{position:absolute;left:50%;top:50%;width:834px;height:540px;margin:-270px 0 0 -417px;perspective:2400px}
+.shadow{position:absolute;left:0;right:0;top:12px;bottom:-14px;border-radius:4px;box-shadow:0 40px 80px -10px rgba(0,0,0,0.65);transition:none}
+.pg{position:absolute;top:0;width:417px;height:540px;background:#eee center/cover no-repeat}
+.pg.l{left:0}.pg.r{left:417px}
+.pg.l::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 80%,rgba(0,0,0,0.22))}
+.pg.r::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.24),rgba(0,0,0,0) 22%)}
+.leaf{position:absolute;left:417px;top:0;width:417px;height:540px;transform-origin:0 50%;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#eee center/cover no-repeat}
+.face.back{transform:rotateY(180deg)}
+.face .shade{position:absolute;inset:0;pointer-events:none}
+.cast{position:absolute;top:0;height:540px;pointer-events:none}
+</style></head>
+<body><div class="stage"><div class="book">
+  <div class="shadow" id="shadow"></div>
+  <div class="pg l" id="L"></div><div class="pg r" id="R"></div>
+  <div class="cast" id="cast"></div>
+  <div class="leaf" id="leaf"><div class="face front" id="F"><div class="shade" id="fs"></div></div><div class="face back" id="B"><div class="shade" id="bs"></div></div></div>
+</div></div>
+<script>
+const P = n => `url("/PDFs/Don Ruperto Product Catalog/Don Ruperto Product Catalog copy${n === 1 ? '' : n}.jpg")`;
+const FLIP = 1.0, HOLD = 1.35, START = 1.2;        // seconds
+const N = 7;                                       // leaves: right pages 1,3,5,...,13 turn over
+const END_HOLD = 1.6, FADE = 0.7;
+const TOTAL = START + N * (FLIP + HOLD) - HOLD + END_HOLD + FADE;
+window.TOTAL = TOTAL;
+const $ = id => document.getElementById(id);
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function set(el, img) { el.style.backgroundImage = img || 'none'; el.style.visibility = img ? 'visible' : 'hidden'; }
+window.render = function (t) {
+  // which leaf is turning, and how far
+  let k = -1, p = 0, x = t - START;
+  if (x >= 0) { k = Math.min(N - 1, Math.floor(x / (FLIP + HOLD))); const y = x - k * (FLIP + HOLD); p = Math.min(1, y / FLIP); if (y > FLIP && k < N - 1) p = 1; }
+  const front = 2 * Math.max(k, 0) + 1;             // page on the leaf's front (right side)
+  const done = k < 0 ? 0 : (p >= 1 ? k + 1 : k);    // leaves fully turned
+  // static pages: left shows the back of the last turned leaf, right shows the next unturned page
+  const leftPage = done === 0 ? null : 2 * done;
+  const rightPage = (2 * done + 1 <= 13) ? 2 * done + 1 : null;
+  const turning = k >= 0 && p > 0 && p < 1;
+  set($('L'), leftPage ? P(leftPage) : null);
+  set($('R'), turning ? (front + 2 <= 13 ? P(front + 2) : null) : (rightPage ? P(rightPage) : null));
+  if (turning) { set($('L'), front > 1 ? P(front - 1) : null); }
+  const leaf = $('leaf');
+  leaf.style.visibility = turning ? 'visible' : 'hidden';
+  if (turning) {
+    const a = ease(p) * 180;
+    leaf.style.transform = `rotateY(${-a}deg)`;
+    $('F').style.backgroundImage = P(front); $('B').style.backgroundImage = P(front + 1);
+    const s = Math.sin(a * Math.PI / 180);
+    $('fs').style.background = `linear-gradient(90deg,rgba(0,0,0,${0.10 + 0.35 * s}),rgba(255,255,255,${0.12 * s}) 60%,rgba(0,0,0,${0.08 * s}))`;
+    $('bs').style.background = `linear-gradient(270deg,rgba(0,0,0,${0.10 + 0.35 * s}),rgba(255,255,255,${0.10 * s}) 60%,rgba(0,0,0,${0.08 * s}))`;
+    // the leaf casts a soft shadow on whichever page it is passing over
+    const c = $('cast');
+    if (a < 90) { c.style.left = '417px'; c.style.width = (417 * Math.cos(a * Math.PI / 180) + 60) + 'px'; c.style.background = `linear-gradient(90deg,rgba(0,0,0,${0.35 * s}),rgba(0,0,0,0))`; }
+    else { const w = 417 * -Math.cos(a * Math.PI / 180) + 60; c.style.left = (417 - w) + 'px'; c.style.width = w + 'px'; c.style.background = `linear-gradient(270deg,rgba(0,0,0,${0.35 * s}),rgba(0,0,0,0))`; }
+    c.style.visibility = 'visible';
+  } else $('cast').style.visibility = 'hidden';
+  // the drop shadow follows the paper: only under the halves that have a page
+  const lOn = $('L').style.visibility === 'visible', rOn = $('R').style.visibility === 'visible' || turning;
+  const sh = $('shadow'); sh.style.left = (lOn ? 0 : 417) + 'px'; sh.style.right = (rOn ? 0 : 417) + 'px';
+  // keep the paper centered: a closed book (cover only, or back cover only) slides to the middle
+  let off = -208;
+  if (k === 0) off = -208 * (1 - ease(p));
+  else if (k > 0 && k < N - 1) off = 0;
+  else if (k === N - 1) off = 208 * ease(p);
+  if (k === N - 1 && p >= 1) off = 208;
+  document.querySelector('.book').style.transform = `translateX(${off}px)`;
+  // end: fade back to the closed cover so the loop is seamless
+  const fadeStart = TOTAL - FADE;
+  document.querySelector('.book').style.opacity = t > fadeStart ? 1 - (t - fadeStart) / FADE * 1 : 1;
+  if (t > fadeStart && (t - fadeStart) / FADE > 0.5) { // second half: cover again, fading in
+    set($('L'), null); set($('R'), P(1)); leaf.style.visibility = 'hidden'; $('cast').style.visibility = 'hidden';
+    sh.style.left = '417px'; sh.style.right = '0px';
+    document.querySelector('.book').style.transform = 'translateX(-208px)';
+    document.querySelector('.book').style.opacity = ((t - fadeStart) / FADE - 0.5) * 2;
+  } else if (t > fadeStart) document.querySelector('.book').style.opacity = 1 - ((t - fadeStart) / FADE) * 2;
+};
+render(0);
+if (location.search.includes('play')) { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); })(); }
+</script></body></html>
