@@ -27,17 +27,30 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
       navEl.addEventListener('mouseenter',function(){document.body.classList.add('cn');});
       navEl.addEventListener('mouseleave',function(){document.body.classList.remove('cn');});
     }
-    // Light cursor on paper sections — shared state so sections don't fight each other
-    var lightState={};
-    function syncCursorLight(){document.body.classList.toggle('cl',Object.keys(lightState).some(function(k){return lightState[k];}));}
-    ['services','web','about-story'].forEach(function(id){
-      var el = document.getElementById(id);
-      if(!el) return;
-      lightState[id]=false;
-      new IntersectionObserver(function(en){
-        lightState[id]=en[0].isIntersecting;
-        syncCursorLight();
-      },{threshold:0.1}).observe(el);
+    // Navy cursor over light backgrounds: look at what's actually under the pointer (paper sections, white
+    // cards, photos, the dark preview panels) instead of guessing by section. Checked once per frame.
+    var bgCache=new WeakMap(),pend=false,px=0,py=0;
+    function lightUnder(el){
+      for(var n=el;n&&n!==document.documentElement;n=n.parentElement){
+        var v=bgCache.get(n);
+        if(v===undefined){
+          v=null;
+          if(n.tagName==='IMG'||n.tagName==='VIDEO'||n.tagName==='IFRAME') v=false;
+          else{
+            var m=getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+            if(m&&(m.length<4||+m[3]>0.5)) v=(0.299*m[0]+0.587*m[1]+0.114*m[2])>150;
+            else if(getComputedStyle(n).backgroundImage.indexOf('url(')>-1) v=false; // a photo behind it; thin gradient underlines don't count
+          }
+          bgCache.set(n,v);
+        }
+        if(v!==null) return v;
+      }
+      return false;
+    }
+    document.addEventListener('mousemove',function(e){
+      px=e.clientX;py=e.clientY;
+      if(pend) return; pend=true;
+      requestAnimationFrame(function(){pend=false;var t=document.elementFromPoint(px,py);document.body.classList.toggle('cl',!!t&&lightUnder(t));});
     });
   }
   // Nav elevation
