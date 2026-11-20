@@ -83,6 +83,26 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
   }
 
+  // Films ([data-yt]): open in a player on the page. YouTube loads only when one is opened; the link
+  // underneath still goes to YouTube if scripts are off.
+  var ytBtns=document.querySelectorAll('[data-yt]');
+  if(ytBtns.length&&window.HTMLDialogElement){
+    var ytd=document.createElement('dialog');ytd.className='ytd';ytd.setAttribute('aria-label','Video');
+    ytd.innerHTML='<button type="button" class="ytd-close">Close</button><div class="ytd-frame"></div>';
+    document.body.appendChild(ytd);
+    var ytFrame=ytd.querySelector('.ytd-frame'),ytFrom=null;
+    ytd.querySelector('.ytd-close').addEventListener('click',function(){ytd.close();});
+    ytd.addEventListener('click',function(e){if(e.target===ytd)ytd.close();});
+    ytd.addEventListener('close',function(){ytFrame.innerHTML='';document.body.style.overflow='';if(ytFrom)ytFrom.focus();});
+    ytBtns.forEach(function(b){b.addEventListener('click',function(e){
+      e.preventDefault();ytFrom=b;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.getAttribute('data-yt'))+'?autoplay=1&rel=0';
+      f.title=b.getAttribute('data-title')||'Video';f.allow='autoplay; encrypted-media; fullscreen';f.setAttribute('allowfullscreen','');
+      ytFrame.innerHTML='';ytFrame.appendChild(f);document.body.style.overflow='hidden';ytd.showModal();
+    });});
+  }
+
   // Equalize testimonial card heights to tallest card
   function equalizeTestimonials(){
     var cards=document.querySelectorAll('.testimonial-card');
@@ -149,13 +169,17 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     rev('.tier-card',90);
     rev('.project-card',0);
     // Services: content
-    rev('.content-card',80);
+    rev('.ct-row',60);
     // Services: design
-    rev('.deliv-card',80);
+    rev('.sample',80);
     // Services: strategy
     rev('.offering',80);
     // Work + blog
-    rev('.work-card',80);
+    rev('.wk-client',80);
+    rev('.wk-film',60);
+    // Project pages
+    rev('.pj-prose,.pj-list,.pj-quote,.pj-next',0);
+    rev('.pj-block',0);
     rev('.blog-card',80);
     // Rail labels (all pages)
     rev('.rail-label',0);
