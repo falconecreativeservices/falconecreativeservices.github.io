@@ -9,9 +9,9 @@
   <link rel="manifest" href="/site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Work · Falcone Creative Services</title>
-<meta name="description" content="Selected work across video, web, design, and content: projects built with intention.">
+<meta name="description" content="Selected work across video, web, print and systems, one client at a time: HBZ Media, Don Ruperto Cigars, Tata &amp; Howard, Matec, Chris McLernon and more.">
 <meta property="og:title" content="Work · Falcone Creative Services">
-<meta property="og:description" content="Selected work across video, web, design, and content: projects built with intention.">
+<meta property="og:description" content="Selected work across video, web, print and systems, one client at a time: HBZ Media, Don Ruperto Cigars, Tata &amp; Howard, Matec, Chris McLernon and more.">
 <meta property="og:image" content="https://falconecreativeservices.com/Images/og-work.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,117 +46,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   font-family:'Spectral',serif;font-size:1rem;
   line-height:1.72;color:var(--paper-86);max-width:480px;
 }
-
-/* ── FILTER ── */
-.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:3rem}
-.filter-btn{
-  font-family:'Sora',sans-serif;font-size:0.68rem;font-weight:600;
-  letter-spacing:0.08em;text-transform:uppercase;
-  padding:0.4rem 1rem;border-radius:5px;
-  border:1px solid rgba(15,20,27,0.15);
-  color:var(--navy);background:transparent;cursor:none;transition:all .2s;
-}
-.filter-btn:hover,.filter-btn.active{
-  background:var(--navy);color:var(--paper);border-color:var(--navy);
-}
-
-/* ── FEATURED ── */
-.work-featured{
-  position:relative;overflow:hidden;border-radius:12px;
-  aspect-ratio:21/9;margin-bottom:12px;cursor:none;
-  text-decoration:none;display:block;
-}
-.work-featured img{
-  width:100%;height:100%;object-fit:cover;
-  filter:brightness(0.6);transition:filter .6s,transform .6s;
-}
-.work-featured:hover img{filter:brightness(0.78);transform:scale(1.02)}
-.work-featured-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(15,20,27,0.88) 0%,transparent 55%);
-}
-.work-featured-content{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:2.5rem 3rem;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;
-}
-.work-featured-cat{
-  font-family:'Sora',sans-serif;font-size:0.65rem;
-  letter-spacing:0.1em;text-transform:uppercase;
-  color:var(--platinum);margin-bottom:0.5rem;opacity:0.8;font-weight:500}
-.work-featured-title{
-  font-family:'Sora',sans-serif;font-size:clamp(1.4rem,3vw,2.2rem);
-  font-weight:700;letter-spacing:-0.02em;color:var(--paper);line-height:1.1;
-}
-.work-featured-desc{
-  font-family:'Spectral',serif;font-size:0.92rem;
-  color:rgba(239,241,244,0.75);line-height:1.7;
-  max-width:36ch;flex-shrink:0;
-}
-
-/* ── WORK GRID ── */
-.work-grid{
-  display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;
-}
-.work-card{
-  position:relative;overflow:hidden;border-radius:12px;
-  aspect-ratio:4/3;cursor:none;text-decoration:none;display:block;
-}
-.work-card img{
-  width:100%;height:100%;object-fit:cover;
-  filter:brightness(0.6) saturate(0.8);
-  transition:filter .5s,transform .5s;
-}
-.work-card:hover img{filter:brightness(0.82) saturate(1);transform:scale(1.04)}
-.work-card-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(15,20,27,0.9) 0%,rgba(15,20,27,0.1) 55%,transparent 100%);
-  transition:background .4s;
-}
-.work-card-content{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:1.5rem 1.75rem 1.75rem;
-  transform:translateY(4px);transition:transform .35s;
-}
-.work-card:hover .work-card-content{transform:translateY(0)}
-.work-card-cat{
-  font-family:'Sora',sans-serif;font-size:0.6rem;
-  letter-spacing:0.1em;text-transform:uppercase;
-  color:var(--platinum);opacity:0;margin-bottom:0.4rem;
-  transition:opacity .35s;font-weight:500}
-.work-card:hover .work-card-cat{opacity:0.8}
-.work-card-client{
-  font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;
-  color:var(--paper);letter-spacing:-0.01em;line-height:1.2;margin-bottom:0.25rem;
-}
-.work-card-type{
-  font-family:'Spectral',serif;font-size:0.82rem;
-  color:rgba(239,241,244,0.6);
-}
-
-/* Placeholder card (no image) */
-
-/* ── VIDEO STRIP ── */
-
-@media(max-width:1024px){
-  .work-grid{grid-template-columns:1fr 1fr}
-  .work-featured{aspect-ratio:16/9}
-  .work-featured-desc{display:none}
-}
-@media(max-width:640px){.work-grid{grid-template-columns:1fr}}
-
-/* ── VIDEO HOVER ── */
-.wc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;z-index:2;pointer-events:none}
-.work-card.video-hover:hover .wc-vid,.work-featured.video-hover:hover .wc-vid{opacity:1}
-.work-card.video-hover .work-card-overlay,.work-card.video-hover .work-card-content{z-index:3}
-.work-featured.video-hover .work-featured-overlay,.work-featured.video-hover .work-featured-content{z-index:3}
-.wc-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none;transition:opacity .3s}
-.wc-play-btn{width:50px;height:50px;border-radius:50%;background:rgba(239,241,244,0.12);border:1.5px solid rgba(239,241,244,0.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
-.work-card.video-hover:hover .wc-play,.work-featured.video-hover:hover .wc-play{opacity:0}
-
-/* ── EXPAND HOVER (design/other) ── */
-.work-card.expand-hover{z-index:1;transition:filter .5s,transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
-.work-card.expand-hover:hover{transform:scale(1.18);z-index:10;box-shadow:0 32px 80px rgba(0,0,0,0.65)}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
@@ -230,226 +119,87 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   </div>
 </section>
 
-<!-- SHOWCASE -->
+<!-- CLIENTS: one card per client. Five open a project page (built by _mockups/projects/build.py); the rest play their video here. -->
 <span class="ch-rule"></span>
-<section id="showcase" style="background:var(--paper);position:relative">
-  <div class="with-rail" style="position:relative">
-    <div class="rail"><span class="rail-label dark" aria-hidden="true">Projects</span></div>
-    <div class="rail-content" style="padding-bottom:3.5rem">
-
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="video">Video</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="design">Design</button>
-        <button class="filter-btn" data-filter="strategy">Strategy</button>
-      </div>
-
-      <!-- Featured -->
-      <a class="work-featured" href="https://youtu.be/WiU7Tc0YZo0" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/WiU7Tc0YZo0">
-        <img src="https://img.youtube.com/vi/WiU7Tc0YZo0/maxresdefault.jpg" alt="Tata and Howard" width="1280" height="720">
-        <div class="work-featured-overlay"></div>
-        <div class="work-featured-content">
-          <div>
-            <div class="work-featured-cat">Corporate Video &middot; Multi-Day Shoot</div>
-            <div class="work-featured-title">Tata &amp; Howard</div>
-          </div>
-          <p class="work-featured-desc">13 executive interviews captured across two locations. Final delivery: individual cuts and a corporate overview edit used across the organization.</p>
+<section class="pj-sec paper" id="clients">
+  <div class="rail pj-rail dark"><span class="rail-label dark" aria-hidden="true">Clients</span></div>
+  <div class="pj-wrap">
+    <div class="pj-head">
+      <div class="eyebrow dark">Clients</div>
+      <h2 class="h-sec dark">Some hired me for one thing.<br>Some hired me for all five.</h2>
+    </div>
+    <div class="wk-filters" role="group" aria-label="Show clients by kind of work">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="video" aria-pressed="false">Video</button>
+      <button type="button" data-filter="web" aria-pressed="false">Web</button>
+      <button type="button" data-filter="print" aria-pressed="false">Print</button>
+      <button type="button" data-filter="systems" aria-pressed="false">Systems</button>
+    </div>
+    <div class="wk-clients">
+        <a class="wk-client feature" href="/work/hbz-media/" data-cat="web video print systems">
+          <div class="wk-pic"><div class="wk-mosaic"><img src="/Images/HBZ Media Website.webp" alt="HBZ Media website" loading="lazy" width="1280" height="720"><img src="/Images/HBZ Relaunch Film Still.webp" alt="Still from the HBZ Media relaunch film" loading="lazy" width="1280" height="720"><img src="/Images/hbz-business-card-front.webp" alt="HBZ Media business card" loading="lazy" width="1912" height="1130"></div></div>
+          <div class="wk-body"><span class="pj-tags">Web · Video · Print · Systems · Copy</span><h3>HBZ Media</h3><p>A wedding and brand film company in Boston. When Zach relaunched, I did nearly every piece of it: the site, the relaunch film, the identity, a pricing guide and the systems behind it. We still work together.</p><div class="go"><span>See the project</span></div></div>
+        </a>
+        <a class="wk-client" href="/work/don-ruperto/" data-cat="web print">
+          <div class="wk-pic"><img src="/Images/Don Ruperto Catalog Example Card.webp" alt="Don Ruperto catalog spread" loading="lazy" width="1281" height="827"></div>
+          <div class="wk-body"><span class="pj-tags">Web · Print</span><h3>Don Ruperto Cigars</h3><p>A luxury landing page, then an 11-page product catalog for a Honduran cigar line.</p><div class="go"><span>See the project</span></div></div>
+        </a>
+        <a class="wk-client" href="/work/tata-howard/" data-cat="video">
+          <div class="wk-pic"><img src="/Images/Tata and Howard Still Card.webp" alt="Tata &amp; Howard executive interview" loading="lazy" width="1600" height="835"></div>
+          <div class="wk-body"><span class="pj-tags">Video</span><h3>Tata &amp; Howard</h3><p>Thirteen executive interviews across two locations, cut into individual pieces and one company overview.</p><div class="go"><span>See the project</span></div></div>
+        </a>
+        <a class="wk-client" href="/work/matec/" data-cat="video">
+          <div class="wk-pic"><img src="/Images/Matec Blog Thumbnail Card.webp" alt="Matec testing system on the shop floor" loading="lazy" width="1546" height="875"></div>
+          <div class="wk-body"><span class="pj-tags">Video</span><h3>Matec Instrument Companies</h3><p>A three-part equipment series, made with Parthena Design and HBZ Media.</p><div class="go"><span>See the project</span></div></div>
+        </a>
+        <a class="wk-client" href="/work/chris-mclernon/" data-cat="web systems">
+          <div class="wk-pic"><img src="/Images/Chris McLernon Homepage.webp" alt="Chris McLernon website homepage" loading="lazy" width="1240" height="684"></div>
+          <div class="wk-body"><span class="pj-tags">Web · Systems · Copy</span><h3>Chris McLernon</h3><p>Thirty-five years of music in one Squarespace site, a hidden 90s-style site inside it, and the email setup for his book launch.</p><div class="go"><span>See the project</span></div></div>
+        </a>
+        <a class="wk-client" href="https://youtu.be/8ma3nnIGgzQ" data-yt="8ma3nnIGgzQ" data-title="DIENES commercial" target="_blank" rel="noopener noreferrer" data-cat="video">
+          <div class="wk-pic"><img src="https://img.youtube.com/vi/8ma3nnIGgzQ/maxresdefault.jpg" alt="DIENES commercial" loading="lazy" width="1280" height="720"></div>
+          <div class="wk-body"><span class="pj-tags">Video</span><h3>DIENES</h3><p>A commercial and a product walkthrough for a precision industrial cutting manufacturer.</p><div class="go"><span>Watch the commercial</span></div></div>
+        </a>
+        <a class="wk-client" href="https://youtu.be/4U0V5bbmgIA" data-yt="4U0V5bbmgIA" data-title="Jennings Canine Consulting website walkthrough" target="_blank" rel="noopener noreferrer" data-cat="web">
+          <div class="wk-pic"><img src="/Images/Jennings Hero Card.webp" alt="Jennings Canine Consulting website" loading="lazy" width="2040" height="1216"></div>
+          <div class="wk-body"><span class="pj-tags">Web</span><h3>Jennings Canine Consulting</h3><p>A full WordPress build for a canine consulting practice.</p><div class="go"><span>Watch the walkthrough</span></div></div>
+        </a>
+        <a class="wk-client" href="https://youtu.be/fTTW5r078hU" data-yt="fTTW5r078hU" data-title="Olympic Wine &amp; Liquors website walkthrough" target="_blank" rel="noopener noreferrer" data-cat="web">
+          <div class="wk-pic"><img src="/Images/Olympic Wine Website.webp" alt="Olympic Wine &amp; Liquors website" loading="lazy" width="1280" height="720"></div>
+          <div class="wk-body"><span class="pj-tags">Web</span><h3>Olympic Wine &amp; Liquors</h3><p>A new site on GoDaddy for a Worcester-area wine and spirits shop.</p><div class="go"><span>Watch the walkthrough</span></div></div>
+        </a>
+        <div class="wk-client" data-cat="systems">
+          <div class="wk-pic text-only"><b>HoneyBook pipeline</b></div>
+          <div class="wk-body"><span class="pj-tags">Systems</span><h3>Hawk Visuals</h3><p>A full HoneyBook build: inquiry to proposal to contract to invoice, set up to run on its own.</p></div>
         </div>
-      </a>
+    </div>
+  </div>
+</section>
 
-      <!-- Grid -->
-      <div class="work-grid">
-
-        <a class="work-card" href="https://youtu.be/ukTQGYn_d5U" target="_blank" rel="noopener noreferrer" data-category="web" data-video-src="https://youtu.be/ukTQGYn_d5U">
-          <img src="https://img.youtube.com/vi/ukTQGYn_d5U/maxresdefault.jpg" alt="Don Ruperto Cigars Website" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Web &middot; Brand</div>
-            <div class="work-card-client">Don Ruperto Cigars</div>
-            <div class="work-card-type">Landing page build &amp; brand rollout</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/8ma3nnIGgzQ" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/8ma3nnIGgzQ">
-          <img src="https://img.youtube.com/vi/8ma3nnIGgzQ/maxresdefault.jpg" alt="Dienes Corporation" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Video &middot; Manufacturing</div>
-            <div class="work-card-client">Dienes Corporation</div>
-            <div class="work-card-type">Commercial direction &amp; edit</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/6h6BxgHyENM" target="_blank" rel="noopener noreferrer" data-category="web" data-video-src="https://youtu.be/6h6BxgHyENM">
-          <img src="https://img.youtube.com/vi/6h6BxgHyENM/maxresdefault.jpg" alt="HBZ Media" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Web &middot; Design &middot; Strategy</div>
-            <div class="work-card-client">HBZ Media</div>
-            <div class="work-card-type">Rebrand, site build, retainer</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/QxO50go38v4" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/QxO50go38v4">
-          <img src="https://img.youtube.com/vi/QxO50go38v4/maxresdefault.jpg" alt="Matec Instrument Companies" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Video &middot; Industrial</div>
-            <div class="work-card-client">Matec Instrument Companies</div>
-            <div class="work-card-type">Custom Fan Blade Immersion Tank</div>
-          </div>
-        </a>
-
-        <div class="work-card" data-category="strategy" style="background:var(--ink)">
-          <img src="/Images/Mailchimp Logo.webp" alt="Mailchimp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1) saturate(1);pointer-events:none;" loading="lazy" width="980" height="530">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Strategy &middot; Email &middot; Mailchimp</div>
-            <div class="work-card-client">HBZ Media</div>
-            <div class="work-card-type">Audience config, templates &amp; campaigns</div>
-          </div>
-        </div>
-
-        <a class="work-card" href="https://youtu.be/fTTW5r078hU" target="_blank" rel="noopener noreferrer" data-category="web" data-video-src="https://youtu.be/fTTW5r078hU">
-          <img src="https://img.youtube.com/vi/fTTW5r078hU/maxresdefault.jpg" alt="Olympic Wine and Liquors" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Web &middot; GoDaddy Aero</div>
-            <div class="work-card-client">Olympic Wine &amp; Liquors</div>
-            <div class="work-card-type">Full site build</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/hFuJOdrLAL8" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/hFuJOdrLAL8">
-          <img src="https://img.youtube.com/vi/hFuJOdrLAL8/maxresdefault.jpg" alt="Matec Instrument Companies" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Video &middot; Industrial</div>
-            <div class="work-card-client">Matec Instrument Companies</div>
-            <div class="work-card-type">Custom R&amp;D Tank showcase</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/MEyVo2l9mAA" target="_blank" rel="noopener noreferrer" data-category="web" data-video-src="https://youtu.be/MEyVo2l9mAA">
-          <img src="https://img.youtube.com/vi/MEyVo2l9mAA/maxresdefault.jpg" alt="Chris McLernon" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Web &middot; Strategy &middot; Email</div>
-            <div class="work-card-client">Chris McLernon</div>
-            <div class="work-card-type">Site, Mailchimp &amp; book launch</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="/blog/don-ruperto/" data-category="design">
-          <img src="/Images/Don Ruperto Catalog Example.webp" alt="Don Ruperto Cigars" loading="lazy" width="2562" height="1654">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Design &middot; Print &middot; Brand</div>
-            <div class="work-card-client">Don Ruperto Cigars</div>
-            <div class="work-card-type">Rebrand, catalog &amp; print</div>
-          </div>
-        </a>
-
-        <div class="work-card" data-category="strategy" style="background:var(--ink)">
-          <img src="/Images/honeybook-logo 43.webp" alt="HoneyBook" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1) saturate(1);pointer-events:none;" loading="lazy" width="342" height="256">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Strategy &middot; CRM &middot; HoneyBook</div>
-            <div class="work-card-client">HBZ Media</div>
-            <div class="work-card-type">Pipelines, proposals &amp; automations</div>
-          </div>
-        </div>
-
-        <a class="work-card" href="https://youtu.be/4U0V5bbmgIA" target="_blank" rel="noopener noreferrer" data-category="web" data-video-src="https://youtu.be/4U0V5bbmgIA">
-          <img src="https://img.youtube.com/vi/4U0V5bbmgIA/maxresdefault.jpg" alt="Jennings Canine Consulting" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Web &middot; WordPress &middot; Elementor</div>
-            <div class="work-card-client">Jennings Canine Consulting</div>
-            <div class="work-card-type">Full site build</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/Ci3Z83rq-Zs" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/Ci3Z83rq-Zs">
-          <img src="https://img.youtube.com/vi/Ci3Z83rq-Zs/maxresdefault.jpg" alt="Matec Instrument Companies" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Video &middot; Industrial</div>
-            <div class="work-card-client">Matec Instrument Companies</div>
-            <div class="work-card-type">Immersion Tank showcase</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/fuL45Fk6Boc" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/fuL45Fk6Boc">
-          <img src="https://img.youtube.com/vi/fuL45Fk6Boc/maxresdefault.jpg" alt="DIENES Quickset Dual Station" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Video &middot; Manufacturing</div>
-            <div class="work-card-client">Dienes Corporation</div>
-            <div class="work-card-type">Quickset Dual Station walkthrough</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="https://youtu.be/AfR3GpKjJlk" target="_blank" rel="noopener noreferrer" data-category="video" data-video-src="https://youtu.be/AfR3GpKjJlk">
-          <img src="https://img.youtube.com/vi/AfR3GpKjJlk/maxresdefault.jpg" alt="HBZ Media Relaunch" loading="lazy" width="1280" height="720">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Video &middot; Brand</div>
-            <div class="work-card-client">HBZ Media</div>
-            <div class="work-card-type">Brand relaunch video</div>
-          </div>
-        </a>
-
-        <div class="work-card" data-category="strategy" style="background:var(--ink)">
-          <img src="/Images/Mailchimp Logo.webp" alt="Mailchimp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1) saturate(1);pointer-events:none;" loading="lazy" width="980" height="530">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Strategy &middot; Email &middot; Book Launch</div>
-            <div class="work-card-client">Chris McLernon</div>
-            <div class="work-card-type">List setup, sequences &amp; campaigns</div>
-          </div>
-        </div>
-
-        <a class="work-card" href="/blog/hbz-media-relaunch/" data-category="design">
-          <img src="/Images/hbz-catalog-example.webp" alt="HBZ Media catalog" loading="lazy" width="2358" height="1540">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Design &middot; Print &middot; Brand</div>
-            <div class="work-card-client">HBZ Media</div>
-            <div class="work-card-type">Brand catalog &amp; collateral</div>
-          </div>
-        </a>
-
-        <a class="work-card" href="/blog/hbz-media-relaunch/" data-category="design">
-          <img src="/Images/hbz-business-card-front.webp" alt="HBZ Media business card" loading="lazy" width="1912" height="1130">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Design &middot; Print &middot; Brand</div>
-            <div class="work-card-client">HBZ Media</div>
-            <div class="work-card-type">Business card design</div>
-          </div>
-        </a>
-
-        <div class="work-card" data-category="strategy" style="background:var(--ink)">
-          <img src="/Images/honeybook-logo 43.webp" alt="HoneyBook" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1) saturate(1);pointer-events:none;" loading="lazy" width="342" height="256">
-          <div class="work-card-overlay"></div>
-          <div class="work-card-content">
-            <div class="work-card-cat">Strategy &middot; CRM &middot; HoneyBook</div>
-            <div class="work-card-client">Hawk Visuals</div>
-            <div class="work-card-type">Full HoneyBook pipeline build</div>
-          </div>
-        </div>
-
-      </div><!-- /work-grid -->
-
-
+<!-- FILMS: every video in one place; each opens in a player on the page (main.js, [data-yt]) -->
+<span class="ch-rule dark"></span>
+<section class="pj-sec ink" id="films">
+  <div class="rail pj-rail"><span class="rail-label" aria-hidden="true">Films</span></div>
+  <div class="pj-wrap">
+    <div class="pj-head">
+      <div class="eyebrow">The films</div>
+      <h2 class="h-sec">Every video in one place.</h2>
+      <p>For anyone who came for the video work. Each one plays right here.</p>
+    </div>
+    <div class="wk-films">
+        <a class="wk-film" href="https://youtu.be/WiU7Tc0YZo0" data-yt="WiU7Tc0YZo0" data-title="Tata &amp; Howard: Company overview" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/WiU7Tc0YZo0/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>Tata &amp; Howard</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>Company overview</b></a>
+        <a class="wk-film" href="https://youtu.be/QxO50go38v4" data-yt="QxO50go38v4" data-title="Matec: Fan blade development" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/QxO50go38v4/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>Matec</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>Fan blade development</b></a>
+        <a class="wk-film" href="https://youtu.be/8ma3nnIGgzQ" data-yt="8ma3nnIGgzQ" data-title="DIENES: Commercial" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/8ma3nnIGgzQ/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>DIENES</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>Commercial</b></a>
+        <a class="wk-film" href="https://youtu.be/AfR3GpKjJlk" data-yt="AfR3GpKjJlk" data-title="HBZ Media: Relaunch film" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/AfR3GpKjJlk/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>HBZ Media</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>Relaunch film</b></a>
+        <a class="wk-film" href="https://youtu.be/hFuJOdrLAL8" data-yt="hFuJOdrLAL8" data-title="Matec: R&amp;D tank testing" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/hFuJOdrLAL8/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>Matec</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>R&amp;D tank testing</b></a>
+        <a class="wk-film" href="https://youtu.be/fuL45Fk6Boc" data-yt="fuL45Fk6Boc" data-title="DIENES: Quickset Dual Station walkthrough" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/fuL45Fk6Boc/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>DIENES</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>Quickset Dual Station walkthrough</b></a>
+        <a class="wk-film" href="https://youtu.be/Ci3Z83rq-Zs" data-yt="Ci3Z83rq-Zs" data-title="Matec: Immersion systems" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/Ci3Z83rq-Zs/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><i>Matec</i><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg></span><b>Immersion systems</b></a>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
-<span class="ch-rule dark"></span>
+<span class="ch-rule"></span>
 <section id="contact" style="background:linear-gradient(120deg,#20324C,#0F141B);position:relative">
   <div class="rail" style="position:absolute;left:0;top:0;bottom:0;width:56px;display:flex;align-items:center;justify-content:center;z-index:2">
     <span class="rail-label" aria-hidden="true">Contact</span>
@@ -486,83 +236,14 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 </footer>
 <script src="/main.js?v=12"></script>
 <script>
+/* Work filters: show the clients that did that kind of work. */
 (function(){
-  var btns = document.querySelectorAll('.filter-btn[data-filter]');
-  var cards = document.querySelectorAll('[data-category]');
-  btns.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var filter = btn.getAttribute('data-filter');
-      btns.forEach(function(b){b.classList.remove('active')});
-      btn.classList.add('active');
-      cards.forEach(function(card){
-        var cats = card.getAttribute('data-category').split(' ');
-        var show = filter==='all' || cats.indexOf(filter)>-1;
-        card.style.opacity = show?'1':'0.12';
-        card.style.pointerEvents = show?'auto':'none';
-        card.style.transition = 'opacity .35s';
-      });
-    });
-  });
-})();
-
-// Video hover (video/web cards) + expand hover (design/other cards)
-(function(){
-  var rm=window.fcsCalm();
-  var playBtn='<div class="wc-play" aria-hidden="true"><div class="wc-play-btn"><svg viewBox="0 0 16 16" width="16" height="16"><polygon points="3,1 14,8 3,15" fill="rgba(239,241,244,0.9)"/></svg></div></div>';
-
-  function ytId(url){
-    var m=url.match(/(?:youtu\.be\/|v=|embed\/)([^&?\/\s]+)/);
-    return m?m[1]:null;
-  }
-
-  document.querySelectorAll('.work-card,.work-featured').forEach(function(card){
-    var cats=(card.getAttribute('data-category')||'').split(' ');
-    var isAV=cats.indexOf('video')>-1||cats.indexOf('web')>-1;
-    if(isAV){
-      card.insertAdjacentHTML('beforeend',playBtn);
-      card.classList.add('video-hover');
-      if(!rm){
-        card.addEventListener('mouseenter',function(){
-          var el=card.querySelector('.wc-vid');
-          if(el){
-            // Resume from paused frame
-            if(el.tagName==='IFRAME') el.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
-            else el.play().catch(function(){});
-            return;
-          }
-          var src=card.getAttribute('data-video-src');
-          if(!src) return;
-          var id=ytId(src);
-          if(id){
-            el=document.createElement('iframe');
-            el.setAttribute('frameborder','0');
-            el.allow='autoplay; encrypted-media';
-            el.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&rel=0&enablejsapi=1';
-          } else {
-            el=document.createElement('video');
-            el.muted=true;el.loop=true;el.setAttribute('playsinline','');
-            el.src=src;
-          }
-          el.className='wc-vid';
-          el.style.opacity='0';
-          var img=card.querySelector('img');
-          if(img) card.insertBefore(el,img.nextSibling); else card.insertBefore(el,card.firstChild);
-          if(el.tagName==='VIDEO') el.play().catch(function(){});
-          // Set inline opacity=1 so it stays visible after mouseleave (overrides CSS)
-          requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.opacity='1';});});
-        });
-        card.addEventListener('mouseleave',function(){
-          var el=card.querySelector('.wc-vid');
-          if(!el) return;
-          // Pause on current frame — opacity stays at 1 (set inline above), frame remains visible
-          if(el.tagName==='IFRAME') el.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');
-          else{el.pause();}
-        });
-      }
-    } else if(!rm){
-      card.classList.add('expand-hover');
-    }
-  });
+  var btns=document.querySelectorAll('.wk-filters button'),cards=document.querySelectorAll('.wk-client');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filter');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat').split(' ').indexOf(f)>-1);});
+  });});
 })();
 </script>
 </body>
