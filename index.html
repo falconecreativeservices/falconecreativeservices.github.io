@@ -122,6 +122,31 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 /* Section headers are centered at every width, with their intro line under them */
 .eyebrow,.h-sec{text-align:center}
 .eyebrow+.h-sec+.body-lg{text-align:center;margin-left:auto;margin-right:auto}
+
+/* Section header rhythm: the space above the label matches the space between the intro line and the content,
+   and the label, heading and intro each get their own gap (label close to the heading, more air before the intro). */
+#services,#video,#web,#design,#testimonials,#newsworthy{--hs:4.5rem}
+:is(#services,#video,#web,#design,#testimonials,#newsworthy,#contact) .eyebrow{margin-bottom:1.15rem!important}
+:is(#services,#video,#web,#design,#newsworthy,#contact) .h-sec,#contact .h-disp{margin-bottom:1.6rem!important}
+#testimonials .h-sec{margin-bottom:0!important}
+:is(#services,#video,#web,#design,#newsworthy) .h-sec+.body-lg{margin-bottom:0!important}
+/* the intro's line box carries a few px of leading under the text, so content starts 3px sooner to match the top */
+#services .stage{margin-top:calc(var(--hs) - 3px)}
+#video .video-intro{padding-bottom:calc(var(--hs) - 3px)}
+#web .h-sec+.body-lg+.project{margin-top:calc(var(--hs) - 3px)}
+#design .design-grid{margin-top:calc(var(--hs) - 3px)}
+#testimonials .t-head{margin-bottom:calc(var(--hs) + 2px)}
+#newsworthy .news-grid{margin-top:calc(var(--hs) - 3px)}
+@media(max-width:1024px){
+  #services,#video,#web,#design,#testimonials,#newsworthy{--hs:3.5rem}
+  #video .video-intro{padding-top:var(--hs)}
+}
+@media(max-width:640px){
+  :is(#services,#video,#web,#design,#testimonials,#newsworthy,#contact) .eyebrow{margin-bottom:1rem!important}
+  :is(#services,#video,#web,#design,#newsworthy,#contact) .h-sec{margin-bottom:1.35rem!important}
+  #testimonials .h-sec{margin-bottom:0!important}
+  #video .video-intro{padding-top:var(--hs);padding-bottom:calc(var(--hs) - 3px)}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
