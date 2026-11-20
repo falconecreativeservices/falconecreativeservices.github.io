@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Home, Copy & Content preview: one HBZ Media blog post becomes an email, a LinkedIn post and an Instagram post.
+     Uses the post's real title, date, photo and quote (all already on the site). render(t) draws the frame at t seconds;
+     render-scene.cjs records it. Watch live: http://localhost:8000/_mockups/home-previews/content-channels.html?play -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1120px;height:700px;overflow:hidden;background:#0F141B}
+.stage{position:relative;width:1120px;height:700px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(183,194,204,0.10),transparent 70%),linear-gradient(157deg,#0F141B 0%,#1B2A3F 60%,#20324C 100%)}
+.stage::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.05) 1px,transparent 1px);background-size:40px 40px}
+.card{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -12px rgba(2,4,8,0.65);will-change:transform,opacity}
+.plat{position:absolute;top:14px;right:16px;font:600 9.5px 'Sora',sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#7A8592;z-index:2}
+#ig .plat{top:12px}
+/* the blog post */
+#post{width:372px;left:374px;top:120px}
+#post img{display:block;width:100%;height:208px;object-fit:cover}
+#post .b{padding:18px 22px 22px}
+.kick{font:600 10px 'Sora',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#58697B}
+#post h3{font:700 19px/1.25 'Sora',sans-serif;color:#0F141B;margin:8px 0 10px}
+#post p{font:italic 15px/1.55 'Spectral',serif;color:#3E3E46}
+/* email */
+#email{width:470px;left:590px;top:44px}
+.mail-top{display:flex;align-items:center;gap:12px;padding:16px 20px 12px;border-bottom:1px solid #E6E9EE}
+.av{width:34px;height:34px;border-radius:50%;background:#0F141B;color:#F5F0E8;display:flex;align-items:center;justify-content:center;font:700 11px 'Sora',sans-serif;flex-shrink:0}
+.from b{display:block;font:600 13px 'Sora',sans-serif;color:#0F141B}
+.from span{font:400 12px 'Sora',sans-serif;color:#7A8592}
+.mail-b{padding:12px 20px 18px}
+.mail-b b{display:block;font:600 14.5px/1.35 'Sora',sans-serif;color:#0F141B;margin-bottom:6px}
+.mail-b p{font:14px/1.5 'Spectral',serif;color:#4A4A52}
+/* linkedin */
+#li{width:470px;left:590px;top:214px}
+#li .t{padding:14px 18px 10px}
+#li .t p{font:14px/1.5 'Spectral',serif;color:#1F2933;margin-top:10px}
+.lnk{display:flex;gap:12px;align-items:center;margin:2px 18px 16px;border:1px solid #E6E9EE;border-radius:8px;overflow:hidden}
+.lnk img{width:112px;height:64px;object-fit:cover;display:block}
+.lnk b{display:block;font:600 12.5px/1.3 'Sora',sans-serif;color:#0F141B}
+.lnk span{font:400 11px 'Sora',sans-serif;color:#7A8592}
+/* instagram */
+#ig{width:470px;left:590px;top:428px;display:flex}
+#ig .sq{position:relative;width:150px;height:150px;flex-shrink:0;overflow:hidden}
+#ig .sq img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.55)}
+#ig .sq b{position:absolute;left:12px;right:12px;bottom:12px;font:700 14px/1.2 'Sora',sans-serif;color:#fff}
+#ig .cap{padding:12px 18px}
+#ig .cap .from{margin-bottom:10px}
+#ig .cap p{font:13px/1.45 'Spectral',serif;color:#1F2933}
+#ig .cap p b{font:600 12.5px 'Sora',sans-serif}
+svg.links{position:absolute;inset:0;width:1120px;height:700px;pointer-events:none}
+svg.links path{fill:none;stroke:rgba(183,194,204,0.45);stroke-width:1.5;stroke-dasharray:4 5}
+</style></head><body><div class="stage">
+<svg class="links" viewBox="0 0 1120 700"><path id="l1" d=""/><path id="l2" d=""/><path id="l3" d=""/></svg>
+
+<div class="card" id="post"><img src="/Images/HBZ Blog 3.webp" alt=""><div class="b">
+  <div class="kick">HBZ Media blog &middot; March 2026</div>
+  <h3>Why Global Brands Live and Die by Video, and Why Local Brands Should Follow</h3>
+  <p>&ldquo;Local businesses don&rsquo;t need an $8 million commercial. They need visibility, consistency, and story.&rdquo;</p>
+</div></div>
+
+<div class="card" id="email"><span class="plat">Email</span><div class="mail-top"><div class="av">HBZ</div><div class="from"><b>HBZ Media</b><span>To: your list</span></div></div>
+  <div class="mail-b"><b>Why Global Brands Live and Die by Video</b><p>Local businesses don&rsquo;t need an $8 million commercial. They need visibility, consistency, and story.</p></div></div>
+
+<div class="card" id="li"><span class="plat">LinkedIn</span><div class="t"><div style="display:flex;gap:12px;align-items:center"><div class="av">HBZ</div><div class="from"><b>HBZ Media</b><span>Wedding and brand films &middot; Boston</span></div></div>
+  <p>Local businesses don&rsquo;t need an $8 million commercial. They need visibility, consistency, and story.</p></div>
+  <div class="lnk"><img src="/Images/HBZ Blog 3.webp" alt=""><div><b>Why Global Brands Live and Die by Video</b><span>hbzmedia.video</span></div></div></div>
+
+<div class="card" id="ig"><span class="plat">Instagram</span><div class="sq"><img src="/Images/HBZ Blog 3.webp" alt=""><b>Visibility. Consistency. Story.</b></div>
+  <div class="cap"><div class="from" style="display:flex;gap:10px;align-items:center"><div class="av">HBZ</div><div><b style="display:block;font:600 13px 'Sora',sans-serif;color:#0F141B">hbzmedia</b></div></div>
+  <p><b>hbzmedia</b> Local businesses don&rsquo;t need an $8 million commercial. They need visibility, consistency, and story.</p></div></div>
+</div>
+<script>
+const TOTAL = 12.6; window.TOTAL = TOTAL;
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, p) => a + (b - a) * p;
+function show(el, p, dx, dy, s) { el.style.opacity = p; el.style.transform = `translate(${(1 - p) * (dx || 0)}px,${(1 - p) * (dy || 0)}px) scale(${s || 1})`; }
+window.render = function (t) {
+  const fade = 1 - clamp((t - 11.6) / 0.8);                     // everything fades at the end so the loop restarts clean
+  // the post: in at the center, then slides left to make room
+  const pIn = out(t / 0.8), pMove = ease((t - 1.5) / 0.9);
+  const post = $('post');
+  post.style.opacity = pIn * fade;
+  post.style.transform = `translate(${lerp(0, -300, pMove)}px,${(1 - pIn) * 14}px) scale(${lerp(1, 0.96, pMove)})`;
+  // the three channels, one after another
+  const starts = [2.4, 3.3, 4.2];
+  [['email', 'l1', 120], ['li', 'l2', 310], ['ig', 'l3', 503]].forEach(([id, ln, y], i) => {
+    const c = out((t - starts[i] - 0.25) / 0.7);
+    show($(id), c * fade, 40, 0);
+    const d = clamp((t - starts[i]) / 0.5);
+    const path = $(ln); const x1 = 74 + 372 * 0.96 + 4, y1 = 330, x2 = 584;
+    path.setAttribute('d', `M${x1},${y1} C${x1 + 70},${y1} ${x2 - 70},${y} ${x2},${y}`);
+    const L = path.getTotalLength(); path.style.strokeDashoffset = 0;
+    path.style.strokeDasharray = d >= 1 ? '4 5' : `${L * d} ${L}`;
+    path.style.opacity = (d > 0 ? 1 : 0) * fade;
+  });
+};
+render(0);
+if (location.search.includes('play')) { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); })(); }
+</script></body></html>
