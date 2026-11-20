@@ -20,6 +20,7 @@ body{font-family:'Spectral',serif;background:var(--ink);color:var(--paper);overf
 .img-fade.img-in{opacity:1!important;transition:opacity .45s cubic-bezier(.22,1,.36,1)!important}
 
 /* ═══ ACCESSIBILITY ═══ */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Bigger tap areas for small links (footer, back links, Learn More, View All Work, lightbox Close): an invisible
    ::after reaches past the text so a fingertip lands on it. Nothing moves; at least 24px tall on phones. */
 .ft-links a,.ft-legal a,.ft-legal button,.post-back,.project-learn,.vi-link,.lb-close,.page-breadcrumb a{position:relative}
@@ -615,6 +616,16 @@ a.wk-client:hover .wk-pic img{transform:scale(1.03)}
   .wk-clients,.wk-films,.pj-list{grid-template-columns:1fr}
   .pj-pages{grid-template-columns:1fr 1fr}
 }
+
+/* ═══ LOOPING VIDEO PANEL ═══
+   A short looping animation on a page (Content, Strategy). main.js plays it while it's on screen, pauses it when it
+   leaves, never autoplays under reduced motion or calm display settings, and the button pauses it any time. */
+.loop-video{position:relative;max-width:960px;margin:2.75rem 0 0;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0F141B;border:1px solid rgba(183,194,204,0.14);box-shadow:0 30px 70px -20px rgba(2,4,8,0.55)}
+.loop-video video{display:block;width:100%;height:100%;object-fit:cover}
+.lv-toggle{position:absolute;right:1rem;bottom:1rem;z-index:2;font:600 0.75rem 'Sora',sans-serif;letter-spacing:0.02em;color:var(--paper);background:rgba(15,20,27,0.7);border:1px solid rgba(183,194,204,0.3);border-radius:7px;padding:0.55rem 0.95rem;cursor:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s}
+.lv-toggle:hover{background:rgba(15,20,27,0.88)}
+/* sits on the text column's left edge, like the heading above it; centered where the text is (phones) */
+@media(max-width:640px){.loop-video{margin-left:auto;margin-right:auto}}
 
 /* ═══ BLOG CARDS ═══
    Blog index, "More from the blog" on posts, and the Copy & Content page. Column breakpoints are set per page. */

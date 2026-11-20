@@ -96,6 +96,20 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
   }
 
+  // Looping video panels (.loop-video): play while on screen, pause off screen, never autoplay when the visitor
+  // asked for less motion; the button pauses or plays and remembers that choice for the panel.
+  document.querySelectorAll('.loop-video').forEach(function(fig){
+    var v=fig.querySelector('video'),b=fig.querySelector('.lv-toggle');if(!v||!b)return;
+    var calm=window.fcsCalm&&window.fcsCalm(),held=calm,seen=false;
+    function load(){if(!v.src&&v.getAttribute('data-src'))v.src=v.getAttribute('data-src');}
+    function label(){var p=v.paused;b.textContent=p?'Play':'Pause';b.setAttribute('aria-label',p?'Play the animation':'Pause the animation');}
+    function sync(){if(seen&&!held){load();v.play().catch(function(){});}else if(!v.paused)v.pause();label();}
+    b.addEventListener('click',function(){held=!v.paused;if(!held){load();v.play().catch(function(){});}else v.pause();});
+    v.addEventListener('play',label);v.addEventListener('pause',label);
+    new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync();},{threshold:0.35}).observe(fig);
+    label();
+  });
+
   // Films ([data-yt]): open in a player on the page. YouTube loads only when one is opened; the link
   // underneath still goes to YouTube if scripts are off.
   var ytBtns=document.querySelectorAll('[data-yt]');
