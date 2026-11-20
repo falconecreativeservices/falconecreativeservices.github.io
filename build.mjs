@@ -62,11 +62,14 @@ for (const file of files.filter(f => !f.endsWith('.html'))) {
     saved += src.length - out.code.length;
   } else {
     copyFileSync(file, dest);
+    // videos and their poster frames in /media/ get fingerprinted too, so a re-rendered video never shows stale
+    if (file.startsWith('media/')) stamp['/' + file] = fingerprint(readFileSync(file));
   }
 }
 
-// <link href="/style.css?v=26"> or <script src="/bulb/story-kit.js"> -> same path, ?v=<fingerprint>
-const versioned = html => html.replace(/\b(href|src)="(\/[^"?#]+\.(?:css|js))(?:\?[^"#]*)?"/g,
+// <link href="/style.css?v=26">, <script src="/bulb/story-kit.js">, <video data-src="/media/x.mp4" poster="/media/x.webp"> -> same path, ?v=<fingerprint>
+// (only files with a fingerprint: the site's CSS and JS, and everything in /media/)
+const versioned = html => html.replace(/\b(href|src|poster|data-src)="(\/[^"?#]+\.(?:css|js|mp4|webp))(?:\?[^"#]*)?"/g,
   (tag, attr, path) => stamp[path] ? `${attr}="${path}?v=${stamp[path]}"` : tag);
 
 for (const file of files.filter(f => f.endsWith('.html'))) {
