@@ -47,31 +47,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 
 /* ── CONTENT TYPE CARDS ── */
-.content-grid{
-  display:grid;grid-template-columns:1fr 1fr 1fr;
-  gap:1.5rem;margin-top:2rem;
-}
-.content-card{
-  border:1px solid var(--ink-08);border-radius:12px;
-  padding:2rem 1.75rem;background:var(--paper);
-  transition:transform .25s,box-shadow .25s;
-}
-.content-card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 32px rgba(15,20,27,0.08);
-}
-.content-card-icon{
-  font-family:'Sora',sans-serif;
-  font-size:1.4rem;color:var(--steel);
-  margin-bottom:1rem;font-weight:400;letter-spacing:0.02em}
-.content-card-title{
-  font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;
-  color:var(--ink);margin-bottom:0.5rem;
-}
-.content-card-desc{
-  font-family:'Spectral',serif;font-size:0.87rem;
-  color:#5A5A62;line-height:1.8;
-}
 
 /* ── BLOG CARDS ── */
 
@@ -103,14 +78,18 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .retainer-item::before{content:'—';color:var(--steel);font-size:0.7rem;flex-shrink:0}
 
 @media(max-width:1024px){
-  .content-grid{grid-template-columns:1fr 1fr}
   .retainer-includes{grid-template-columns:1fr}
   .blog-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .content-grid{grid-template-columns:1fr}
   .blog-grid{grid-template-columns:1fr}
 }
+/* what's available: a plain list, no icon cards */
+.ct-list{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem;margin-top:2.5rem;border-top:1px solid rgba(15,20,27,0.1)}
+.ct-row{padding:1.4rem 0;border-bottom:1px solid rgba(15,20,27,0.1)}
+.ct-name{font-family:'Sora',sans-serif;font-size:1rem;font-weight:600;color:var(--ink);margin:0 0 0.4rem}
+.ct-desc{font-family:'Spectral',serif;font-size:0.98rem;line-height:1.65;color:#4A4A52;margin:0}
+@media(max-width:768px){.ct-list{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
@@ -193,37 +172,13 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       <div class="eyebrow dark">What&rsquo;s Available</div>
       <h2 class="h-sec dark" style="margin-bottom:0.5rem">Built for every channel.</h2>
       <p class="body-lg dark" style="max-width:52ch;margin-bottom:0">Content that lives on your site, in your inbox, and across your feeds: consistent, on-brand, and actually useful.</p>
-      <div class="content-grid">
-        <div class="content-card">
-          <div class="content-card-icon">✍</div>
-          <div class="content-card-title">Blog &amp; Articles</div>
-          <p class="content-card-desc">Long-form content that builds authority and drives organic search. Industry insights, project recaps, and thought leadership, written to rank and to read.</p>
-        </div>
-        <div class="content-card">
-          <div class="content-card-icon">✉</div>
-          <div class="content-card-title">Email Campaigns</div>
-          <p class="content-card-desc">Newsletters, promotional sends, and drip sequences. Mailchimp setup, template design, and ongoing campaign management available.</p>
-        </div>
-        <div class="content-card">
-          <div class="content-card-icon">◈</div>
-          <div class="content-card-title">LinkedIn &amp; Social</div>
-          <p class="content-card-desc">Weekly posts, article series, and engagement copy written in your voice. Built for the platform, not recycled from a blog.</p>
-        </div>
-        <div class="content-card">
-          <div class="content-card-icon">◻</div>
-          <div class="content-card-title">Web Copy</div>
-          <p class="content-card-desc">Homepage, about, services, and landing page copy. Clear, conversion-focused writing that sounds like you, not a copywriting template.</p>
-        </div>
-        <div class="content-card">
-          <div class="content-card-icon">◱</div>
-          <div class="content-card-title">Print &amp; Collateral</div>
-          <p class="content-card-desc">Brochures, sell sheets, proposals, and event materials. Copy written to work alongside the design, not after the fact.</p>
-        </div>
-        <div class="content-card">
-          <div class="content-card-icon">◎</div>
-          <div class="content-card-title">Content Strategy</div>
-          <p class="content-card-desc">A content calendar, channel strategy, and editorial plan built around your goals. For clients who need a system, not just a piece.</p>
-        </div>
+      <div class="ct-list">
+        <div class="ct-row"><h3 class="ct-name">Blog &amp; Articles</h3><p class="ct-desc">Long-form content that builds authority and drives organic search. Industry insights, project recaps, and thought leadership, written to rank and to read.</p></div>
+        <div class="ct-row"><h3 class="ct-name">Email Campaigns</h3><p class="ct-desc">Newsletters, promotional sends, and drip sequences. Mailchimp setup, template design, and ongoing campaign management available.</p></div>
+        <div class="ct-row"><h3 class="ct-name">LinkedIn &amp; Social</h3><p class="ct-desc">Weekly posts, article series, and engagement copy written in your voice. Built for the platform, not recycled from a blog.</p></div>
+        <div class="ct-row"><h3 class="ct-name">Web Copy</h3><p class="ct-desc">Homepage, about, services, and landing page copy. Clear, conversion-focused writing that sounds like you, not a copywriting template.</p></div>
+        <div class="ct-row"><h3 class="ct-name">Print &amp; Collateral</h3><p class="ct-desc">Brochures, sell sheets, proposals, and event materials. Copy written to work alongside the design, not after the fact.</p></div>
+        <div class="ct-row"><h3 class="ct-name">Content Strategy</h3><p class="ct-desc">A content calendar, channel strategy, and editorial plan built around your goals. For clients who need a system, not just a piece.</p></div>
       </div>
     </div>
   </div>
