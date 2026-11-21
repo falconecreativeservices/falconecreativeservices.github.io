@@ -419,15 +419,15 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     var gap=Math.round(parseFloat(getComputedStyle(h1).fontSize)*0.45);
     var off=Math.max(0,Math.round(rule.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-gap));
     // One continuous motion, each step overlapping the last:
-    //   headline rises in -> the top two pieces of the screw base settle -> the bottom piece drops, slams down and
-    //   squashes -> its rebound is the force that fires the hairlines out (spring, slight overshoot) -> once the
+    //   headline rises in -> the top two pieces of the screw base settle -> the bottom piece drops, hits and
+    //   bounces -> the hit is the force that fires the hairlines out (spring, slight overshoot) -> once the
     //   lines are fully out, the whole divider drops to its place (spring landing), uncovering the intro.
     // The pieces live in the logo's own units, about 5x smaller on screen (45 units is about 9px).
-    var LAST=420, HIT=0.36, RELEASE=0.48;
+    var LAST=460, HIT=0.36, RELEASE=0.42;
     var T={lead:0,build:170,step:70,fallDur:880};
     T.last=T.build+2*T.step;                         // bottom piece starts dropping
     T.impact=T.last+Math.round(LAST*HIT);            // it hits
-    T.shoot=T.last+Math.round(LAST*RELEASE);         // its rebound pushes the lines out
+    T.shoot=T.last+Math.round(LAST*RELEASE);         // the hit pushes the lines out as it bounces
     T.lineDur=680;
     T.fall=T.shoot+Math.round(T.lineDur*0.9);        // the drop waits for the lines to fully extend and settle
     T.tail=T.fall+Math.round(T.fallDur*0.55);
@@ -439,12 +439,14 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
         // knocked down a hair by the bottom piece's impact
         p.animate([{transform:'none'},{transform:'translateY(9px)',offset:0.3},{transform:'none'}],{duration:240,delay:T.impact,easing:out,composite:'add'});
       } else {
-        p.style.transformOrigin='center bottom';
+        // falls, hits, bounces up a little, taps down once more and settles (no squash)
         p.animate([
-          {opacity:0,transform:'translateY(-80px) scale(1,1)',easing:'cubic-bezier(.5,0,1,.6)'},        // falls, speeding up
-          {opacity:1,transform:'translateY(0) scale(1.13,0.74)',offset:HIT,easing:'linear'},             // impact: squash
-          {transform:'translateY(0) scale(1.16,0.7)',offset:RELEASE,easing:'cubic-bezier(.3,.9,.4,1)'},  // peak squash
-          {transform:'translateY(0) scale(0.96,1.06)',offset:0.72,easing:out},                           // rebound: stretch
+          {opacity:0,transform:'translateY(-80px)',easing:'cubic-bezier(.5,0,1,.6)'},   // falls, speeding up
+          {opacity:1,transform:'translateY(0)',offset:HIT,easing:'cubic-bezier(.2,.7,.4,1)'},   // hits
+          {transform:'translateY(-9px)',offset:0.56,easing:'cubic-bezier(.6,0,.8,.4)'},          // bounces up, staying clear of the piece above
+          {transform:'translateY(0)',offset:0.74,easing:'cubic-bezier(.2,.7,.4,1)'},             // lands again
+          {transform:'translateY(-3px)',offset:0.84,easing:'cubic-bezier(.6,0,.8,.4)'},          // small tap
+          {opacity:1,transform:'translateY(0)',offset:0.92},
           {opacity:1,transform:'none'}
         ],{duration:LAST,delay:T.last,fill:'both'});
       }
