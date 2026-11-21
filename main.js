@@ -387,8 +387,8 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
   });
 })();
 
-/* Full-screen hero entrance: the headline comes in, the screw-base divider draws itself in just under it, then
-   slides down to its place and uncovers the intro text on the way (anything after the divider, like a project's
+/* Full-screen hero entrance: the headline comes in, the screw base builds just under it, its hairlines shoot out,
+   then it drops to its place and uncovers the intro text on the way (anything after the divider, like a project's
    facts, follows). Visitors who asked for less motion get the finished hero with no movement. */
 (function(){
   var hero=document.querySelector('.page-hero.full'); if(!hero) return;
@@ -403,20 +403,21 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
   lead.concat(mid,tail).forEach(function(el){el.style.opacity='0';});
   rule.style.opacity='0';
   var lines=rule.querySelectorAll('.sr-line'), pieces=rule.querySelectorAll('.sr-screw path');
-  var out='cubic-bezier(.22,1,.36,1)', glide='cubic-bezier(.65,0,.35,1)';
+  var out='cubic-bezier(.22,1,.36,1)', fall='cubic-bezier(.55,0,.2,1)';  // fall: picks up speed, then lands softly
   function go(){
     // how far above its place the divider starts: tucked just under the headline
     var gap=Math.round(parseFloat(getComputedStyle(h1).fontSize)*0.45);
     var off=Math.max(0,Math.round(rule.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-gap));
-    var T={lead:150,draw:750,slide:1750,slideDur:950,tail:2350};
-    lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:850,delay:T.lead+i*90,easing:out,fill:'both'});});
-    // the divider waits just under the headline, then glides down to its place
+    // headline right away and quick; the bulb's base builds piece by piece, the hairlines shoot out from it,
+    // then the whole divider drops to its place, uncovering the intro as it falls
+    var T={lead:0,build:300,shoot:820,fall:1220,fallDur:720,tail:1780};
+    lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.lead+i*70,easing:out,fill:'both'});});
     rule.style.opacity='';
-    rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.slideDur,delay:T.slide,easing:glide,fill:'both'});
-    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:850,delay:T.draw,easing:out,fill:'both'});});
-    [].forEach.call(pieces,function(p,i){p.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:550,delay:T.draw+200+i*120,easing:out,fill:'both'});});
-    mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:T.slideDur,delay:T.slide+60,easing:glide,fill:'both'});});
-    tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:650,delay:T.tail+i*90,easing:out,fill:'both'});});
+    [].forEach.call(pieces,function(p,i){p.animate([{opacity:0,transform:'translateY(-8px) scale(0.9)'},{opacity:1,transform:'none'}],{duration:380,delay:T.build+i*130,easing:out,fill:'both'});});
+    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:340,delay:T.shoot,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});});
+    rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.fallDur,delay:T.fall,easing:fall,fill:'both'});
+    mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:T.fallDur,delay:T.fall+40,easing:fall,fill:'both'});});
+    tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.tail+i*80,easing:out,fill:'both'});});
   }
   // measure after the fonts settle so the headline's height is final
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(go);});
