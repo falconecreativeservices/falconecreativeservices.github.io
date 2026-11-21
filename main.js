@@ -403,40 +403,55 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
   lead.concat(mid,tail).forEach(function(el){el.style.opacity='0';});
   rule.style.opacity='0';
   var lines=rule.querySelectorAll('.sr-line'), pieces=rule.querySelectorAll('.sr-screw path');
-  var out='cubic-bezier(.22,1,.36,1)', fall='cubic-bezier(.55,0,.2,1)';  // fall: picks up speed, then lands softly
+  // Motion tokens (shared rhythm): 'out' decelerates into place; springs come from real damped-spring physics so
+  // the burst and the landing settle naturally. Browsers without linear() easing get the 'out' curve instead.
+  var out='cubic-bezier(.22,1,.36,1)';
+  function spring(damping){ // 0..1 progress of a damped spring, sampled into a CSS linear() curve
+    if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timing-function','linear(0, 1)'))) return out;
+    var w=2*Math.PI, z=damping, wd=w*Math.sqrt(1-z*z), end=1, pts=[];
+    for(var t=0;t<6;t+=0.01){var x=1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t));if(Math.abs(1-x)>0.002)end=t;}
+    for(var k=0;k<=48;k++){var tt=end*k/48;pts.push((1-Math.exp(-z*w*tt)*(Math.cos(wd*tt)+(z*w/wd)*Math.sin(wd*tt))).toFixed(4));}
+    pts[pts.length-1]='1'; return 'linear('+pts.join(',')+')';
+  }
+  var burst=spring(0.62), land=spring(0.78);
   function go(){
     // how far above its place the divider starts: tucked just under the headline
     var gap=Math.round(parseFloat(getComputedStyle(h1).fontSize)*0.45);
     var off=Math.max(0,Math.round(rule.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-gap));
-    // no pauses between steps: each one starts as the last lands. The bottom piece slams in, squashes and springs
-    // back; the impact jolts the pieces above it and fires the hairlines out (they overshoot, then snap to length);
-    // the fall starts as they settle. (The pieces live in the logo's own units, about 5x smaller on screen, so
-    // a 45-unit drop moves about 9 screen pixels.)
-    var STEP=90, PIECE=320, LAST=360, HIT=0.62;
-    var T={lead:0,build:220,fallDur:720};
-    T.impact=T.build+2*STEP+Math.round(LAST*HIT);   // the moment the bottom piece hits
-    T.shoot=T.impact; T.fall=T.shoot+300; T.tail=T.fall+T.fallDur-180;
-    lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.lead+i*70,easing:out,fill:'both'});});
+    // One continuous motion, each step overlapping the last:
+    //   headline rises in -> the top two pieces of the screw base settle -> the bottom piece drops, slams down and
+    //   squashes -> its rebound is the force that fires the hairlines out (spring, slight overshoot) -> while the
+    //   lines are still stretching the whole divider drops to its place (spring landing), uncovering the intro.
+    // The pieces live in the logo's own units, about 5x smaller on screen (45 units is about 9px).
+    var LAST=420, HIT=0.36, RELEASE=0.48;
+    var T={lead:0,build:170,step:70,fallDur:820};
+    T.last=T.build+2*T.step;                         // bottom piece starts dropping
+    T.impact=T.last+Math.round(LAST*HIT);            // it hits
+    T.shoot=T.last+Math.round(LAST*RELEASE);         // its rebound pushes the lines out
+    T.fall=T.shoot+230;                              // the drop begins mid-burst
+    T.tail=T.fall+Math.round(T.fallDur*0.55);
+    lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:520,delay:T.lead+i*50,easing:out,fill:'both'});});
     rule.style.opacity='';
     [].forEach.call(pieces,function(p,i){
       if(i<pieces.length-1){
-        p.animate([{opacity:0,transform:'translateY(-45px) scale(0.92)'},{opacity:1,transform:'none'}],{duration:PIECE,delay:T.build+i*STEP,easing:out,fill:'both'});
-        // jolted by the bottom piece's impact
-        p.animate([{transform:'none'},{transform:'translateY(9px)',offset:0.35},{transform:'none'}],{duration:220,delay:T.impact,easing:'ease-out',composite:'add'});
+        p.animate([{opacity:0,transform:'translateY(-45px)'},{opacity:1,transform:'none'}],{duration:300,delay:T.build+i*T.step,easing:out,fill:'both'});
+        // knocked down a hair by the bottom piece's impact
+        p.animate([{transform:'none'},{transform:'translateY(9px)',offset:0.3},{transform:'none'}],{duration:240,delay:T.impact,easing:out,composite:'add'});
       } else {
         p.style.transformOrigin='center bottom';
         p.animate([
-          {opacity:0,transform:'translateY(-80px) scale(1,1)',easing:'cubic-bezier(.55,0,1,.45)'},
-          {opacity:1,transform:'translateY(0) scale(1.14,0.72)',offset:HIT,easing:'cubic-bezier(.2,.8,.3,1)'},
-          {transform:'translateY(0) scale(0.96,1.06)',offset:0.82},
+          {opacity:0,transform:'translateY(-80px) scale(1,1)',easing:'cubic-bezier(.5,0,1,.6)'},        // falls, speeding up
+          {opacity:1,transform:'translateY(0) scale(1.13,0.74)',offset:HIT,easing:'linear'},             // impact: squash
+          {transform:'translateY(0) scale(1.16,0.7)',offset:RELEASE,easing:'cubic-bezier(.3,.9,.4,1)'},  // peak squash
+          {transform:'translateY(0) scale(0.96,1.06)',offset:0.72,easing:out},                           // rebound: stretch
           {opacity:1,transform:'none'}
-        ],{duration:LAST,delay:T.build+2*STEP,fill:'both'});
+        ],{duration:LAST,delay:T.last,fill:'both'});
       }
     });
-    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)',easing:'cubic-bezier(.12,.9,.3,1)'},{transform:'scaleX(1.07)',offset:0.62,easing:'ease-in-out'},{transform:'scaleX(1)'}],{duration:440,delay:T.shoot,fill:'both'});});
-    rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.fallDur,delay:T.fall,easing:fall,fill:'both'});
-    mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:T.fallDur,delay:T.fall+40,easing:fall,fill:'both'});});
-    tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.tail+i*80,easing:out,fill:'both'});});
+    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:620,delay:T.shoot,easing:burst,fill:'both'});});
+    rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.fallDur,delay:T.fall,easing:land,fill:'both'});
+    mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:Math.round(T.fallDur*0.8),delay:T.fall+40,easing:out,fill:'both'});});
+    tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:T.tail+i*50,easing:out,fill:'both'});});
   }
   // measure after the fonts settle so the headline's height is final
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(go);});
