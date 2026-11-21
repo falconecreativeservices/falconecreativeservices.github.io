@@ -119,34 +119,11 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   color:var(--steel);margin-bottom:0.6rem;font-weight:500}
 .tool-group .platform-badges{margin-top:0}
 
-.work-tag-row{
-  font-family:'Sora',sans-serif;font-size:0.62rem;
-  letter-spacing:0.1em;text-transform:uppercase;
-  color:#58697B;margin-bottom:1.5rem;font-weight:500}
-.work-island-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;
-  margin-top:2rem;
-}
 @media(max-width:1024px){
   .offering{grid-template-columns:1fr;gap:1.5rem}
   .consult-callout{grid-template-columns:1fr}
   .tools-grid{grid-template-columns:1fr}
-  .work-island-grid{grid-template-columns:1fr}
 }
-.work-island{
-  background:#fff;
-  border:1px solid rgba(15,20,27,0.08);
-  border-radius:10px;
-  padding:1.5rem 1.75rem;
-  box-shadow:0 2px 12px rgba(15,20,27,0.05);
-  font-family:'Spectral',serif;
-  font-size:0.97rem;line-height:1.65;
-  color:var(--navy);
-  display:flex;align-items:flex-start;gap:0.75rem;
-  transition:box-shadow .2s,transform .2s;
-}
-.work-island:hover{box-shadow:0 4px 20px rgba(15,20,27,0.09);transform:translateY(-1px)}
-.work-island-dash{color:var(--steel);flex-shrink:0;margin-top:0.05em}
 
 /* Backgrounds alternate paper, navy, paper, navy below the hero: the parts that sit on each */
 #tools .tool-group-label{color:#58697B}
@@ -154,7 +131,12 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 #fit .consult-callout{background:#fff;border-color:rgba(15,20,27,0.08);box-shadow:0 2px 16px rgba(15,20,27,0.05)}
 #fit .consult-q{color:var(--ink)}
 #fit .consult-a{color:#4A4A52}
-#strategy-work .work-tag-row{color:var(--steel)}
+/* Systems & Strategy: a sample of past work in three short lists, no boxes */
+.sys-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 3rem;max-width:1100px;margin:3rem auto 0}
+.sys-col h3{font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--platinum);padding-bottom:0.9rem;border-bottom:1px solid rgba(183,194,204,0.28);margin:0}
+.sys-col ul{list-style:none;margin:0;padding:0}
+.sys-col li{font-family:'Spectral',serif;font-size:1rem;line-height:1.55;color:var(--paper-86);padding:0.85rem 0;border-bottom:1px solid rgba(183,194,204,0.1)}
+@media(max-width:900px){.sys-cols{grid-template-columns:1fr;gap:2.5rem;max-width:560px}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K21Y2BPWPS"></script>
@@ -408,21 +390,12 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   <div class="with-rail" style="position:relative">
     <div class="rail"><span class="rail-label" aria-hidden="true">Work</span></div>
     <div class="rail-content" style="padding-bottom:3.5rem">
-      <div class="eyebrow" style="margin-bottom:0.75rem">Systems &amp; Strategy</div>
-      <div class="work-tag-row">CRM &middot; EMAIL &middot; WEB &middot; SOCIAL &middot; ADMIN &middot; CONSULTING &middot; OPERATIONS</div>
-      <p class="body-lg" style="max-width:56ch;margin-bottom:0">A sample of strategy and systems work done for clients across industries:</p>
-      <div class="work-island-grid">
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Business email setup and platform migration</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Website rebuilds and platform transitions</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Invoicing and project management software implementation</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>CRM builds: pipelines, proposals, contracts, and automations</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Email marketing setup: audience configuration, branded templates, campaign management</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Email launch sequences for product and book releases</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>DNS migrations and domain transfers</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Social content strategy and ghostwriting</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Monthly operations and business consulting</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Print collateral: business cards, brochures, pricing sheets</div>
-        <div class="work-island"><span class="work-island-dash" aria-hidden="true">&mdash;</span>Business proposals and internal documentation</div>
+      <div class="eyebrow">Systems &amp; Strategy</div>
+      <h2 class="h-sec" style="margin-bottom:0">A sample of the work.</h2>
+      <div class="sys-cols">
+        <div class="sys-col"><h3>Getting set up</h3><ul><li>Business email setup and platform migration</li><li>DNS migrations and domain transfers</li><li>Website rebuilds and platform transitions</li><li>Invoicing and project management software</li></ul></div>
+        <div class="sys-col"><h3>Building the systems</h3><ul><li>CRM pipelines, proposals, contracts and automations</li><li>Email marketing: audiences, templates and campaigns</li><li>Email launch sequences for products and books</li></ul></div>
+        <div class="sys-col"><h3>Keeping it running</h3><ul><li>Monthly operations and business consulting</li><li>Social content strategy and ghostwriting</li><li>Print collateral: cards, brochures, pricing sheets</li><li>Proposals and internal documentation</li></ul></div>
       </div>
     </div>
   </div>
