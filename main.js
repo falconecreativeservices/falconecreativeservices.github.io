@@ -408,18 +408,32 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     // how far above its place the divider starts: tucked just under the headline
     var gap=Math.round(parseFloat(getComputedStyle(h1).fontSize)*0.45);
     var off=Math.max(0,Math.round(rule.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-gap));
-    // headline right away and quick; the bulb's base builds piece by piece, the hairlines shoot out from it,
-    // then the whole divider drops to its place, uncovering the intro as it falls
-    // no pauses between steps: each one starts as the last lands. The hairlines fire on the bottom piece's impact,
-    // and the fall starts as they finish stretching out.
-    var STEP=90, PIECE=320;
+    // no pauses between steps: each one starts as the last lands. The bottom piece slams in, squashes and springs
+    // back; the impact jolts the pieces above it and fires the hairlines out (they overshoot, then snap to length);
+    // the fall starts as they settle. (The pieces live in the logo's own units, about 5x smaller on screen, so
+    // a 45-unit drop moves about 9 screen pixels.)
+    var STEP=90, PIECE=320, LAST=360, HIT=0.62;
     var T={lead:0,build:220,fallDur:720};
-    T.shoot=T.build+2*STEP+Math.round(PIECE*0.55);   // the moment the bottom piece hits
-    T.fall=T.shoot+260; T.tail=T.fall+T.fallDur-180;
+    T.impact=T.build+2*STEP+Math.round(LAST*HIT);   // the moment the bottom piece hits
+    T.shoot=T.impact; T.fall=T.shoot+300; T.tail=T.fall+T.fallDur-180;
     lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.lead+i*70,easing:out,fill:'both'});});
     rule.style.opacity='';
-    [].forEach.call(pieces,function(p,i){p.animate([{opacity:0,transform:'translateY(-8px) scale(0.9)'},{opacity:1,transform:'none'}],{duration:PIECE,delay:T.build+i*STEP,easing:out,fill:'both'});});
-    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,delay:T.shoot,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});});
+    [].forEach.call(pieces,function(p,i){
+      if(i<pieces.length-1){
+        p.animate([{opacity:0,transform:'translateY(-45px) scale(0.92)'},{opacity:1,transform:'none'}],{duration:PIECE,delay:T.build+i*STEP,easing:out,fill:'both'});
+        // jolted by the bottom piece's impact
+        p.animate([{transform:'none'},{transform:'translateY(9px)',offset:0.35},{transform:'none'}],{duration:220,delay:T.impact,easing:'ease-out',composite:'add'});
+      } else {
+        p.style.transformOrigin='center bottom';
+        p.animate([
+          {opacity:0,transform:'translateY(-80px) scale(1,1)',easing:'cubic-bezier(.55,0,1,.45)'},
+          {opacity:1,transform:'translateY(0) scale(1.14,0.72)',offset:HIT,easing:'cubic-bezier(.2,.8,.3,1)'},
+          {transform:'translateY(0) scale(0.96,1.06)',offset:0.82},
+          {opacity:1,transform:'none'}
+        ],{duration:LAST,delay:T.build+2*STEP,fill:'both'});
+      }
+    });
+    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)',easing:'cubic-bezier(.12,.9,.3,1)'},{transform:'scaleX(1.07)',offset:0.62,easing:'ease-in-out'},{transform:'scaleX(1)'}],{duration:440,delay:T.shoot,fill:'both'});});
     rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.fallDur,delay:T.fall,easing:fall,fill:'both'});
     mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:T.fallDur,delay:T.fall+40,easing:fall,fill:'both'});});
     tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.tail+i*80,easing:out,fill:'both'});});
