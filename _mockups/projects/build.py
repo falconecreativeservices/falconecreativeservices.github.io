@@ -135,20 +135,20 @@ PROJECTS = [
   dict(
     slug='tata-howard', name='Tata &amp; Howard', tags='Video',
     title='Tata &amp; Howard · Work · Falcone Creative Services',
-    desc='A multi-day corporate interview shoot for Tata & Howard: 13 executive interviews across two locations, cut into individual pieces and a company overview.',
+    desc='A multi-day corporate interview shoot for Tata & Howard, made with Parthena Design: 13 executive interviews across two locations, cut into a company overview, a recruitment video and social cut-downs.',
     hero='/Images/Tata and Howard Still.webp', hero_pos='center 30%',
-    sub='Thirteen executive interviews across two locations, cut into individual pieces and one company overview.',
-    facts=[('Client', 'Tata &amp; Howard'), ('Shoot', 'Multi-day, two locations'), ('Delivered', 'Individual cuts and an overview')],
+    sub='Thirteen executive interviews across two locations, cut into a company overview, a recruitment video and social cut-downs.',
+    facts=[('Client', 'Tata &amp; Howard'), ('Made with', 'Parthena Design'), ('Delivered', 'Overview, recruitment video, social cuts')],
     ask_h='Put their leaders on camera.',
     ask=['Tata &amp; Howard wanted their executives to speak for the company in their own words.',
-         'Over several days and two locations, I filmed 13 executive interviews. Each one became its own piece, and together they became a corporate overview the whole organization could use.'],
-    made_h='Thirteen interviews, one overview.',
+         'Working with Parthena Design, I filmed 13 executive interviews over several days and two locations. From that footage came a corporate overview the whole organization could use, a recruitment video, and a set of social cut-downs.'],
+    made_h='Thirteen interviews, cut three ways.',
     made=[
       film('WiU7Tc0YZo0', 'Tata &amp; Howard company overview', '/Images/Tata and Howard Still.webp', 'Tata &amp; Howard executive interview', 3200, 1670),
       '<p class="pj-cap">The company overview, built from the interviews.</p>',
     ],
     quote=None, story=None,
-    card=('/Images/Tata and Howard Still Card.webp', 1600, 835, 'Thirteen executive interviews, one company overview.'),
+    card=('/Images/Tata and Howard Still Card.webp', 1600, 835, 'Thirteen executive interviews, cut for the company, recruiting and social.'),
   ),
 ]
 
