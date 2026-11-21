@@ -109,7 +109,10 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .vid-island.flip{grid-template-columns:1fr 1.3fr}
 .vid-island.flip .vi-video{order:2}
 .vid-island.flip .vi-info{order:1}
-.vi-video iframe{width:100%;aspect-ratio:16/9;border:none;display:block;background:#0F141B}
+.vi-video{background:#0F141B}
+/* films show a still with a Play button and open in the site's pop-up player; YouTube loads only when one is opened */
+.vi-shot{height:100%;border-radius:0;box-shadow:none!important}
+.vi-shot img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
 .vi-info{padding:2.5rem;display:flex;flex-direction:column;justify-content:center}
 .vi-type{
   font-family:'Sora',sans-serif;font-size:0.62rem;
@@ -142,7 +145,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .vi-text-quad .vi-link{color:var(--platinum)}
 .vi-quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.75rem 2.5rem 2.5rem}
 .vi-quad-video{background:#0F141B;overflow:hidden;border-radius:8px;border:1px solid rgba(183,194,204,0.12)}
-.vi-quad-video iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+
 @media(max-width:640px){
   .vi-text-quad{padding:1.75rem 1.5rem 0}
   .vi-quad-grid{grid-template-columns:1fr;gap:0.75rem;padding:1.25rem 1.5rem 1.5rem}
@@ -287,7 +290,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 
       <!-- Island 1: Tata & Howard -->
       <div class="vid-island">
-        <div class="vi-video"><iframe title="Tata &amp; Howard interview video" src="https://www.youtube-nocookie.com/embed/WiU7Tc0YZo0?controls=1&rel=0" allowfullscreen></iframe></div>
+        <div class="vi-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/WiU7Tc0YZo0" data-yt="WiU7Tc0YZo0" data-title="Tata &amp; Howard interview video" target="_blank" rel="noopener noreferrer"><img src="/Images/Tata and Howard Still.webp" alt="Tata &amp; Howard interview video" loading="lazy" width="3200" height="1670"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
         <div class="vi-info">
           <div class="vi-type">Corporate &middot; Interview</div>
           <div class="vi-client">Tata &amp; Howard</div>
@@ -298,7 +301,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 
       <!-- Island 2: DIENES Commercial -->
       <div class="vid-island flip">
-        <div class="vi-video"><iframe title="DIENES commercial" src="https://www.youtube-nocookie.com/embed/8ma3nnIGgzQ?controls=1&rel=0" allowfullscreen></iframe></div>
+        <div class="vi-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/8ma3nnIGgzQ" data-yt="8ma3nnIGgzQ" data-title="DIENES commercial" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/8ma3nnIGgzQ/maxresdefault.jpg" alt="DIENES commercial" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
         <div class="vi-info">
           <div class="vi-type">Commercial</div>
           <div class="vi-client">DIENES</div>
@@ -309,7 +312,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 
       <!-- Island 3: DIENES Quickset Dual Station -->
       <div class="vid-island">
-        <div class="vi-video"><iframe title="DIENES Quickset Dual Station walkthrough" src="https://www.youtube-nocookie.com/embed/fuL45Fk6Boc?controls=1&rel=0" allowfullscreen></iframe></div>
+        <div class="vi-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/fuL45Fk6Boc" data-yt="fuL45Fk6Boc" data-title="DIENES Quickset Dual Station walkthrough" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/fuL45Fk6Boc/maxresdefault.jpg" alt="DIENES Quickset Dual Station walkthrough" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
         <div class="vi-info">
           <div class="vi-type">Commercial &middot; Machine Walkthrough</div>
           <div class="vi-client">DIENES: Quickset Dual Station</div>
@@ -320,7 +323,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 
       <!-- Island 4: HBZ Media Relaunch -->
       <div class="vid-island flip">
-        <div class="vi-video"><iframe title="HBZ Media relaunch video" src="https://www.youtube-nocookie.com/embed/AfR3GpKjJlk?controls=1&rel=0" allowfullscreen></iframe></div>
+        <div class="vi-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/AfR3GpKjJlk" data-yt="AfR3GpKjJlk" data-title="HBZ Media relaunch video" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/AfR3GpKjJlk/maxresdefault.jpg" alt="HBZ Media relaunch video" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
         <div class="vi-info">
           <div class="vi-type">Brand &middot; Relaunch</div>
           <div class="vi-client">HBZ Media</div>
@@ -338,10 +341,10 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
           <a href="/work/" class="vi-link">View All Work</a>
         </div>
         <div class="vi-quad-grid">
-        <div class="vi-quad-video"><iframe title="Matec fan blade immersion tank video" src="https://www.youtube-nocookie.com/embed/QxO50go38v4?controls=1&rel=0" allowfullscreen></iframe></div>
-        <div class="vi-quad-video"><iframe title="Matec R&amp;D tank video" src="https://www.youtube-nocookie.com/embed/hFuJOdrLAL8?controls=1&rel=0" allowfullscreen></iframe></div>
-        <div class="vi-quad-video"><iframe title="Matec immersion tank video" src="https://www.youtube-nocookie.com/embed/Ci3Z83rq-Zs?controls=1&rel=0" allowfullscreen></iframe></div>
-        <div class="vi-quad-video"><iframe title="Matec dual billet immersion tank video" src="https://www.youtube-nocookie.com/embed/e0LgeJDrFnw?controls=1&rel=0" allowfullscreen></iframe></div>
+        <div class="vi-quad-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/QxO50go38v4" data-yt="QxO50go38v4" data-title="Matec fan blade immersion tank video" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/QxO50go38v4/maxresdefault.jpg" alt="Matec fan blade immersion tank video" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
+        <div class="vi-quad-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/hFuJOdrLAL8" data-yt="hFuJOdrLAL8" data-title="Matec R&amp;D tank video" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/hFuJOdrLAL8/maxresdefault.jpg" alt="Matec R&amp;D tank video" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
+        <div class="vi-quad-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/Ci3Z83rq-Zs" data-yt="Ci3Z83rq-Zs" data-title="Matec immersion tank video" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/Ci3Z83rq-Zs/maxresdefault.jpg" alt="Matec immersion tank video" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
+        <div class="vi-quad-video"><a class="pj-shot pj-video vi-shot" href="https://youtu.be/e0LgeJDrFnw" data-yt="e0LgeJDrFnw" data-title="Matec dual billet immersion tank video" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/e0LgeJDrFnw/maxresdefault.jpg" alt="Matec dual billet immersion tank video" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a></div>
         </div>
       </div>
 

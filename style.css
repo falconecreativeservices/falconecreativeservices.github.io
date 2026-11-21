@@ -376,7 +376,7 @@ footer{background:#0A0F17;padding:2rem var(--g);display:grid;grid-template-colum
   .vpath-desc{max-height:none;opacity:1;margin-top:0.75rem}.vpath-play{opacity:1;transform:none}
   .project{grid-template-columns:1fr}.project.flip .project-info{order:0}
   .design-grid{grid-template-columns:1fr 1fr}
-  #testimonials{grid-template-columns:1fr}.t-rail{display:none}.t-inner{padding:3.5rem 1.75rem 4rem}
+  #testimonials{grid-template-columns:1fr}.t-rail{display:none}.t-inner{padding:var(--hs) 1.75rem var(--hb)}
   .testimonial-card{display:flex;flex-direction:column;height:auto}.tc-photo{flex-shrink:0;height:200px;position:relative}
   .news-grid{grid-template-columns:1fr 1fr}
   .video-paths{padding:0 1.75rem var(--g)}
@@ -539,8 +539,6 @@ html.a11y-calm .hero-tag,html.a11y-calm #hero h1,html.a11y-calm .hero-sub,html.a
 .pj-pages.two{grid-template-columns:1fr 1fr}
 .pj-pages .pj-shot{box-shadow:0 20px 50px rgba(0,0,0,0.4)}
 .pj-pages .pj-video img{aspect-ratio:16/9;object-fit:cover}
-/* YouTube's fallback thumbnail is letterboxed; zoom it just past the bars */
-:is(.pj-video,.wk-film) img[src*="sddefault"]{transform:scale(1.1)}
 /* a video still that plays the film in a player on the page (main.js, [data-yt]) */
 .pj-video{position:relative}
 .pj-video img{transition:filter .4s}
@@ -633,7 +631,7 @@ a.wk-client:hover .wk-pic img{transform:scale(1.03)}
    to the heading and the intro line gets more air. --hc is the header-to-content margin: the last header line's
    leading already adds a few px under the text, so the margin is that much shorter to land on --hs. */
 :root{--hs:4.5rem;--hc-h:calc(var(--hs) - 6px);--hc-i:calc(var(--hs) - 7px);--hb:calc(var(--hs) + 3px)}
-@media(max-width:1024px){:root{--hs:3.5rem}}
+@media(max-width:1024px){:root{--hs:3.5rem;--hc-h:calc(var(--hs) - 3px)}}
 section:not(.page-hero) .eyebrow:has(+ :is(.h-sec,.h-disp,.ch-title,.sect-title)){margin-bottom:1.15rem!important}
 section:not(.page-hero) :is(.h-sec,.h-disp,.ch-title,.sect-title):has(+ :is(p,.body-lg)){margin-bottom:1.6rem!important}
 @media(max-width:640px){

@@ -147,7 +147,7 @@ PROJECTS = [
     made=[
       '<div class="pj-pages two">'
         + film('WiU7Tc0YZo0', 'Tata &amp; Howard company overview', '/Images/Tata and Howard Still.webp', 'Tata &amp; Howard company overview', 3200, 1670)
-        + film('nwOCA_PJQw0', 'Tata &amp; Howard recruitment video', 'https://img.youtube.com/vi/nwOCA_PJQw0/sddefault.jpg', 'Tata &amp; Howard recruitment video', 640, 480)
+        + film('nwOCA_PJQw0', 'Tata &amp; Howard recruitment video', '/Images/Tata and Howard Recruitment Still.webp', 'Tata &amp; Howard recruitment video', 1920, 1080)
         + '</div><p class="pj-cap">The company overview and the recruitment video, both built from the interviews.</p>',
     ],
     quote=None, story=None,
