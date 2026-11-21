@@ -114,7 +114,11 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   filter:grayscale(20%);transition:filter .4s,transform .4s;
 }
 .project-card:hover .project-card-img img{filter:none;transform:scale(1.03)}
-.project-card-img iframe{width:100%;height:100%;border:none;display:block}
+/* each site shows its homepage still; Play opens the scroll-through in the site's pop-up player (YouTube loads only then) */
+.wc-shot{height:100%;border-radius:0;box-shadow:none!important}
+/* the button sits in the corner so it doesn't cover the site's own headline */
+.wc-shot .pj-play{left:auto;top:auto;right:1rem;bottom:1rem;transform:none}
+@media(max-width:640px){.wc-shot .pj-play{right:0.6rem;bottom:0.6rem;padding:0.4rem 0.75rem;font-size:0.62rem;gap:0.4rem}.wc-shot .pj-play svg{width:9px;height:9px}}
 .project-card-info{
   padding:2.25rem;background:#fff;
   display:flex;flex-direction:column;justify-content:center;
@@ -268,7 +272,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       <h2 class="h-sec" style="margin-bottom:2.5rem">Recent web work.</h2>
       <div class="project-card">
         <div class="project-card-img">
-          <iframe src="https://www.youtube-nocookie.com/embed/ukTQGYn_d5U?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=ukTQGYn_d5U" allow="autoplay; encrypted-media" allowfullscreen title="Don Ruperto Cigars website scroll"></iframe>
+          <a class="pj-shot pj-video wc-shot" href="https://youtu.be/ukTQGYn_d5U" data-yt="ukTQGYn_d5U" data-title="Don Ruperto Cigars website walkthrough" target="_blank" rel="noopener noreferrer"><img src="/Images/Don Ruperto Homepage.webp" alt="Don Ruperto Cigars website" loading="lazy" width="4164" height="2206"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a>
         </div>
         <div class="project-card-info">
           <div class="project-card-type">WordPress &middot; Elementor Pro &middot; Full Build</div>
@@ -278,7 +282,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       </div>
       <div class="project-card flip">
         <div class="project-card-img">
-          <iframe src="https://www.youtube-nocookie.com/embed/6h6BxgHyENM?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=6h6BxgHyENM" allow="autoplay; encrypted-media" allowfullscreen title="HBZ Media website scroll"></iframe>
+          <a class="pj-shot pj-video wc-shot" href="https://youtu.be/6h6BxgHyENM" data-yt="6h6BxgHyENM" data-title="HBZ Media website walkthrough" target="_blank" rel="noopener noreferrer"><img src="/Images/HBZ Media Website.webp" alt="HBZ Media website" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a>
         </div>
         <div class="project-card-info">
           <div class="project-card-type">Wix &middot; Full Build</div>
@@ -288,7 +292,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       </div>
       <div class="project-card">
         <div class="project-card-img">
-          <iframe src="https://www.youtube-nocookie.com/embed/4U0V5bbmgIA?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=4U0V5bbmgIA" allow="autoplay; encrypted-media" allowfullscreen title="Jennings Canine Consulting website scroll"></iframe>
+          <a class="pj-shot pj-video wc-shot" href="https://youtu.be/4U0V5bbmgIA" data-yt="4U0V5bbmgIA" data-title="Jennings Canine Consulting website walkthrough" target="_blank" rel="noopener noreferrer"><img src="/Images/Jennings Hero.webp" alt="Jennings Canine Consulting website" loading="lazy" width="4080" height="2432"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a>
         </div>
         <div class="project-card-info">
           <div class="project-card-type">WordPress &middot; Elementor &middot; Full Build</div>
@@ -298,7 +302,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       </div>
       <div class="project-card flip">
         <div class="project-card-img">
-          <iframe src="https://www.youtube-nocookie.com/embed/MEyVo2l9mAA?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=MEyVo2l9mAA" allow="autoplay; encrypted-media" allowfullscreen title="Chris McLernon website scroll"></iframe>
+          <a class="pj-shot pj-video wc-shot" href="https://youtu.be/MEyVo2l9mAA" data-yt="MEyVo2l9mAA" data-title="Chris McLernon website walkthrough" target="_blank" rel="noopener noreferrer"><img src="/Images/Chris McLernon Website.webp" alt="Chris McLernon website" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a>
         </div>
         <div class="project-card-info">
           <div class="project-card-type">Squarespace &middot; Full Build</div>
@@ -308,7 +312,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
       </div>
       <div class="project-card">
         <div class="project-card-img">
-          <iframe src="https://www.youtube-nocookie.com/embed/fTTW5r078hU?controls=0&rel=0&autoplay=1&enablejsapi=1&mute=1&loop=1&playlist=fTTW5r078hU" allow="autoplay; encrypted-media" allowfullscreen title="Olympic Wine and Liquors website scroll"></iframe>
+          <a class="pj-shot pj-video wc-shot" href="https://youtu.be/fTTW5r078hU" data-yt="fTTW5r078hU" data-title="Olympic Wine &amp; Liquors website walkthrough" target="_blank" rel="noopener noreferrer"><img src="/Images/Olympic Wine Website.webp" alt="Olympic Wine &amp; Liquors website" loading="lazy" width="1280" height="720"><span class="pj-play"><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1 14,8 3,15"/></svg>Play</span></a>
         </div>
         <div class="project-card-info">
           <div class="project-card-type">GoDaddy &middot; Full Build</div>
