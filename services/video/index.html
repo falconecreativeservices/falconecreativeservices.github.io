@@ -130,30 +130,28 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 }
 .vi-link:hover{background-size:100% 1px}
 
-/* Matec double island — 2x2 grid */
+/* Matec: one navy card, the text on top and the four films in a container underneath */
 .vid-island-double{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:2px;background:rgba(15,20,27,0.08);
-  border-radius:16px;overflow:hidden;margin-bottom:2rem;
+  background:var(--navy);border-radius:16px;overflow:hidden;margin-bottom:2rem;
   box-shadow:0 2px 16px rgba(15,20,27,0.06);
 }
-.vi-text-quad{
-  grid-column:1/-1;
-  background:var(--navy);padding:2.5rem;
-  display:flex;flex-direction:column;justify-content:center;
-}
+.vi-text-quad{padding:2.5rem 2.5rem 0}
 .vi-text-quad .vi-type{color:var(--steel)}
 .vi-text-quad .vi-client{color:var(--paper)}
 .vi-text-quad .vi-desc{color:rgba(239,241,244,0.72)}
 .vi-text-quad .vi-link{color:var(--platinum)}
-.vi-quad-video{background:#0F141B;overflow:hidden}
+.vi-quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.75rem 2.5rem 2.5rem}
+.vi-quad-video{background:#0F141B;overflow:hidden;border-radius:8px;border:1px solid rgba(183,194,204,0.12)}
 .vi-quad-video iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+@media(max-width:640px){
+  .vi-text-quad{padding:1.75rem 1.5rem 0}
+  .vi-quad-grid{grid-template-columns:1fr;gap:0.75rem;padding:1.25rem 1.5rem 1.5rem}
+}
 
 @media(max-width:1024px){
   .reel-grid{grid-template-columns:1fr}
   .vid-island,.vid-island.flip{grid-template-columns:1fr}
   .vid-island.flip .vi-video,.vid-island.flip .vi-info{order:0}
-  .vid-island-double{grid-template-columns:1fr}
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -331,7 +329,7 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
         </div>
       </div>
 
-      <!-- Double Island: Matec (text across the top, then the four videos 2x2) -->
+      <!-- Matec: text on top, the four films in a container underneath -->
       <div class="vid-island-double">
         <div class="vi-text-quad">
           <div class="vi-type">Industrial &middot; Product</div>
@@ -339,10 +337,12 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
           <p class="vi-desc">Four-part industrial video series documenting Matec&rsquo;s precision equipment line: fan blade development, R&amp;D tank testing, immersion systems, and dual billet immersion tanks. Complex engineering made visually compelling for technical and executive audiences alike.</p>
           <a href="/work/" class="vi-link">View All Work</a>
         </div>
+        <div class="vi-quad-grid">
         <div class="vi-quad-video"><iframe title="Matec fan blade immersion tank video" src="https://www.youtube-nocookie.com/embed/QxO50go38v4?controls=1&rel=0" allowfullscreen></iframe></div>
         <div class="vi-quad-video"><iframe title="Matec R&amp;D tank video" src="https://www.youtube-nocookie.com/embed/hFuJOdrLAL8?controls=1&rel=0" allowfullscreen></iframe></div>
         <div class="vi-quad-video"><iframe title="Matec immersion tank video" src="https://www.youtube-nocookie.com/embed/Ci3Z83rq-Zs?controls=1&rel=0" allowfullscreen></iframe></div>
         <div class="vi-quad-video"><iframe title="Matec dual billet immersion tank video" src="https://www.youtube-nocookie.com/embed/e0LgeJDrFnw?controls=1&rel=0" allowfullscreen></iframe></div>
+        </div>
       </div>
 
       <div class="section-btn-wrap"><a href="/work/" class="section-btn">View All Work</a></div>
