@@ -91,6 +91,8 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 .cap-note{text-align:center;margin:3rem auto 0;max-width:34ch}
 .cap-note span{display:block;font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--platinum);margin-bottom:0.7rem}
 .cap-note p{font-family:'Spectral',serif;font-style:italic;font-size:1.15rem;line-height:1.6;color:var(--paper);margin:0}
+/* the closing line is text, so its leading already adds space under it */
+#capabilities .rail-content{padding-bottom:calc(var(--hb) - 10px)!important}
 @media(max-width:700px){.cap-row{grid-template-columns:1fr;gap:0.45rem;padding:1.4rem 0}}
 
 /* ── WORK GRID ── */

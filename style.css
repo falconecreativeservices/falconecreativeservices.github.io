@@ -500,7 +500,7 @@ html.a11y-calm .hero-tag,html.a11y-calm #hero h1,html.a11y-calm .hero-sub,html.a
 /* ═══ WORK AND PROJECT PAGES ═══
    Work lists one card per client; five clients have a project page at /work/<client>/ (built from
    _mockups/projects/build.py). Sections alternate light and dark; headers are centered. */
-.pj-sec{position:relative;padding:6rem calc(56px + var(--g))}
+.pj-sec{position:relative;padding:var(--hs) calc(56px + var(--g)) var(--hb)}
 .pj-sec.paper{background:var(--paper);color:var(--ink)}
 .pj-sec.ink{background:var(--ink)}
 .pj-sec.navy{background:linear-gradient(160deg,#20324C 0%,#0F141B 100%)}
@@ -608,7 +608,7 @@ a.wk-client:hover .wk-pic img{transform:scale(1.03)}
 .ytd-close:hover{color:var(--paper);border-color:var(--platinum)}
 
 @media(max-width:1024px){
-  .pj-sec{padding:4.5rem var(--g)}
+  .pj-sec{padding:var(--hs) var(--g) var(--hb)}
   .wk-client.feature{flex-direction:column}.wk-client.feature .wk-pic{min-height:0;aspect-ratio:16/10}.wk-client.feature .wk-body{padding:1.75rem 1.9rem 2rem}
   .wk-films{grid-template-columns:1fr 1fr}
   .pj-next{grid-template-columns:1fr}
@@ -622,6 +622,42 @@ a.wk-client:hover .wk-pic img{transform:scale(1.03)}
    Centered on every page at every width (house rule): the label, the heading, and the intro line under it. */
 .eyebrow,.h-sec{text-align:center}
 .h-sec+.body-lg,.eyebrow+.work-tag-row,.eyebrow+.work-tag-row+.body-lg{text-align:center;margin-left:auto!important;margin-right:auto!important}
+
+/* ═══ SECTION RHYTHM ═══
+   The Home page spacing, on every page. One token, --hs: the space above a section's label, the space between its
+   header and its content, and the space under its content are all the same. Inside the header the label sits close
+   to the heading and the intro line gets more air. --hc is the header-to-content margin: the last header line's
+   leading already adds a few px under the text, so the margin is that much shorter to land on --hs. */
+:root{--hs:4.5rem;--hc-h:calc(var(--hs) - 6px);--hc-i:calc(var(--hs) - 7px);--hb:calc(var(--hs) + 3px)}
+@media(max-width:1024px){:root{--hs:3.5rem}}
+section:not(.page-hero) .eyebrow:has(+ :is(.h-sec,.h-disp,.ch-title,.sect-title)){margin-bottom:1.15rem!important}
+section:not(.page-hero) :is(.h-sec,.h-disp,.ch-title,.sect-title):has(+ :is(p,.body-lg)){margin-bottom:1.6rem!important}
+@media(max-width:640px){
+  section:not(.page-hero) .eyebrow:has(+ :is(.h-sec,.h-disp,.ch-title,.sect-title)){margin-bottom:1rem!important}
+  section:not(.page-hero) :is(.h-sec,.h-disp,.ch-title,.sect-title):has(+ :is(p,.body-lg)){margin-bottom:1.35rem!important}
+}
+/* header to content: --hs after a heading, a few px less after an intro line (its leading). Home's sections
+   (#services ... #newsworthy) set their own content gaps in index.html, so they're left out here. */
+:where(section:not(.page-hero,#contact,#services,#video,#web,#design,#testimonials,#newsworthy)) :where(.h-sec,.ch-title,.sect-title):not(:has(+ :is(p,.body-lg))):not(:is(.pj-head,.ch-head,.t-head) > *){margin-bottom:var(--hc-h)!important}
+:where(section:not(.page-hero,#contact,#services,#video,#web,#design,#testimonials,#newsworthy)) :where(.h-sec,.ch-title,.sect-title) + :is(p,.body-lg):not(:is(.pj-head,.ch-head,.t-head) > *){margin-bottom:var(--hc-i)!important}
+:where(section:not(.page-hero,#contact,#services,#video,#web,#design,#testimonials,#newsworthy)) :where(:is(.h-sec,.sect-title):not(:has(+ :is(p,.body-lg))),:is(.h-sec,.sect-title) + :is(p,.body-lg)):not(:is(.pj-head,.ch-head,.t-head) > *) + *{margin-top:0!important}
+.pj-head,.ch-head{margin-bottom:var(--hc-h)!important}
+.pj-head:has(> p),.ch-head:has(> p){margin-bottom:var(--hc-i)!important}
+/* project prose starts with a big text line, whose leading already sits above the ink */
+.pj-head:has(+ .pj-prose){margin-bottom:calc(var(--hc-h) - 8px)!important}
+.pj-head:not(:has(.h-sec)){margin-bottom:var(--hs)!important}
+.pj-prose p:last-child{margin-bottom:0}
+.pj-sec:has(> .pj-wrap > .pj-prose:last-child){padding-bottom:calc(var(--hb) - 11px)}
+.pj-sec:has(> .pj-wrap > .pj-block:last-child > .pj-cap:last-child){padding-bottom:calc(var(--hb) - 8px)}
+:is(.pj-head,.ch-head) > :last-child{margin-bottom:0!important}
+:is(.pj-head,.ch-head) + *{margin-top:0!important}
+/* section top and bottom: --hs above the label, --hs under the last thing in the section */
+:where(section:not(.page-hero,#contact)) > .with-rail > .rail-content{padding-top:var(--hs)!important;padding-bottom:var(--hb)!important}
+/* a closing button row: no extra air under it, and when it sits outside the rail column it carries the bottom space itself */
+.rail-content > .section-btn-wrap:last-child{padding-bottom:0}
+section > .with-rail:has(+ .section-btn-wrap:last-child) > .rail-content{padding-bottom:0!important}
+section > .section-btn-wrap:last-child{padding-bottom:var(--hb)}
+:where(section:not(.page-hero,#contact)) > .with-rail > .rail-content > :last-child{margin-bottom:0!important}
 
 /* ═══ LOOPING VIDEO PANEL ═══
    A short looping animation on a page (Content, Strategy). main.js plays it while it's on screen, pauses it when it
