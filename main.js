@@ -420,15 +420,16 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     var off=Math.max(0,Math.round(rule.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-gap));
     // One continuous motion, each step overlapping the last:
     //   headline rises in -> the top two pieces of the screw base settle -> the bottom piece drops, slams down and
-    //   squashes -> its rebound is the force that fires the hairlines out (spring, slight overshoot) -> while the
-    //   lines are still stretching the whole divider drops to its place (spring landing), uncovering the intro.
+    //   squashes -> its rebound is the force that fires the hairlines out (spring, slight overshoot) -> once the
+    //   lines are fully out, the whole divider drops to its place (spring landing), uncovering the intro.
     // The pieces live in the logo's own units, about 5x smaller on screen (45 units is about 9px).
     var LAST=420, HIT=0.36, RELEASE=0.48;
-    var T={lead:0,build:170,step:70,fallDur:820};
+    var T={lead:0,build:170,step:70,fallDur:880};
     T.last=T.build+2*T.step;                         // bottom piece starts dropping
     T.impact=T.last+Math.round(LAST*HIT);            // it hits
     T.shoot=T.last+Math.round(LAST*RELEASE);         // its rebound pushes the lines out
-    T.fall=T.shoot+230;                              // the drop begins mid-burst
+    T.lineDur=680;
+    T.fall=T.shoot+Math.round(T.lineDur*0.9);        // the drop waits for the lines to fully extend and settle
     T.tail=T.fall+Math.round(T.fallDur*0.55);
     lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:520,delay:T.lead+i*50,easing:out,fill:'both'});});
     rule.style.opacity='';
@@ -448,7 +449,7 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
         ],{duration:LAST,delay:T.last,fill:'both'});
       }
     });
-    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:620,delay:T.shoot,easing:burst,fill:'both'});});
+    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:T.lineDur,delay:T.shoot,easing:burst,fill:'both'});});
     rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.fallDur,delay:T.fall,easing:land,fill:'both'});
     mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:Math.round(T.fallDur*0.8),delay:T.fall+40,easing:out,fill:'both'});});
     tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:T.tail+i*50,easing:out,fill:'both'});});
