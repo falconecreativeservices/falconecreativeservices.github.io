@@ -410,11 +410,16 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     var off=Math.max(0,Math.round(rule.getBoundingClientRect().top-h1.getBoundingClientRect().bottom-gap));
     // headline right away and quick; the bulb's base builds piece by piece, the hairlines shoot out from it,
     // then the whole divider drops to its place, uncovering the intro as it falls
-    var T={lead:0,build:300,shoot:820,fall:1220,fallDur:720,tail:1780};
+    // no pauses between steps: each one starts as the last lands. The hairlines fire on the bottom piece's impact,
+    // and the fall starts as they finish stretching out.
+    var STEP=90, PIECE=320;
+    var T={lead:0,build:220,fallDur:720};
+    T.shoot=T.build+2*STEP+Math.round(PIECE*0.55);   // the moment the bottom piece hits
+    T.fall=T.shoot+260; T.tail=T.fall+T.fallDur-180;
     lead.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.lead+i*70,easing:out,fill:'both'});});
     rule.style.opacity='';
-    [].forEach.call(pieces,function(p,i){p.animate([{opacity:0,transform:'translateY(-8px) scale(0.9)'},{opacity:1,transform:'none'}],{duration:380,delay:T.build+i*130,easing:out,fill:'both'});});
-    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:340,delay:T.shoot,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});});
+    [].forEach.call(pieces,function(p,i){p.animate([{opacity:0,transform:'translateY(-8px) scale(0.9)'},{opacity:1,transform:'none'}],{duration:PIECE,delay:T.build+i*STEP,easing:out,fill:'both'});});
+    [].forEach.call(lines,function(l){l.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,delay:T.shoot,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});});
     rule.animate([{transform:'translateY('+(-off)+'px)'},{transform:'none'}],{duration:T.fallDur,delay:T.fall,easing:fall,fill:'both'});
     mid.forEach(function(el){el.style.opacity='';el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:T.fallDur,delay:T.fall+40,easing:fall,fill:'both'});});
     tail.forEach(function(el,i){el.style.opacity='';el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:T.tail+i*80,easing:out,fill:'both'});});
