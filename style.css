@@ -467,8 +467,7 @@ html.a11y-calm .hero-tag,html.a11y-calm #hero h1,html.a11y-calm .hero-sub,html.a
 .yt-toggle:focus-visible{outline:2px solid var(--platinum);outline-offset:2px}
 
 /* ═══ INNER PAGE HERO ═══
-   Shared by every inner page. Each page sets its own .page-hero photo and padding in its <style>. */
-.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(183,194,204,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(183,194,204,0.07) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:1;}
+   Shared by every inner page. No blueprint grid over the photo (only Home's hero keeps it). Each page sets its own .page-hero photo and padding in its <style>. */
 .page-hero>*{position:relative;z-index:2}
 .page-hero h1{font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.08;letter-spacing:-0.01em;color:var(--paper);margin-bottom:1.25rem;}
 .page-breadcrumb{font-family:'Sora',sans-serif;font-size:0.62rem;letter-spacing:0.02em;color:var(--steel);margin-bottom:1.5rem;font-weight:400}
