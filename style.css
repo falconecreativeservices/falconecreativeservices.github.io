@@ -538,6 +538,9 @@ html.a11y-calm .hero-tag,html.a11y-calm #hero h1,html.a11y-calm .hero-sub,html.a
 .pj-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start}
 .pj-pages.two{grid-template-columns:1fr 1fr}
 .pj-pages .pj-shot{box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.pj-pages .pj-video img{aspect-ratio:16/9;object-fit:cover}
+/* YouTube's fallback thumbnail is letterboxed; zoom it just past the bars */
+:is(.pj-video,.wk-film) img[src*="sddefault"]{transform:scale(1.1)}
 /* a video still that plays the film in a player on the page (main.js, [data-yt]) */
 .pj-video{position:relative}
 .pj-video img{transition:filter .4s}
@@ -611,6 +614,7 @@ a.wk-client:hover .wk-pic img{transform:scale(1.03)}
   .pj-sec{padding:var(--hs) var(--g) var(--hb)}
   .wk-client.feature{flex-direction:column}.wk-client.feature .wk-pic{min-height:0;aspect-ratio:16/10}.wk-client.feature .wk-body{padding:1.75rem 1.9rem 2rem}
   .wk-films{grid-template-columns:1fr 1fr}
+  .wk-film:last-child:nth-child(odd){grid-column:1/-1}
   .pj-next{grid-template-columns:1fr}
 }
 @media(max-width:700px){

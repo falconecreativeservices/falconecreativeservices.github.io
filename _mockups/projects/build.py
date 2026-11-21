@@ -113,24 +113,25 @@ PROJECTS = [
   dict(
     slug='matec', name='Matec Instrument Companies', tags='Video',
     title='Matec Instrument Companies · Work · Falcone Creative Services',
-    desc='A three-part video series for Matec Instrument Companies, an industry leader in ultrasonic testing, made with Parthena Design and HBZ Media.',
+    desc='A four-part video series for Matec Instrument Companies, an industry leader in ultrasonic testing, made with Parthena Design and HBZ Media.',
     hero='/Images/Matec Blog Thumbnail.webp', hero_pos='center',
-    sub='Their first video content: a three-part series on custom-built ultrasonic testing systems.',
-    facts=[('Client', 'Matec Instrument Companies'), ('Made with', 'Parthena Design and HBZ Media'), ('Delivered', 'Three films')],
+    sub='Their first video content: a four-part series on custom-built ultrasonic testing systems.',
+    facts=[('Client', 'Matec Instrument Companies'), ('Made with', 'Parthena Design and HBZ Media'), ('Delivered', 'Four films')],
     ask_h='Make massive machines<br>make sense on screen.',
     ask=['Matec builds large, custom-engineered ultrasonic testing systems. These aren&rsquo;t products you pick off a shelf, and they take a trained eye to appreciate.',
          'The films had to do two jobs: walk engineers and buyers through what they&rsquo;re investing in, and work as a commercial that opens doors. Wide shots gave the machines room to show their size. Close shots showed the craft.'],
-    made_h='Three films.',
+    made_h='Four films.',
     made=[
-      '<div class="pj-pages">'
+      '<div class="pj-pages two">'
         + film('QxO50go38v4', 'Matec: Fan Blade Development', 'https://img.youtube.com/vi/QxO50go38v4/maxresdefault.jpg', 'Matec fan blade development', 1280, 720)
         + film('hFuJOdrLAL8', 'Matec: R&amp;D Tank Testing', 'https://img.youtube.com/vi/hFuJOdrLAL8/maxresdefault.jpg', 'Matec R&amp;D tank testing', 1280, 720)
         + film('Ci3Z83rq-Zs', 'Matec: Immersion Systems', 'https://img.youtube.com/vi/Ci3Z83rq-Zs/maxresdefault.jpg', 'Matec immersion systems', 1280, 720)
-        + '</div><p class="pj-cap">Fan blade development, R&amp;D tank testing and immersion systems.</p>',
+        + film('e0LgeJDrFnw', 'Matec: Dual Billet Immersion Tanks', 'https://img.youtube.com/vi/e0LgeJDrFnw/maxresdefault.jpg', 'Matec dual billet immersion tanks', 1280, 720)
+        + '</div><p class="pj-cap">Fan blade development, R&amp;D tank testing, immersion systems and dual billet immersion tanks.</p>',
     ],
     quote=None,
     story='/blog/matec/',
-    card=('/Images/Matec Blog Thumbnail Card.webp', 1546, 875, 'A three-part series on custom-built testing systems.'),
+    card=('/Images/Matec Blog Thumbnail Card.webp', 1546, 875, 'A four-part series on custom-built testing systems.'),
   ),
   dict(
     slug='tata-howard', name='Tata &amp; Howard', tags='Video',
@@ -144,8 +145,10 @@ PROJECTS = [
          'Working with Parthena Design, I filmed 13 executive interviews over several days and two locations. From that footage came a corporate overview the whole organization could use, a recruitment video, and a set of social cut-downs.'],
     made_h='Thirteen interviews, cut three ways.',
     made=[
-      film('WiU7Tc0YZo0', 'Tata &amp; Howard company overview', '/Images/Tata and Howard Still.webp', 'Tata &amp; Howard executive interview', 3200, 1670),
-      '<p class="pj-cap">The company overview, built from the interviews.</p>',
+      '<div class="pj-pages two">'
+        + film('WiU7Tc0YZo0', 'Tata &amp; Howard company overview', '/Images/Tata and Howard Still.webp', 'Tata &amp; Howard company overview', 3200, 1670)
+        + film('nwOCA_PJQw0', 'Tata &amp; Howard recruitment video', 'https://img.youtube.com/vi/nwOCA_PJQw0/sddefault.jpg', 'Tata &amp; Howard recruitment video', 640, 480)
+        + '</div><p class="pj-cap">The company overview and the recruitment video, both built from the interviews.</p>',
     ],
     quote=None, story=None,
     card=('/Images/Tata and Howard Still Card.webp', 1600, 835, 'Thirteen executive interviews, cut for the company, recruiting and social.'),
