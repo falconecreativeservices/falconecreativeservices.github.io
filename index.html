@@ -108,6 +108,11 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   .idx-row:hover .idx-go,.idx-row:active .idx-go{background:var(--accent);color:var(--paper)}
   .idx-thumb{order:1;display:block;grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-top:0.6rem}
   .idx-card.idx-thumb{display:flex;position:relative;padding:1.5rem}
+  /* the row's preview plays on phones too (each loads only when it scrolls into view) */
+  .idx-vthumb{position:relative;overflow:hidden;background:var(--ink)}
+  .idx-vthumb>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .idx-vthumb .dv-browser,.idx-vthumb .dv-phone,.idx-vthumb .dv-bar,.idx-vthumb .dv-screen{display:block}
+  .idx-vthumb .dv-bar{display:flex}
   /* same 16:10 shape as the other thumbnails; overflow stays visible so the box can grow on very narrow phones instead of cutting the lists off */
   .idx-card.idx-thumb.sys{aspect-ratio:16/10;padding:1.25rem;overflow:visible}
   .idx-card.idx-thumb.sys>.idx-card-bg,.idx-card.idx-thumb.sys>.idx-card-shade{border-radius:inherit}
@@ -291,11 +296,11 @@ if(seen||window.fcsCalm())return;h.classList.add("intro-playing");window.__intro
         <div class="stage-body">
           <div class="idx">
             <ul class="idx-list">
-              <li><a class="idx-row is-active" href="/services/video/" data-i="0"><span class="idx-name">Video &amp; Photo</span><span class="idx-plat">Production</span><span class="idx-what">Interviews, brand films, product videos and photography. I shoot it and I edit it.</span><span class="idx-go">Video &amp; Photo</span><img aria-hidden="true" class="idx-thumb" src="/Images/Interview Reel Poster.webp?v=2" alt="Still from a client interview video" loading="lazy" width="1280" height="720"></a></li>
-              <li><a class="idx-row" href="/services/web/" data-i="1"><span class="idx-name">Web Design</span><span class="idx-plat">Development</span><span class="idx-what">New sites, or fixing the one you have. WordPress, Squarespace, Wix, GoDaddy.</span><span class="idx-go">Web Design</span><img aria-hidden="true" class="idx-thumb" src="/Images/Don Ruperto Homepage.webp" alt="Don Ruperto Cigars website homepage" loading="lazy" width="4164" height="2206" style="object-position:top"></a></li>
-              <li><a class="idx-row" href="/services/content/" data-i="2"><span class="idx-name">Copy &amp; Content</span><span class="idx-plat">Writing</span><span class="idx-what">Blogs, emails, LinkedIn and website copy, written in your voice.</span><span class="idx-go">Copy &amp; Content</span><span class="idx-card idx-thumb" aria-hidden="true"><img class="idx-card-bg" src="/Images/HBZ Blog 3.webp" alt="Photo from the HBZ Media blog" loading="lazy" width="1280" height="853"><span class="idx-card-shade"></span><span class="mono">HBZ Media blog</span><p>&ldquo;They need visibility, consistency, and story.&rdquo;</p></span></a></li>
-              <li><a class="idx-row" href="/services/design/" data-i="3"><span class="idx-name">Design &amp; Print</span><span class="idx-plat">Print</span><span class="idx-what">Catalogs, brochures, pricing guides and business cards, ready for the printer.</span><span class="idx-go">Design &amp; Print</span><img aria-hidden="true" class="idx-thumb" src="/Images/Don Ruperto Catalog Example.webp" alt="Don Ruperto Cigars product catalog spread" loading="lazy" width="2562" height="1654"></a></li>
-              <li><a class="idx-row" href="/services/strategy/" data-i="4"><span class="idx-name">Strategy &amp; Systems</span><span class="idx-plat">Consulting</span><span class="idx-what">HoneyBook, Mailchimp, email and domains, set up so they run without you.</span><span class="idx-go">Strategy &amp; Systems</span><span class="idx-card idx-thumb sys" aria-hidden="true"><img class="idx-card-bg" src="/Images/Helping Zach.webp" alt="Working session with HBZ Media" loading="lazy" width="1365" height="2048" style="object-position:50% 30%"><span class="idx-card-shade grid"></span><span class="pipes"><span><span class="mono">HoneyBook</span><span class="pipe"><span class="done">Inquiry received</span><span class="done">Proposal sent</span><span class="done">Contract signed</span><span>Invoice paid</span></span></span><span><span class="mono">Mailchimp</span><span class="pipe"><span class="done">New subscriber</span><span class="done">Welcome email sent</span><span class="done">Day 3 follow-up</span><span>Added to newsletter</span></span></span></span></span></a></li>
+              <li><a class="idx-row is-active" href="/services/video/" data-i="0"><span class="idx-name">Video &amp; Photo</span><span class="idx-plat">Production</span><span class="idx-what">Interviews, brand films, product videos and photography. I shoot it and I edit it.</span><span class="idx-go">Video &amp; Photo</span><span class="idx-thumb idx-vthumb" aria-hidden="true"><video muted loop playsinline preload="none" poster="/Images/Interview Reel Poster.webp?v=2" data-src="/media/interview-reel-phone.mp4"></video></span></a></li>
+              <li><a class="idx-row" href="/services/web/" data-i="1"><span class="idx-name">Web Design</span><span class="idx-plat">Development</span><span class="idx-what">New sites, or fixing the one you have. WordPress, Squarespace, Wix, GoDaddy.</span><span class="idx-go">Web Design</span><span class="idx-thumb idx-vthumb idx-devices" aria-hidden="true"><span class="dv-browser"><span class="dv-bar"><i></i><i></i><i></i></span><span class="dv-screen"><video muted loop playsinline preload="none" poster="/media/don-ruperto-site-desktop.webp" data-src="/media/don-ruperto-site-desktop.mp4"></video></span></span><span class="dv-phone"><span class="dv-screen"><video muted loop playsinline preload="none" poster="/media/don-ruperto-site-phone.webp" data-src="/media/don-ruperto-site-phone.mp4"></video></span></span></span></a></li>
+              <li><a class="idx-row" href="/services/content/" data-i="2"><span class="idx-name">Copy &amp; Content</span><span class="idx-plat">Writing</span><span class="idx-what">Blogs, emails, LinkedIn and website copy, written in your voice.</span><span class="idx-go">Copy &amp; Content</span><span class="idx-thumb idx-vthumb" aria-hidden="true"><video muted loop playsinline preload="none" poster="/media/hbz-post-every-channel.webp" data-src="/media/hbz-post-every-channel.mp4"></video></span></a></li>
+              <li><a class="idx-row" href="/services/design/" data-i="3"><span class="idx-name">Design &amp; Print</span><span class="idx-plat">Print</span><span class="idx-what">Catalogs, brochures, pricing guides and business cards, ready for the printer.</span><span class="idx-go">Design &amp; Print</span><span class="idx-thumb idx-vthumb" aria-hidden="true"><video muted loop playsinline preload="none" poster="/media/don-ruperto-catalog-flip.webp" data-src="/media/don-ruperto-catalog-flip.mp4"></video></span></a></li>
+              <li><a class="idx-row" href="/services/strategy/" data-i="4"><span class="idx-name">Strategy &amp; Systems</span><span class="idx-plat">Consulting</span><span class="idx-what">HoneyBook, Mailchimp, email and domains, set up so they run without you.</span><span class="idx-go">Strategy &amp; Systems</span><span class="idx-thumb idx-vthumb" aria-hidden="true"><video muted loop playsinline preload="none" poster="/media/systems-notifications.webp" data-src="/media/systems-notifications.mp4"></video></span></a></li>
             </ul>
             <figure class="idx-preview">
               <video class="on" aria-hidden="true" muted loop playsinline preload="none" poster="/Images/Interview Reel Poster.webp?v=2" data-src="https://pub-2f2e0b2928ae4124b5355c23ee1fa57d.r2.dev/FCS%20Interviews%202026.mp4#t=0.5"></video>
@@ -602,6 +607,15 @@ if(seen||window.fcsCalm())return;h.classList.add("intro-playing");window.__intro
   });
   shotVids.forEach(function(vs){ vs.forEach(function(v){ v.addEventListener('play',setBtn); v.addEventListener('pause',setBtn); }); });
   new IntersectionObserver(function(es){ inView=es[0].isIntersecting; sync(); },{threshold:0.35}).observe(fig);
+  // Phones: the preview panel is hidden and each row shows its own preview, which plays while it's on screen
+  // (never under reduced motion or calm display settings; Display settings in the footer turns motion off).
+  [].forEach.call(document.querySelectorAll('#services .idx-vthumb'),function(th){
+    var vs=[].slice.call(th.querySelectorAll('video'));
+    new IntersectionObserver(function(es){
+      var on=es[0].isIntersecting && !reduce && th.offsetParent!==null;
+      vs.forEach(function(v){ if(on){ load(v); v.play().catch(function(){}); } else if(!v.paused){ v.pause(); } });
+    },{threshold:0.5}).observe(th);
+  });
   setBtn();
 })();
 </script>
