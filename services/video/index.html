@@ -83,33 +83,15 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
   font-weight:700;color:var(--paper);letter-spacing:-0.01em;
 }
 
-/* ── CAPABILITY CARDS ── */
-.cap-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
-}
-.cap-card{
-  background:#fff;padding:2.25rem;border-radius:12px;
-  display:flex;flex-direction:column;position:relative;overflow:hidden;
-  border:1px solid rgba(15,20,27,0.07);
-  box-shadow:0 2px 12px rgba(15,20,27,0.08);
-  transition:box-shadow .25s,transform .25s;
-}
-.cap-card:hover{box-shadow:0 6px 28px rgba(15,20,27,0.14);transform:translateY(-2px)}
-.cap-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--ink);border-radius:12px 12px 0 0;
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .4s ease;
-}
-.cap-card:hover::before{transform:scaleX(1)}
-.cap-card-label{
-  font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:700;
-  color:var(--ink);margin-bottom:0.75rem;margin-top:0.5rem;
-}
-.cap-card-desc{
-  font-family:'Spectral',serif;font-size:0.88rem;
-  line-height:1.78;color:#5A5A62;flex:1;
-}
+/* ── CAPABILITIES: a plain list, no boxes ── */
+.cap-list{max-width:900px;margin:3rem auto 0;border-top:1px solid rgba(183,194,204,0.28)}
+.cap-row{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem;padding:1.6rem 0;border-bottom:1px solid rgba(183,194,204,0.12)}
+.cap-name{font-family:'Sora',sans-serif;font-size:1rem;font-weight:600;color:var(--paper);margin:0;line-height:1.5}
+.cap-desc{font-family:'Spectral',serif;font-size:1rem;line-height:1.65;color:var(--paper-86);margin:0}
+.cap-note{text-align:center;margin:3rem auto 0;max-width:34ch}
+.cap-note span{display:block;font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--platinum);margin-bottom:0.7rem}
+.cap-note p{font-family:'Spectral',serif;font-style:italic;font-size:1.15rem;line-height:1.6;color:var(--paper);margin:0}
+@media(max-width:700px){.cap-row{grid-template-columns:1fr;gap:0.45rem;padding:1.4rem 0}}
 
 /* ── WORK GRID ── */
 
@@ -166,7 +148,6 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
 
 @media(max-width:1024px){
   .reel-grid{grid-template-columns:1fr}
-  .cap-grid{grid-template-columns:1fr}
   .vid-island,.vid-island.flip{grid-template-columns:1fr}
   .vid-island.flip .vi-video,.vid-island.flip .vi-info{order:0}
   .vid-island-double{grid-template-columns:1fr}
@@ -281,33 +262,15 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
     <div class="rail"><span class="rail-label" aria-hidden="true">Capabilities</span></div>
     <div class="rail-content" style="padding-bottom:3.5rem">
       <div class="eyebrow">What&rsquo;s Included</div>
-      <h2 class="h-sec" style="margin-bottom:2rem">Full production. Start to finish.</h2>
-      <div class="cap-grid">
-        <div class="cap-card">
-          <div class="cap-card-label">Corporate Interviews</div>
-          <p class="cap-card-desc">Executive profiles, employee spotlights, client testimonials, and panel discussions. Structured shoots that capture authentic voice without feeling staged.</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-card-label">Brand Films</div>
-          <p class="cap-card-desc">Story-driven films that communicate who you are and why it matters. From 60-second social cuts to long-form documentary-style pieces.</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-card-label">Product &amp; Industrial</div>
-          <p class="cap-card-desc">Product showcases, facility tours, and industrial process videos. Complex work made to feel compelling to an audience that didn&rsquo;t know they cared.</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-card-label">Photography</div>
-          <p class="cap-card-desc">On-location and studio photography for products, teams, events, and brand content. Images built to work across print, web, and social.</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-card-label">Post-Production</div>
-          <p class="cap-card-desc">Color grading, audio mixing, motion graphics, and editing. Edit-only engagements available for footage shot by other crews.</p>
-        </div>
-        <div class="cap-card" style="background:var(--ink);justify-content:center;align-items:center;text-align:center;border-color:transparent;box-shadow:0 2px 12px rgba(15,20,27,0.28)">
-          <div style="font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);margin-bottom:0.75rem">The FCS Difference</div>
-          <div style="font-family:'Spectral',serif;font-size:1rem;font-style:italic;color:var(--paper);line-height:1.75;max-width:26ch">&ldquo;Director. DP. Editor. One person, one vision, start to finish.&rdquo;</div>
-        </div>
+      <h2 class="h-sec" style="margin-bottom:0">Full production. Start to finish.</h2>
+      <div class="cap-list">
+        <div class="cap-row"><h3 class="cap-name">Corporate Interviews</h3><p class="cap-desc">Executive profiles, employee spotlights, client testimonials, and panel discussions. Structured shoots that capture authentic voice without feeling staged.</p></div>
+        <div class="cap-row"><h3 class="cap-name">Brand Films</h3><p class="cap-desc">Story-driven films that communicate who you are and why it matters. From 60-second social cuts to long-form documentary-style pieces.</p></div>
+        <div class="cap-row"><h3 class="cap-name">Product &amp; Industrial</h3><p class="cap-desc">Product showcases, facility tours, and industrial process videos. Complex work made to feel compelling to an audience that didn&rsquo;t know they cared.</p></div>
+        <div class="cap-row"><h3 class="cap-name">Photography</h3><p class="cap-desc">On-location and studio photography for products, teams, events, and brand content. Images built to work across print, web, and social.</p></div>
+        <div class="cap-row"><h3 class="cap-name">Post-Production</h3><p class="cap-desc">Color grading, audio mixing, motion graphics, and editing. Edit-only engagements available for footage shot by other crews.</p></div>
       </div>
+      <div class="cap-note"><span>The FCS Difference</span><p>Director. DP. Editor. One person, one vision, start to finish.</p></div>
     </div>
   </div>
 </section>

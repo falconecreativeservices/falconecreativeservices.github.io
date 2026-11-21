@@ -192,7 +192,6 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
     rev('.stage',0);
     // Services: video
     rev('.reel-panel',90);
-    rev('.cap-card',80);
     // Services: web
     rev('.tier-card',90);
     rev('.project-card',0);
