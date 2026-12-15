@@ -25,10 +25,11 @@
         <stop offset="0.25" stop-color="#FFD98A" stop-opacity="0.45"/>
         <stop offset="1" stop-color="#FFD98A" stop-opacity="0"/>
       </radialGradient>
-      <filter id="f-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+      <!-- the soft edge of the light on the ground: a gradient shaped like a blur, since a real blur filter costs
+           Safari a full redraw of a huge area every frame. Its stops are set each frame from the light's radius. -->
+      <radialGradient id="g-soft-light"><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <clipPath id="clip-hole"><path id="hole-clip"/></clipPath>
-      <mask id="m-ground" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><circle id="ground-light" cx="493" cy="600" r="0" fill="#fff" filter="url(#f-soft)"/></mask>
-      <mask id="m-hill" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g id="hill-strokes" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+      <mask id="m-ground" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><circle id="ground-light" cx="493" cy="600" r="0" fill="url(#g-soft-light)"/></mask>
       <mask id="m-ring" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g id="ring-strokes" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
       <mask id="m-tree" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g id="tree-strokes" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
     </defs>
@@ -39,7 +40,8 @@
       <!-- the person starts hidden behind the tree and the ground, so nothing of them shows until they step out -->
       <g id="walker" clip-path="url(#clip-hole)" opacity="0"></g>
       <path id="ground" mask="url(#m-ground)"/>
-      <rect id="hill-line" x="0" y="0" width="1024" height="1024" mask="url(#m-hill)"/>
+      <!-- the hill's surface line is drawn straight in the mark's colour (a full-frame shape seen through a mask looked the same and cost far more) -->
+      <g id="hill-line"><g id="hill-strokes" fill="none" stroke="#F5F0E8" stroke-linecap="round" stroke-linejoin="round"></g></g>
       <path id="ring" mask="url(#m-ring)"/>
       <path id="tree" mask="url(#m-tree)"/>
       <path id="figure" opacity="0"/>
@@ -107,6 +109,23 @@
       if (key !== camKey) { camKey = key; svg.setAttribute('viewBox', `${key} ${K.fmt(v[2])}`); }
     });
 
+    // the light on the ground: a disc whose edge fades the way a blur of 16 units would, traced every 8 units across
+    // the edge (the bell curve's running total: 98% at 32 units inside the edge, half at the edge, 2% at 32 units out)
+    const SOFT = [[-40, 1], [-32, 0.977], [-24, 0.933], [-16, 0.841], [-8, 0.691], [0, 0.5], [8, 0.309], [16, 0.159], [24, 0.067], [32, 0.023]];
+    const soft = { r: 0 }, groundLight = $('ground-light'), softStops = svg.querySelectorAll('#g-soft-light stop');
+    let softLast = -1;
+    K.onFrame(() => {
+      if (soft.r === softLast) return;
+      softLast = soft.r;
+      const r = soft.r, R = r + 40, a = 1 - Math.exp(-r * r / 512);   // a: a small blurred disc never reaches full strength
+      groundLight.setAttribute('r', K.fmt(R));
+      SOFT.forEach(([at, op], i) => {
+        // 1.5 units in: blurring a round edge pulls its halfway point in a little (matched to the old blur's picture)
+        softStops[i].setAttribute('offset', (Math.max(r - 1.5 + at, 0) / R).toFixed(4));
+        softStops[i].setAttribute('stop-opacity', (op * a).toFixed(3));
+      });
+    });
+
     const sp = specks.map(s => s.g), spIn = specks.map(s => s.inner);
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
     tl.addLabel('dark', 0)
@@ -115,6 +134,9 @@
       .set($('mark'), { attr: { fill: '#F5F0E8' } }, 0)
       .set([$('ring'), $('tree')], { attr: { mask: (i, t) => `url(#m-${t.id})` } }, 0)
       .set($('ground'), { attr: { mask: 'url(#m-ground)' } }, 0)
+      // the ring and tree aren't drawn at all until they start (a masked shape costs a full redraw even when nothing of it shows)
+      .set([$('ring'), $('tree')], { visibility: 'hidden' }, 0)
+      .set($('hill-line'), { visibility: 'visible' }, 0)
       // specks of light softly bloom into the dark, one after another, and drift
       // (a short beat of darkness first, so the page has settled before anything moves)
       .fromTo(sp, { opacity: 0 }, { opacity: 1, duration: T(1.0), ease: 'sine.inOut', stagger: { each: T(0.08), from: 'random' } }, 0.45)
@@ -132,19 +154,19 @@
       .addLabel('ground', `gather+=${T(1.25)}`)
       .fromTo($('seed-ripple'), { attr: { r: 4 }, opacity: 0.7 }, { attr: { r: 52 }, opacity: 0, duration: T(1.2), ease: 'power2.out', immediateRender: false }, 'ground')
       .fromTo([hillL.state, hillR.state], { p: 0 }, { p: 1, duration: T(1.4), ease: 'power2.inOut' }, 'ground')
-      .fromTo($('ground-light'), { attr: { r: 0 } }, { attr: { r: 62 }, duration: T(1.6), ease: 'power2.out' }, `ground+=${T(0.1)}`)
+      .fromTo(soft, { r: 0 }, { r: 62, duration: T(1.6), ease: 'power2.out' }, `ground+=${T(0.1)}`)
       // and a shoot comes up where the light went in
       .addLabel('sprout', `ground+=${T(0.45)}`)
       .to($('seed-halo'), { scale: 0.6, opacity: 0, svgOrigin: '493 599', duration: T(1.4), ease: 'sine.inOut' }, `sprout+=${T(0.2)}`)
       .fromTo($('hill-line'), { opacity: 1 }, { opacity: 0, duration: T(1.2), ease: 'sine.inOut', immediateRender: false }, `sprout+=${T(1.2)}`)
       .fromTo(tree.state, { reach: 0 }, { reach: tree.end, duration: T(5.0), ease: 'sine.inOut' }, `sprout+=${T(0.15)}`)
-      .to($('ground-light'), { attr: { r: 230 }, duration: T(4.6), ease: 'sine.inOut' }, `sprout+=${T(0.3)}`)
+      .to(soft, { r: 230, duration: T(4.6), ease: 'sine.inOut' }, `sprout+=${T(0.3)}`)
       // Each beat starts as the one before it is finishing, so the story flows instead of waiting:
       // the glass starts wrapping around the tree while the crown is still filling out,
       .addLabel('glass', `sprout+=${T(3.0)}`)
       .fromTo(ring.state, { p: 0 }, { p: 1, duration: T(1.6), ease: 'power3.inOut' }, `glass+=${T(0.1)}`)
       .fromTo(cam, { out: 0 }, { out: 1, duration: T(2.6), ease: 'none' }, 'glass')
-      .to($('ground-light'), { attr: { r: 720 }, duration: T(2.2), ease: 'power2.inOut' }, 'glass')
+      .to(soft, { r: 720, duration: T(2.2), ease: 'power2.inOut' }, 'glass')
       // the base screws on as the glass closes,
       .fromTo([$('base1'), $('base2'), $('base3')], { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: T(0.7), stagger: T(0.12), ease: 'back.out(1.5)' }, `glass+=${T(1.2)}`)
       // and as the bulb closes around the tree, someone steps out from behind the trunk,
@@ -161,6 +183,14 @@
       .to($('figure'), { opacity: 1, duration: 0.35, ease: 'sine.inOut' }, 'seated-=0.15')
       .set($('walker'), { opacity: 0 }, '>')
       .set([$('ring'), $('tree'), $('ground')], { attr: { mask: 'none' } }, '>');
+    // Each part comes out of its mask the moment its reveal is complete (the picture is the same, but Safari redraws
+    // every masked shape in full on every frame while the camera moves). The tree and ring start drawing as they begin.
+    tl.set($('tree'), { visibility: 'visible' }, `sprout+=${T(0.15)}`)
+      .set($('hill-line'), { visibility: 'hidden' }, `sprout+=${T(2.4)}`)
+      .set($('ring'), { visibility: 'visible' }, `glass+=${T(0.1)}`)
+      .set($('ring'), { attr: { mask: 'none' } }, `glass+=${T(1.7)}`)
+      .set($('ground'), { attr: { mask: 'none' } }, `glass+=${T(2.2)}`)
+      .set($('tree'), { attr: { mask: 'none' } }, `sprout+=${T(5.15)}`);
     // and the light warms up as they settle in
     light.addTo(tl, 'sitDown+=0.35');
     return { svg, tl, light };

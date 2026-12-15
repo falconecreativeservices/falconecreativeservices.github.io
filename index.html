@@ -248,12 +248,15 @@ window.fcsCalm=function(){return document.documentElement.classList.contains('a1
    load, the hero still appears as normal. */
 (function(){var h=document.getElementById("hero"),seen=false;try{seen=sessionStorage.getItem("fcs-hero-intro")==="played"}catch(e){}
 if(/[?&]intro\b/.test(location.search))seen=false;
-/* The project walkthrough videos further down wait until the intro is done, so their YouTube player chrome never
-   shows mid-load: the intro calls fcsLoadVideos after it hands over. Without an intro they load once the page has. */
-window.fcsLoadVideos=function(){[].forEach.call(document.querySelectorAll("iframe[data-src]"),function(f){f.src=f.getAttribute("data-src");f.removeAttribute("data-src");});};
-addEventListener("load",function(){setTimeout(function(){if(!h.classList.contains("intro-playing"))fcsLoadVideos();},600);});
-setTimeout(function(){fcsLoadVideos();},20000);
-if(seen||window.fcsCalm())return;h.classList.add("intro-playing");window.__introFailsafe=setTimeout(function(){h.classList.remove("intro-playing");fcsLoadVideos();},4000);})();
+/* The project walkthrough videos further down load each as it comes within a screen of view, so it's ready before
+   anyone reaches it. Starting all four YouTube players up front froze Safari again and again, for up to half a
+   second at a time, right as the headline came in. */
+document.addEventListener("DOMContentLoaded",function(){var fs=document.querySelectorAll("iframe[data-src]");
+function load(f){if(f.hasAttribute("data-src")){f.src=f.getAttribute("data-src");f.removeAttribute("data-src");}}
+if(!("IntersectionObserver" in window)){addEventListener("load",function(){[].forEach.call(fs,load);});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:"100% 0px"});
+[].forEach.call(fs,function(f){io.observe(f);});});
+if(seen||window.fcsCalm())return;h.classList.add("intro-playing");window.__introFailsafe=setTimeout(function(){h.classList.remove("intro-playing");},4000);})();
 </script>
   <div class="hero-intro" id="hero-intro" aria-hidden="true"><div class="stagewrap" id="intro-stage"></div></div>
   <button type="button" class="intro-skip" id="intro-skip" hidden>Skip intro</button>
@@ -668,8 +671,6 @@ if(seen||window.fcsCalm())return;h.classList.add("intro-playing");window.__intro
       .to(glow, { opacity: small ? 0.3 : 0.42, duration: 1.4 * d, ease: 'sine.inOut' }, 0)
       .to(tint, { opacity: small ? 0.35 : 0.5, duration: 1.4 * d, ease: 'sine.inOut' }, 0)
       .call(() => hero.classList.remove('intro-playing'), null, 0.5 * d);
-    // once the headline is in, load the walkthrough videos further down so they're ready before anyone scrolls to them
-    if (!instant) setTimeout(window.fcsLoadVideos, 1800);
   }
   addEventListener('resize', () => { if (handedOver) gsap.set(stage, { scale: bgScale() }); });
   // hand over while the light is still warming, so the headline arrives on the glow rather than after it
@@ -695,7 +696,6 @@ if(seen||window.fcsCalm())return;h.classList.add("intro-playing");window.__intro
   const ambientAllowed = () => !window.fcsCalm() && heroVisible && story.tl.progress() >= 1;
   new IntersectionObserver(([e]) => {
     heroVisible = e.isIntersecting;
-    if (!heroVisible) window.fcsLoadVideos();   // scrolled down before the intro finished: the videos are needed now
     if (ambientAllowed()) ambient.play(); else ambient.pause();
   }).observe(hero);
   const calmNow = () => { if (window.fcsCalm()) { ambient.pause(); if (story.tl.isActive()) { story.tl.progress(1, true); handOver(true); } } };
