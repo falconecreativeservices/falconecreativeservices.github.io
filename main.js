@@ -459,3 +459,20 @@ window.fcsCalm=window.fcsCalm||function(){return window.matchMedia('(prefers-red
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(go);});
 })();
 
+/* Posts and project pages: the small bulb in the top bar fills with light as you read, and is full when the story ends
+   (the big bulb on the year-in-review post, the bulb base on the other posts, the last section on project pages). Calm mode leaves the logo as is. */
+(function(){
+  var img=document.querySelector('#nav .nav-logo img'),top=document.querySelector('.mkw'),end=top||document.querySelector('.post-inner')||(/^\/work\/[^\/]+/.test(location.pathname)&&[].slice.call(document.querySelectorAll('.pj-sec')).pop());
+  if(!img||!end||window.fcsCalm()) return;
+  var box=document.createElement('span'),lit=img.cloneNode(),last=-1,due=false;
+  box.className='nl-bulb'; lit.className='nl-lit'; lit.alt='';
+  img.parentNode.insertBefore(box,img); box.appendChild(img); box.appendChild(lit);
+  function set(){
+    due=false;
+    var r=end.getBoundingClientRect(),goal=Math.min((top?r.top:r.bottom-60)+scrollY-innerHeight*0.7,document.documentElement.scrollHeight-innerHeight);
+    var p=Math.round(Math.max(0,Math.min(1,goal>0?scrollY/goal:1))*100)/100;
+    if(p!==last){last=p;box.style.setProperty('--rp',p);}
+  }
+  function ask(){if(!due){due=true;requestAnimationFrame(set);}}
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); addEventListener('load',ask); set();
+})();
